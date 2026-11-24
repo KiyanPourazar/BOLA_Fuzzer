@@ -1,0 +1,36 @@
+# Gate: fail the pipeline when the evolutionary fuzzer finds BOLA on the testbed.
+stages:
+  - test
+  - security
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+unit_tests:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - python -m unittest fuzzer.tests.test_session_unit
+
+bola_scan:
+  stage: security
+  image: python:3.12-slim
+  services: []
+  before_script:
+    - pip install -r testbed/requirements.txt
+    - cd testbed
+    - python manage.py migrate --run-syncdb
+    - python manage.py seed
+    - python manage.py runserver 127.0.0.1:8000 &
+    - sleep 3
+    - cd ..
+  script:
+    - python -m fuzzer --config fuzzer/config.example.yaml --json-out fuzzer/out/ci_report.json --generations 3 --pop-size 8
+    - python eval/compare_fuzzer.py --report fuzzer/out/ci_report.json --truth testbed/ground_truth.json | tee fuzzer/out/ci_compare.txt
+    - grep -q "Recall = 1.00" fuzzer/out/ci_compare.txt
+  artifacts:
+    when: always
+    paths:
+      - fuzzer/out/
+    expire_in: 1 week
+  allow_failure: false

@@ -1,0 +1,5 @@
+services:
+  testbed:
+    build: ./testbed
+    ports:
+      - "8000:8000"
