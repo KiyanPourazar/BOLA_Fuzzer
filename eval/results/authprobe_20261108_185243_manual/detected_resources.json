@@ -1,0 +1,18 @@
+{
+  "paths": [
+    "/api/auth/login/",
+    "/api/documents/",
+    "/api/documents/{id}/",
+    "/api/invoices/",
+    "/api/orders/",
+    "/api/orders/{id}/",
+    "/api/profiles/{id}/",
+    "/api/receipts/{id}/",
+    "/api/shipments/",
+    "/api/shipments/{id}/",
+    "/api/users/{user_id}/orders/",
+    "/api/users/{user_id}/orders/{order_id}/",
+    "/api/v2/orders/{id}/"
+  ],
+  "resources": []
+}

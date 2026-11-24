@@ -1,0 +1,67 @@
+[08/Nov/2026 10:05:03] "GET /openapi.json HTTP/1.1" 200 34711
+[08/Nov/2026 10:05:03] "GET /openapi.json HTTP/1.1" 200 34711
+[08/Nov/2026 10:05:04] "GET /openapi.json HTTP/1.1" 200 34711
+[08/Nov/2026 10:05:04] "GET /api/orders/ HTTP/1.1" 200 424
+[08/Nov/2026 10:05:04] "GET /api/orders/ HTTP/1.1" 200 417
+[08/Nov/2026 10:05:04] "GET /api/orders/4/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:04] "GET /api/orders/5/ HTTP/1.1" 200 136
+[08/Nov/2026 10:05:04] "GET /api/orders/6/ HTTP/1.1" 200 139
+[08/Nov/2026 10:05:04] "GET /api/orders/1/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:04] "GET /api/orders/2/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:04] "GET /api/orders/3/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:04] "GET /api/orders/2/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:04] "GET /api/orders/3/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:04] "GET /api/orders/4/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:04] "GET /api/orders/5/ HTTP/1.1" 200 136
+[08/Nov/2026 10:05:04] "GET /api/orders/6/ HTTP/1.1" 200 139
+Not Found: /api/orders/0/
+[08/Nov/2026 10:05:04] "GET /api/orders/0/ HTTP/1.1" 404 46
+Unauthorized: /api/orders/
+[08/Nov/2026 10:05:04] "GET /api/orders/ HTTP/1.1" 401 58
+Unauthorized: /api/orders/1/
+[08/Nov/2026 10:05:04] "GET /api/orders/1/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:04] "GET /api/orders/4/ HTTP/1.1" 200 138
+Not Found: /api/orders/authprobe-nonexistent-000/
+[08/Nov/2026 10:05:04] "GET /api/orders/authprobe-nonexistent-000/ HTTP/1.1" 404 6022
+[08/Nov/2026 10:05:04] "GET /api/documents/ HTTP/1.1" 200 121
+[08/Nov/2026 10:05:04] "GET /api/documents/ HTTP/1.1" 200 117
+Forbidden: /api/documents/dba57312-7266-44a7-b575-ef979a18f934/
+[08/Nov/2026 10:05:04] "GET /api/documents/dba57312-7266-44a7-b575-ef979a18f934/ HTTP/1.1" 403 63
+Forbidden: /api/documents/d87b39af-9187-46be-9c7e-1263bd569c5c/
+[08/Nov/2026 10:05:04] "GET /api/documents/d87b39af-9187-46be-9c7e-1263bd569c5c/ HTTP/1.1" 403 63
+Unauthorized: /api/documents/
+[08/Nov/2026 10:05:04] "GET /api/documents/ HTTP/1.1" 401 58
+Unauthorized: /api/documents/d87b39af-9187-46be-9c7e-1263bd569c5c/
+[08/Nov/2026 10:05:04] "GET /api/documents/d87b39af-9187-46be-9c7e-1263bd569c5c/ HTTP/1.1" 401 58
+Forbidden: /api/documents/dba57312-7266-44a7-b575-ef979a18f934/
+[08/Nov/2026 10:05:04] "GET /api/documents/dba57312-7266-44a7-b575-ef979a18f934/ HTTP/1.1" 403 63
+Not Found: /api/documents/authprobe-nonexistent-000/
+[08/Nov/2026 10:05:04] "GET /api/documents/authprobe-nonexistent-000/ HTTP/1.1" 404 6031
+[08/Nov/2026 10:05:04] "GET /api/shipments/ HTTP/1.1" 200 123
+[08/Nov/2026 10:05:04] "GET /api/shipments/ HTTP/1.1" 200 123
+[08/Nov/2026 10:05:04] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:04] "GET /api/shipments/4/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:04] "GET /api/shipments/1/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:04] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[08/Nov/2026 10:05:04] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[08/Nov/2026 10:05:04] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:04] "GET /api/shipments/4/ HTTP/1.1" 200 109
+Not Found: /api/shipments/5/
+[08/Nov/2026 10:05:04] "GET /api/shipments/5/ HTTP/1.1" 404 49
+Not Found: /api/shipments/6/
+[08/Nov/2026 10:05:04] "GET /api/shipments/6/ HTTP/1.1" 404 49
+Not Found: /api/shipments/0/
+[08/Nov/2026 10:05:04] "GET /api/shipments/0/ HTTP/1.1" 404 49
+Unauthorized: /api/shipments/
+[08/Nov/2026 10:05:04] "GET /api/shipments/ HTTP/1.1" 401 58
+Unauthorized: /api/shipments/1/
+[08/Nov/2026 10:05:04] "GET /api/shipments/1/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:04] "GET /api/shipments/3/ HTTP/1.1" 200 109
+Not Found: /api/shipments/authprobe-nonexistent-000/
+[08/Nov/2026 10:05:04] "GET /api/shipments/authprobe-nonexistent-000/ HTTP/1.1" 404 6031
+Not Found: /api/users/{user_id}/orders/
+[08/Nov/2026 10:05:04] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996
+Not Found: /api/users/{user_id}/orders/
+[08/Nov/2026 10:05:04] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996
+Not Found: /api/users/{user_id}/orders/
+[08/Nov/2026 10:05:04] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996

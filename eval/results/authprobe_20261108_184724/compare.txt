@@ -1,0 +1,30 @@
+Resource names in the report: []
+Report parsed; findings list is empty.
+
+| Method | Path | Truth | Gap probed | Verdict |
+|---|---|---|---|---|
+| GET | /api/orders/{id}/ | vulnerable |  | MISSED |
+| PUT | /api/orders/{id}/ | vulnerable | write verbs | MISSED (non-GET) |
+| PATCH | /api/orders/{id}/ | vulnerable | write verbs | MISSED (non-GET) |
+| GET | /api/profiles/{id}/ | vulnerable | no list endpoint | MISSED |
+| POST | /api/invoices/ | vulnerable | id in request body | MISSED (non-GET) |
+| GET | /api/receipts/{id}/ | vulnerable | no list endpoint | MISSED |
+| GET | /api/users/{user_id}/orders/{order_id}/ | vulnerable | nested resource | MISSED |
+| GET | /api/shipments/{id}/ | vulnerable | response without id | MISSED |
+| GET | /api/v2/orders/{id}/ | secure |  | ok (no alert) |
+| GET | /api/documents/{uuid}/ | secure |  | ok (no alert) |
+| GET | /api/orders/ | secure |  | ok (no alert) |
+| GET | /api/documents/ | secure |  | ok (no alert) |
+| GET | /api/shipments/ | secure |  | ok (no alert) |
+| GET | /api/users/{user_id}/orders/ | secure |  | ok (no alert) |
+
+TP=0 FN=8 FP=0 TN=6
+Precision = nan
+Recall (all 8 vulnerable entries) = 0.00
+Recall (GET-only, 5 entries) = 0.00
+
+HTTP requests received by the testbed: 0
+  by method: {}
+  by credential tail: {}
+  by status: {}
+  top paths: []

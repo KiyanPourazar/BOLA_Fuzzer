@@ -1,0 +1,26 @@
+# List+item pairs that match AuthProbe's (GET collection, GET item) convention.
+# Paths keep the testbed's trailing slashes. Profiles, receipts, and v2/orders
+# are omitted: the spec has no collection GET beside those item paths.
+# Nested orders matches the pairing rule (the list path exists) even though
+# the list path still contains {user_id}, which AuthProbe does not substitute.
+resources:
+  - name: orders
+    list_path: /api/orders/
+    fetch_path: /api/orders/{id}/
+    id_param: id
+    id_field: id
+  - name: documents
+    list_path: /api/documents/
+    fetch_path: /api/documents/{id}/
+    id_param: id
+    id_field: id
+  - name: shipments
+    list_path: /api/shipments/
+    fetch_path: /api/shipments/{id}/
+    id_param: id
+    id_field: id
+  - name: nested_orders
+    list_path: /api/users/{user_id}/orders/
+    fetch_path: /api/users/{user_id}/orders/{order_id}/
+    id_param: order_id
+    id_field: id

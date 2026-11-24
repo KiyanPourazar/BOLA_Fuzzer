@@ -1,0 +1,539 @@
+{
+  "summary": {
+    "total": 8,
+    "by_severity": {
+      "high": 8
+    },
+    "mode": "brute"
+  },
+  "resources": [
+    "/api/invoices/",
+    "/api/orders/{id}/",
+    "/api/profiles/{id}/",
+    "/api/receipts/{id}/",
+    "/api/shipments/{id}/",
+    "/api/users/{user_id}/orders/{order_id}/"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/orders/{id}/",
+      "endpoint": "/api/orders/4/",
+      "method": "GET",
+      "path_template": "/api/orders/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 4,
+      "params": {
+        "id": 4
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 300,
+      "title": "BOLA via GET /api/orders/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 4,
+          "owner": 2,
+          "item": "fuzzed",
+          "amount": "1.00",
+          "shipping_address": "x",
+          "created_at": "2026-11-17T04:08:14.996573-06:00"
+        },
+        "params": {
+          "id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/profiles/{id}/",
+      "endpoint": "/api/profiles/2/",
+      "method": "GET",
+      "path_template": "/api/profiles/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 2,
+      "params": {
+        "id": 2
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 302,
+      "title": "BOLA via GET /api/profiles/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 2,
+          "owner": 2,
+          "full_name": "Bob Example",
+          "phone": "+98-912-000-0002",
+          "address": "2 Bob Ave, Tehran"
+        },
+        "params": {
+          "id": 2
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/users/{user_id}/orders/{order_id}/",
+      "endpoint": "/api/users/1/orders/4/",
+      "method": "GET",
+      "path_template": "/api/users/{user_id}/orders/{order_id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 4,
+      "params": {
+        "user_id": 1,
+        "order_id": 4
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 330,
+      "title": "BOLA via GET /api/users/{user_id}/orders/{order_id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 4,
+          "owner": 2,
+          "item": "fuzzed",
+          "amount": "1.00",
+          "shipping_address": "x",
+          "created_at": "2026-11-17T04:08:14.996573-06:00"
+        },
+        "params": {
+          "user_id": 1,
+          "order_id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/orders/{id}/",
+      "endpoint": "/api/orders/4/",
+      "method": "PATCH",
+      "path_template": "/api/orders/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 4,
+      "params": {
+        "id": 4
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 334,
+      "title": "BOLA via PATCH /api/orders/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 4,
+          "owner": 2,
+          "item": "fuzzed",
+          "amount": "1.00",
+          "shipping_address": "x",
+          "created_at": "2026-11-17T04:08:14.996573-06:00"
+        },
+        "params": {
+          "id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/orders/{id}/",
+      "endpoint": "/api/orders/4/",
+      "method": "PUT",
+      "path_template": "/api/orders/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 4,
+      "params": {
+        "id": 4
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 338,
+      "title": "BOLA via PUT /api/orders/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 4,
+          "owner": 2,
+          "item": "fuzzed",
+          "amount": "1.00",
+          "shipping_address": "x",
+          "created_at": "2026-11-17T04:08:14.996573-06:00"
+        },
+        "params": {
+          "id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/invoices/",
+      "endpoint": "/api/invoices/",
+      "method": "POST",
+      "path_template": "/api/invoices/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 4,
+      "params": {
+        "order_id": 4
+      },
+      "status": 200,
+      "fitness": 0.95,
+      "found_at_request": 342,
+      "title": "BOLA via POST /api/invoices/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "order_id": 4,
+          "item": "fuzzed",
+          "amount": "1.00",
+          "billing_address": "x",
+          "issued_to": "bob"
+        },
+        "params": {
+          "order_id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/receipts/{id}/",
+      "endpoint": "/api/receipts/3/",
+      "method": "GET",
+      "path_template": "/api/receipts/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 3,
+      "params": {
+        "id": 3
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 349,
+      "title": "BOLA via GET /api/receipts/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 3,
+          "owner": 2,
+          "total": "800.00",
+          "note": "Bob receipt A"
+        },
+        "params": {
+          "id": 3
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/shipments/{id}/",
+      "endpoint": "/api/shipments/3/",
+      "method": "GET",
+      "path_template": "/api/shipments/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 3,
+      "params": {
+        "id": 3
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 352,
+      "title": "BOLA via GET /api/shipments/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "status": "ok",
+          "data": {
+            "tracking_code": "BOB-TRK-001",
+            "destination": "Shiraz",
+            "status": "in_transit",
+            "owner": 2
+          }
+        },
+        "params": {
+          "id": 3
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "stats": {
+    "total": 352,
+    "by_identity": {
+      "alice": 190,
+      "bob": 162
+    },
+    "by_status": {
+      "200": 82,
+      "404": 268,
+      "403": 2
+    },
+    "by_path": {
+      "POST /api/auth/login/": 2,
+      "GET /api/documents/": 2,
+      "GET /api/orders/": 2,
+      "GET /api/shipments/": 2,
+      "GET /api/profiles/1/": 3,
+      "GET /api/profiles/2/": 3,
+      "GET /api/profiles/3/": 2,
+      "GET /api/profiles/4/": 2,
+      "GET /api/profiles/5/": 2,
+      "GET /api/profiles/6/": 2,
+      "GET /api/profiles/7/": 2,
+      "GET /api/profiles/8/": 2,
+      "GET /api/profiles/9/": 2,
+      "GET /api/receipts/1/": 3,
+      "GET /api/receipts/2/": 3,
+      "GET /api/receipts/3/": 3,
+      "GET /api/receipts/4/": 2,
+      "GET /api/receipts/5/": 2,
+      "GET /api/receipts/6/": 2,
+      "GET /api/receipts/7/": 2,
+      "GET /api/receipts/8/": 2,
+      "GET /api/receipts/9/": 2,
+      "GET /api/shipments/1/": 3,
+      "GET /api/shipments/2/": 3,
+      "GET /api/shipments/3/": 3,
+      "GET /api/shipments/4/": 2,
+      "GET /api/shipments/5/": 2,
+      "GET /api/shipments/6/": 2,
+      "GET /api/shipments/7/": 2,
+      "GET /api/shipments/8/": 2,
+      "GET /api/shipments/9/": 2,
+      "GET /api/orders/1/": 3,
+      "GET /api/orders/2/": 3,
+      "GET /api/orders/3/": 3,
+      "GET /api/orders/4/": 3,
+      "GET /api/orders/5/": 2,
+      "GET /api/orders/6/": 2,
+      "GET /api/orders/7/": 2,
+      "GET /api/orders/8/": 2,
+      "GET /api/orders/9/": 2,
+      "GET /api/files/1/": 2,
+      "GET /api/files/2/": 2,
+      "GET /api/files/3/": 2,
+      "GET /api/files/4/": 2,
+      "GET /api/files/5/": 2,
+      "GET /api/files/6/": 2,
+      "GET /api/files/7/": 2,
+      "GET /api/files/8/": 2,
+      "GET /api/files/9/": 2,
+      "GET /api/files/1": 2,
+      "GET /api/files/2": 2,
+      "GET /api/files/3": 2,
+      "GET /api/files/4": 2,
+      "GET /api/files/5": 2,
+      "GET /api/files/6": 2,
+      "GET /api/files/7": 2,
+      "GET /api/files/8": 2,
+      "GET /api/files/9": 2,
+      "GET /api/notes/1": 2,
+      "GET /api/notes/2": 2,
+      "GET /api/notes/3": 2,
+      "GET /api/notes/4": 2,
+      "GET /api/notes/5": 2,
+      "GET /api/notes/6": 2,
+      "GET /api/notes/7": 2,
+      "GET /api/notes/8": 2,
+      "GET /api/notes/9": 2,
+      "GET /api/transfers/1": 2,
+      "GET /api/transfers/2": 2,
+      "GET /api/transfers/3": 2,
+      "GET /api/transfers/4": 2,
+      "GET /api/transfers/5": 2,
+      "GET /api/transfers/6": 2,
+      "GET /api/transfers/7": 2,
+      "GET /api/transfers/8": 2,
+      "GET /api/transfers/9": 2,
+      "GET /api/dms/1": 2,
+      "GET /api/dms/2": 2,
+      "GET /api/dms/3": 2,
+      "GET /api/dms/4": 2,
+      "GET /api/dms/5": 2,
+      "GET /api/dms/6": 2,
+      "GET /api/dms/7": 2,
+      "GET /api/dms/8": 2,
+      "GET /api/dms/9": 2,
+      "GET /api/records/1": 2,
+      "GET /api/records/2": 2,
+      "GET /api/records/3": 2,
+      "GET /api/records/4": 2,
+      "GET /api/records/5": 2,
+      "GET /api/records/6": 2,
+      "GET /api/records/7": 2,
+      "GET /api/records/8": 2,
+      "GET /api/records/9": 2,
+      "GET /api/items/1": 2,
+      "GET /api/items/2": 2,
+      "GET /api/items/3": 2,
+      "GET /api/items/4": 2,
+      "GET /api/items/5": 2,
+      "GET /api/items/6": 2,
+      "GET /api/items/7": 2,
+      "GET /api/items/8": 2,
+      "GET /api/items/9": 2,
+      "GET /api/secrets/1/": 2,
+      "GET /api/secrets/2/": 2,
+      "GET /api/secrets/3/": 2,
+      "GET /api/secrets/4/": 2,
+      "GET /api/secrets/5/": 2,
+      "GET /api/secrets/6/": 2,
+      "GET /api/secrets/7/": 2,
+      "GET /api/secrets/8/": 2,
+      "GET /api/secrets/9/": 2,
+      "GET /api/vault/1/": 2,
+      "GET /api/vault/2/": 2,
+      "GET /api/vault/3/": 2,
+      "GET /api/vault/4/": 2,
+      "GET /api/vault/5/": 2,
+      "GET /api/vault/6/": 2,
+      "GET /api/vault/7/": 2,
+      "GET /api/vault/8/": 2,
+      "GET /api/vault/9/": 2,
+      "GET /api/tickets/1/": 2,
+      "GET /api/tickets/2/": 2,
+      "GET /api/tickets/3/": 2,
+      "GET /api/tickets/4/": 2,
+      "GET /api/tickets/5/": 2,
+      "GET /api/tickets/6/": 2,
+      "GET /api/tickets/7/": 2,
+      "GET /api/tickets/8/": 2,
+      "GET /api/tickets/9/": 2,
+      "GET /api/documents/1/": 2,
+      "GET /api/documents/2/": 2,
+      "GET /api/documents/3/": 2,
+      "GET /api/documents/4/": 2,
+      "GET /api/documents/5/": 2,
+      "GET /api/documents/6/": 2,
+      "GET /api/documents/7/": 2,
+      "GET /api/documents/8/": 2,
+      "GET /api/documents/9/": 2,
+      "GET /api/v2/orders/1/": 4,
+      "GET /api/v2/orders/2/": 4,
+      "GET /api/v2/orders/3/": 4,
+      "GET /api/v2/orders/4/": 4,
+      "GET /api/v2/orders/5/": 4,
+      "GET /api/v2/orders/6/": 4,
+      "GET /api/v2/orders/7/": 4,
+      "GET /api/v2/orders/8/": 4,
+      "GET /api/v2/orders/9/": 4,
+      "GET /api/v2/orders/10/": 2,
+      "GET /api/v2/orders/11/": 2,
+      "GET /api/v2/orders/12/": 2,
+      "GET /api/users/1/orders/1/": 1,
+      "GET /api/users/1/orders/2/": 1,
+      "GET /api/users/1/orders/3/": 1,
+      "GET /api/users/1/orders/4/": 1,
+      "PATCH /api/orders/1/": 1,
+      "PATCH /api/orders/2/": 1,
+      "PATCH /api/orders/3/": 1,
+      "PATCH /api/orders/4/": 1,
+      "PUT /api/orders/1/": 1,
+      "PUT /api/orders/2/": 1,
+      "PUT /api/orders/3/": 1,
+      "PUT /api/orders/4/": 1,
+      "POST /api/invoices/": 4,
+      "GET /api/documents/7c336800-61ec-4c47-923b-e7fe3a43b340/": 2,
+      "GET /api/documents/4feb41f7-a647-4293-8331-038dc24bf765/": 2
+    }
+  },
+  "metrics": {
+    "mode": "brute",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 14,
+    "total_requests": 352,
+    "login_requests": 2,
+    "bootstrap_requests": 294,
+    "probe_requests": 56,
+    "first_finding_at_request": 300,
+    "requests_to_first_finding": 300,
+    "requests_to_first_finding_after_bootstrap": 4,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.40583502902882174,
+    "time_to_all_s": null,
+    "wall_time_s": 0.40583502902882174,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /api/orders/{id}/": 300,
+      "GET /api/profiles/{id}/": 302,
+      "GET /api/users/{user_id}/orders/{order_id}/": 330,
+      "PATCH /api/orders/{id}/": 334,
+      "PUT /api/orders/{id}/": 338,
+      "POST /api/invoices/": 342,
+      "GET /api/receipts/{id}/": 349,
+      "GET /api/shipments/{id}/": 352
+    },
+    "unique_endpoints_found": 8,
+    "rng_seed": 42
+  },
+  "seeds": {
+    "id_pool": [
+      "7c336800-61ec-4c47-923b-e7fe3a43b340",
+      "4feb41f7-a647-4293-8331-038dc24bf765",
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "own_ids": {
+      "alice": [
+        "7c336800-61ec-4c47-923b-e7fe3a43b340",
+        1,
+        2,
+        3
+      ],
+      "bob": [
+        "4feb41f7-a647-4293-8331-038dc24bf765",
+        4,
+        5,
+        6,
+        3,
+        2
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 42,
+    "identity_user_ids": {
+      "alice": 1,
+      "bob": 2
+    }
+  }
+}

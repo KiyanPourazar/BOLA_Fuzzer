@@ -1,0 +1,105 @@
+[08/Nov/2026 10:05:08] "GET /openapi.json HTTP/1.1" 200 34711
+[08/Nov/2026 10:05:08] "GET /openapi.json HTTP/1.1" 200 34711
+[08/Nov/2026 10:05:09] "GET /api/documents HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/documents/ HTTP/1.1" 200 121
+[08/Nov/2026 10:05:09] "GET /api/documents HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/documents/ HTTP/1.1" 200 117
+[08/Nov/2026 10:05:09] "GET /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10 HTTP/1.1" 301 0
+Forbidden: /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10/
+[08/Nov/2026 10:05:09] "GET /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10/ HTTP/1.1" 403 63
+[08/Nov/2026 10:05:09] "GET /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b HTTP/1.1" 301 0
+Forbidden: /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b/
+[08/Nov/2026 10:05:09] "GET /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b/ HTTP/1.1" 403 63
+[08/Nov/2026 10:05:09] "GET /api/documents HTTP/1.1" 301 0
+Unauthorized: /api/documents/
+[08/Nov/2026 10:05:09] "GET /api/documents/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b HTTP/1.1" 301 0
+Unauthorized: /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b/
+[08/Nov/2026 10:05:09] "GET /api/documents/fd388e0b-ea4b-4f01-98fb-74497499642b/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10 HTTP/1.1" 301 0
+Forbidden: /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10/
+[08/Nov/2026 10:05:09] "GET /api/documents/2c5167f2-3164-440f-b122-a4c26b4f1e10/ HTTP/1.1" 403 63
+Not Found: /api/documents/authprobe-nonexistent-000
+[08/Nov/2026 10:05:09] "GET /api/documents/authprobe-nonexistent-000 HTTP/1.1" 404 6028
+[08/Nov/2026 10:05:09] "GET /api/orders HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/ HTTP/1.1" 200 424
+[08/Nov/2026 10:05:09] "GET /api/orders HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/ HTTP/1.1" 200 417
+[08/Nov/2026 10:05:09] "GET /api/orders/4 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/4/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:09] "GET /api/orders/5 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/5/ HTTP/1.1" 200 136
+[08/Nov/2026 10:05:09] "GET /api/orders/6 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/6/ HTTP/1.1" 200 139
+[08/Nov/2026 10:05:09] "GET /api/orders/1 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/1/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:09] "GET /api/orders/2 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/2/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:09] "GET /api/orders/3 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/3/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:09] "GET /api/orders/2 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/2/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:09] "GET /api/orders/3 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/3/ HTTP/1.1" 200 141
+[08/Nov/2026 10:05:09] "GET /api/orders/4 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/4/ HTTP/1.1" 200 138
+[08/Nov/2026 10:05:09] "GET /api/orders/5 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/5/ HTTP/1.1" 200 136
+[08/Nov/2026 10:05:09] "GET /api/orders/6 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/6/ HTTP/1.1" 200 139
+[08/Nov/2026 10:05:09] "GET /api/orders/0 HTTP/1.1" 301 0
+Not Found: /api/orders/0/
+[08/Nov/2026 10:05:09] "GET /api/orders/0/ HTTP/1.1" 404 46
+[08/Nov/2026 10:05:09] "GET /api/orders HTTP/1.1" 301 0
+Unauthorized: /api/orders/
+[08/Nov/2026 10:05:09] "GET /api/orders/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/orders/1 HTTP/1.1" 301 0
+Unauthorized: /api/orders/1/
+[08/Nov/2026 10:05:09] "GET /api/orders/1/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/orders/4 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/orders/4/ HTTP/1.1" 200 138
+Not Found: /api/orders/authprobe-nonexistent-000
+[08/Nov/2026 10:05:09] "GET /api/orders/authprobe-nonexistent-000 HTTP/1.1" 404 6019
+[08/Nov/2026 10:05:09] "GET /api/shipments HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/ HTTP/1.1" 200 123
+[08/Nov/2026 10:05:09] "GET /api/shipments HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/ HTTP/1.1" 200 123
+[08/Nov/2026 10:05:09] "GET /api/shipments/3 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:09] "GET /api/shipments/4 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/4/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:09] "GET /api/shipments/1 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/1/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:09] "GET /api/shipments/2 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[08/Nov/2026 10:05:09] "GET /api/shipments/2 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[08/Nov/2026 10:05:09] "GET /api/shipments/3 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:09] "GET /api/shipments/4 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/4/ HTTP/1.1" 200 109
+[08/Nov/2026 10:05:09] "GET /api/shipments/5 HTTP/1.1" 301 0
+Not Found: /api/shipments/5/
+[08/Nov/2026 10:05:09] "GET /api/shipments/5/ HTTP/1.1" 404 49
+[08/Nov/2026 10:05:09] "GET /api/shipments/6 HTTP/1.1" 301 0
+Not Found: /api/shipments/6/
+[08/Nov/2026 10:05:09] "GET /api/shipments/6/ HTTP/1.1" 404 49
+[08/Nov/2026 10:05:09] "GET /api/shipments/0 HTTP/1.1" 301 0
+Not Found: /api/shipments/0/
+[08/Nov/2026 10:05:09] "GET /api/shipments/0/ HTTP/1.1" 404 49
+[08/Nov/2026 10:05:09] "GET /api/shipments HTTP/1.1" 301 0
+Unauthorized: /api/shipments/
+[08/Nov/2026 10:05:09] "GET /api/shipments/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/shipments/1 HTTP/1.1" 301 0
+Unauthorized: /api/shipments/1/
+[08/Nov/2026 10:05:09] "GET /api/shipments/1/ HTTP/1.1" 401 58
+[08/Nov/2026 10:05:09] "GET /api/shipments/3 HTTP/1.1" 301 0
+[08/Nov/2026 10:05:09] "GET /api/shipments/3/ HTTP/1.1" 200 109
+Not Found: /api/shipments/authprobe-nonexistent-000
+[08/Nov/2026 10:05:09] "GET /api/shipments/authprobe-nonexistent-000 HTTP/1.1" 404 6028
+Not Found: /api/users/{user_id}/orders
+[08/Nov/2026 10:05:09] "GET /api/users/%7Buser_id%7D/orders HTTP/1.1" 404 5993
+Not Found: /api/users/{user_id}/orders
+[08/Nov/2026 10:05:09] "GET /api/users/%7Buser_id%7D/orders HTTP/1.1" 404 5993
+Not Found: /api/users/{user_id}/orders
+[08/Nov/2026 10:05:09] "GET /api/users/%7Buser_id%7D/orders HTTP/1.1" 404 5993

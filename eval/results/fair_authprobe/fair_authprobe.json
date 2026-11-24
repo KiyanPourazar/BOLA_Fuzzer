@@ -1,0 +1,100 @@
+{
+  "tools": [
+    {
+      "tool": "AuthProbe default (spec:auto)",
+      "scope_get": {
+        "tp": 0,
+        "fn": 5,
+        "fp": 0,
+        "tn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "http": 0
+      },
+      "scope_all": {
+        "tp": 0,
+        "fn": 8,
+        "fp": 0,
+        "tn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "http": 0
+      },
+      "note": "Trailing-slash OpenAPI \u2192 zero resources selected; no /api probes."
+    },
+    {
+      "tool": "AuthProbe configured (manual resources)",
+      "scope_get": {
+        "tp": 2,
+        "fn": 3,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 0.4,
+        "http": 54
+      },
+      "scope_all": {
+        "tp": 2,
+        "fn": 6,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "http": 54
+      },
+      "note": "Found classic list+item GET orders + wrapped shipments; missed no-list/nested/writes/body-id."
+    },
+    {
+      "tool": "Our evo",
+      "scope_get": {
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "http": 334,
+        "probe": 38,
+        "bootstrap": 294
+      },
+      "scope_all": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "http": 334,
+        "probe": 38,
+        "bootstrap": 294
+      },
+      "note": "mode=evo; total=334 (bootstrap=294, probe=38)"
+    },
+    {
+      "tool": "Our brute",
+      "scope_get": {
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "http": 352,
+        "probe": 56,
+        "bootstrap": 294
+      },
+      "scope_all": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "http": 352,
+        "probe": 56,
+        "bootstrap": 294
+      },
+      "note": "mode=brute; total=352 (bootstrap=294, probe=56)"
+    }
+  ]
+}

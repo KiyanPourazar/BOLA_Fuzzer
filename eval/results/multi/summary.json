@@ -1,0 +1,310 @@
+[
+  {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 253,
+    "bootstrap_requests": 210,
+    "probe_requests": 41,
+    "first_finding_at_request": 223,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 2,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/notes/{id}",
+        "truth": "vuln",
+        "gap": "path-id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/notes/{id}",
+        "truth": "vuln",
+        "gap": "write",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/notes/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/notes/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "blog",
+    "title": "Blog notes BOLA"
+  },
+  {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 662,
+    "bootstrap_requests": 600,
+    "probe_requests": 60,
+    "first_finding_at_request": 614,
+    "requests_to_first_finding_after_bootstrap": 12,
+    "mode": "evo",
+    "unique_findings": 2,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/transfers/{id}",
+        "truth": "vuln",
+        "gap": "path-id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts/{account_id}/transfers/{transfer_id}",
+        "truth": "vuln",
+        "gap": "nested",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/transfers/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/accounts/{account_id}/transfers/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "bank",
+    "title": "Bank nested transfers"
+  },
+  {
+    "tp": 1,
+    "fn": 0,
+    "fp": 0,
+    "tn": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 224,
+    "bootstrap_requests": 192,
+    "probe_requests": 30,
+    "first_finding_at_request": 205,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 1,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/files/{id}",
+        "truth": "vuln",
+        "gap": "no list",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/vault/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "files",
+    "title": "Files without list"
+  },
+  {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 234,
+    "bootstrap_requests": 178,
+    "probe_requests": 54,
+    "first_finding_at_request": 191,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 2,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/orgs/{org_id}/projects/{id}",
+        "truth": "vuln",
+        "gap": "tenant bypass",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "POST",
+        "path": "/api/export/",
+        "truth": "vuln",
+        "gap": "body id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/orgs/{org_id}/projects/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orgs/{org_id}/projects/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "tenant",
+    "title": "Multi-tenant org bypass"
+  },
+  {
+    "tp": 1,
+    "fn": 0,
+    "fp": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 241,
+    "bootstrap_requests": 210,
+    "probe_requests": 29,
+    "first_finding_at_request": 223,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 1,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/dms/{id}",
+        "truth": "vuln",
+        "gap": "wrapped body",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/dms/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/dms/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "social",
+    "title": "Wrapped DMs"
+  },
+  {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 253,
+    "bootstrap_requests": 210,
+    "probe_requests": 41,
+    "first_finding_at_request": 223,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 2,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/records/{id}",
+        "truth": "vuln",
+        "gap": "path-id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/records/{id}",
+        "truth": "vuln",
+        "gap": "write",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/records/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/records/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "clinic",
+    "title": "Clinic records"
+  },
+  {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 3,
+    "precision": null,
+    "recall": null,
+    "total_requests": 233,
+    "bootstrap_requests": 194,
+    "probe_requests": 37,
+    "first_finding_at_request": null,
+    "requests_to_first_finding_after_bootstrap": null,
+    "mode": "evo",
+    "unique_findings": 0,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/items/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/items/{id}",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/items/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ],
+    "testbed": "secure",
+    "title": "All-secure negative control"
+  }
+]

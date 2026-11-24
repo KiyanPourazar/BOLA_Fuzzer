@@ -1,0 +1,462 @@
+[
+  {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 163,
+    "bootstrap_requests": 78,
+    "probe_requests": 83,
+    "first_finding_at_request": 91,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "mode": "evo",
+    "unique_findings": 8,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/profiles/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "POST",
+        "path": "/api/invoices/",
+        "truth": "vuln",
+        "gap": "id in request body",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/receipts/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/{order_id}/",
+        "truth": "vuln",
+        "gap": "nested resource",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/{id}/",
+        "truth": "vuln",
+        "gap": "response without id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/orders/{id}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/{uuid}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 156,
+    "bootstrap_requests": 78,
+    "probe_requests": 76,
+    "first_finding_at_request": 93,
+    "requests_to_first_finding_after_bootstrap": 13,
+    "mode": "seed_only",
+    "unique_findings": 8,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/profiles/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "POST",
+        "path": "/api/invoices/",
+        "truth": "vuln",
+        "gap": "id in request body",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/receipts/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/{order_id}/",
+        "truth": "vuln",
+        "gap": "nested resource",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/{id}/",
+        "truth": "vuln",
+        "gap": "response without id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/orders/{id}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/{uuid}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 164,
+    "bootstrap_requests": 78,
+    "probe_requests": 84,
+    "first_finding_at_request": 92,
+    "requests_to_first_finding_after_bootstrap": 12,
+    "mode": "random",
+    "unique_findings": 8,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/profiles/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "POST",
+        "path": "/api/invoices/",
+        "truth": "vuln",
+        "gap": "id in request body",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/receipts/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/{order_id}/",
+        "truth": "vuln",
+        "gap": "nested resource",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/{id}/",
+        "truth": "vuln",
+        "gap": "response without id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/orders/{id}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/{uuid}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "total_requests": 130,
+    "bootstrap_requests": 78,
+    "probe_requests": 50,
+    "first_finding_at_request": 88,
+    "requests_to_first_finding_after_bootstrap": 8,
+    "mode": "brute",
+    "unique_findings": 8,
+    "rows": [
+      {
+        "method": "GET",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/orders/{id}/",
+        "truth": "vuln",
+        "gap": "write verbs",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/profiles/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "POST",
+        "path": "/api/invoices/",
+        "truth": "vuln",
+        "gap": "id in request body",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/receipts/{id}/",
+        "truth": "vuln",
+        "gap": "no list endpoint",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/{order_id}/",
+        "truth": "vuln",
+        "gap": "nested resource",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/{id}/",
+        "truth": "vuln",
+        "gap": "response without id",
+        "verdict": "FOUND"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/orders/{id}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/{uuid}/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/documents/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/shipments/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/{user_id}/orders/",
+        "truth": "secure",
+        "gap": "",
+        "verdict": "ok"
+      }
+    ]
+  }
+]

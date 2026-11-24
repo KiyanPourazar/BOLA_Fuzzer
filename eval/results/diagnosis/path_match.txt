@@ -1,0 +1,23 @@
+paths_in_spec 13
+regex ^(?P<coll>/.+)/\{(?P<param>[^/}]+)\}$
+match=False /api/auth/login/
+match=False /api/documents/
+match=False /api/documents/{id}/
+match=False /api/invoices/
+match=False /api/orders/
+match=False /api/orders/{id}/
+match=False /api/profiles/{id}/
+match=False /api/receipts/{id}/
+match=False /api/shipments/
+match=False /api/shipments/{id}/
+match=False /api/users/{user_id}/orders/
+match=False /api/users/{user_id}/orders/{order_id}/
+match=False /api/v2/orders/{id}/
+regex_matches 0
+resources 0
+--- after rstrip ---
+documents list=/api/documents fetch=/api/documents/{id} id_param=id id_field=id
+orders list=/api/orders fetch=/api/orders/{id} id_param=id id_field=id
+shipments list=/api/shipments fetch=/api/shipments/{id} id_param=id id_field=id
+orders list=/api/users/{user_id}/orders fetch=/api/users/{user_id}/orders/{order_id} id_param=order_id id_field=id
+resources_after_strip 4

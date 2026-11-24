@@ -1,0 +1,85 @@
+[23/Nov/2026 09:07:50] "GET /openapi.json HTTP/1.1" 200 34711
+[23/Nov/2026 09:07:51] "GET /openapi.json HTTP/1.1" 200 34711
+[23/Nov/2026 09:07:51] "GET /openapi.json HTTP/1.1" 200 34711
+[23/Nov/2026 09:07:51] "GET /api/orders/ HTTP/1.1" 200 424
+[23/Nov/2026 09:07:51] "GET /api/orders/ HTTP/1.1" 200 417
+[23/Nov/2026 09:07:51] "GET /api/orders/4/ HTTP/1.1" 200 138
+[23/Nov/2026 09:07:51] "GET /api/orders/5/ HTTP/1.1" 200 136
+[23/Nov/2026 09:07:51] "GET /api/orders/6/ HTTP/1.1" 200 139
+[23/Nov/2026 09:07:51] "GET /api/orders/1/ HTTP/1.1" 200 141
+[23/Nov/2026 09:07:51] "GET /api/orders/2/ HTTP/1.1" 200 138
+[23/Nov/2026 09:07:51] "GET /api/orders/3/ HTTP/1.1" 200 141
+[23/Nov/2026 09:07:51] "GET /api/orders/2/ HTTP/1.1" 200 138
+[23/Nov/2026 09:07:51] "GET /api/orders/3/ HTTP/1.1" 200 141
+[23/Nov/2026 09:07:51] "GET /api/orders/4/ HTTP/1.1" 200 138
+[23/Nov/2026 09:07:51] "GET /api/orders/5/ HTTP/1.1" 200 136
+[23/Nov/2026 09:07:51] "GET /api/orders/6/ HTTP/1.1" 200 139
+Not Found: /api/orders/0/
+[23/Nov/2026 09:07:51] "GET /api/orders/0/ HTTP/1.1" 404 46
+Unauthorized: /api/orders/
+[23/Nov/2026 09:07:51] "GET /api/orders/ HTTP/1.1" 401 58
+Unauthorized: /api/orders/1/
+[23/Nov/2026 09:07:51] "GET /api/orders/1/ HTTP/1.1" 401 58
+[23/Nov/2026 09:07:51] "GET /api/orders/4/ HTTP/1.1" 200 138
+Not Found: /api/orders/authprobe-nonexistent-000/
+[23/Nov/2026 09:07:51] "GET /api/orders/authprobe-nonexistent-000/ HTTP/1.1" 404 6022
+[23/Nov/2026 09:07:51] "GET /api/documents/ HTTP/1.1" 200 121
+[23/Nov/2026 09:07:51] "GET /api/documents/ HTTP/1.1" 200 117
+Forbidden: /api/documents/db0391db-4cb2-49c3-99d6-4446f9c973d0/
+[23/Nov/2026 09:07:51] "GET /api/documents/db0391db-4cb2-49c3-99d6-4446f9c973d0/ HTTP/1.1" 403 63
+Forbidden: /api/documents/9e96d956-42cb-49ba-af6c-4b5f393f1cdc/
+[23/Nov/2026 09:07:51] "GET /api/documents/9e96d956-42cb-49ba-af6c-4b5f393f1cdc/ HTTP/1.1" 403 63
+Unauthorized: /api/documents/
+[23/Nov/2026 09:07:51] "GET /api/documents/ HTTP/1.1" 401 58
+Unauthorized: /api/documents/9e96d956-42cb-49ba-af6c-4b5f393f1cdc/
+[23/Nov/2026 09:07:51] "GET /api/documents/9e96d956-42cb-49ba-af6c-4b5f393f1cdc/ HTTP/1.1" 401 58
+Forbidden: /api/documents/db0391db-4cb2-49c3-99d6-4446f9c973d0/
+[23/Nov/2026 09:07:51] "GET /api/documents/db0391db-4cb2-49c3-99d6-4446f9c973d0/ HTTP/1.1" 403 63
+Not Found: /api/documents/authprobe-nonexistent-000/
+[23/Nov/2026 09:07:51] "GET /api/documents/authprobe-nonexistent-000/ HTTP/1.1" 404 6031
+[23/Nov/2026 09:07:51] "GET /api/shipments/ HTTP/1.1" 200 123
+[23/Nov/2026 09:07:51] "GET /api/shipments/ HTTP/1.1" 200 123
+[23/Nov/2026 09:07:51] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[23/Nov/2026 09:07:51] "GET /api/shipments/4/ HTTP/1.1" 200 109
+[23/Nov/2026 09:07:51] "GET /api/shipments/1/ HTTP/1.1" 200 109
+[23/Nov/2026 09:07:51] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[23/Nov/2026 09:07:51] "GET /api/shipments/2/ HTTP/1.1" 200 110
+[23/Nov/2026 09:07:52] "GET /api/shipments/3/ HTTP/1.1" 200 109
+[23/Nov/2026 09:07:52] "GET /api/shipments/4/ HTTP/1.1" 200 109
+Not Found: /api/shipments/5/
+[23/Nov/2026 09:07:52] "GET /api/shipments/5/ HTTP/1.1" 404 49
+Not Found: /api/shipments/6/
+[23/Nov/2026 09:07:52] "GET /api/shipments/6/ HTTP/1.1" 404 49
+Not Found: /api/shipments/0/
+[23/Nov/2026 09:07:52] "GET /api/shipments/0/ HTTP/1.1" 404 49
+Unauthorized: /api/shipments/
+[23/Nov/2026 09:07:52] "GET /api/shipments/ HTTP/1.1" 401 58
+Unauthorized: /api/shipments/1/
+[23/Nov/2026 09:07:52] "GET /api/shipments/1/ HTTP/1.1" 401 58
+[23/Nov/2026 09:07:52] "GET /api/shipments/3/ HTTP/1.1" 200 109
+Not Found: /api/shipments/authprobe-nonexistent-000/
+[23/Nov/2026 09:07:52] "GET /api/shipments/authprobe-nonexistent-000/ HTTP/1.1" 404 6031
+Not Found: /api/profiles/
+[23/Nov/2026 09:07:52] "GET /api/profiles/ HTTP/1.1" 404 5950
+Not Found: /api/profiles/
+[23/Nov/2026 09:07:52] "GET /api/profiles/ HTTP/1.1" 404 5950
+Not Found: /api/profiles/
+[23/Nov/2026 09:07:52] "GET /api/profiles/ HTTP/1.1" 404 5950
+Not Found: /api/receipts/
+[23/Nov/2026 09:07:52] "GET /api/receipts/ HTTP/1.1" 404 5950
+Not Found: /api/receipts/
+[23/Nov/2026 09:07:52] "GET /api/receipts/ HTTP/1.1" 404 5950
+Not Found: /api/receipts/
+[23/Nov/2026 09:07:52] "GET /api/receipts/ HTTP/1.1" 404 5950
+Not Found: /api/v2/orders/
+[23/Nov/2026 09:07:52] "GET /api/v2/orders/ HTTP/1.1" 404 5953
+Not Found: /api/v2/orders/
+[23/Nov/2026 09:07:52] "GET /api/v2/orders/ HTTP/1.1" 404 5953
+Not Found: /api/v2/orders/
+[23/Nov/2026 09:07:52] "GET /api/v2/orders/ HTTP/1.1" 404 5953
+Not Found: /api/users/{user_id}/orders/
+[23/Nov/2026 09:07:52] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996
+Not Found: /api/users/{user_id}/orders/
+[23/Nov/2026 09:07:52] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996
+Not Found: /api/users/{user_id}/orders/
+[23/Nov/2026 09:07:52] "GET /api/users/%7Buser_id%7D/orders/ HTTP/1.1" 404 5996

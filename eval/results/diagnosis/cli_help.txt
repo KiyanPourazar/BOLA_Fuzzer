@@ -1,0 +1,15 @@
+usage: authprobe scan [-h] --config CONFIG
+                      [--format {console,json,md,junit} [{console,json,md,junit} ...]]
+                      [--out OUT] [--fail-on {info,low,medium,high,critical}]
+                      [--i-have-authorization]
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       path to config YAML
+  --format {console,json,md,junit} [{console,json,md,junit} ...]
+                        output formats
+  --out OUT             directory to write report files
+  --fail-on {info,low,medium,high,critical}
+                        min severity that fails the build
+  --i-have-authorization
+                        acknowledge authorization to scan a non-local target

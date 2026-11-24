@@ -1,0 +1,13 @@
+Starting task FuzzLean...
+Using python: 'python3' (Python 3.14.10)
+Request coverage (successful / total): 0 / 17
+Attempted requests: 13 / 17
+Bugs were found!
+Bug buckets:
+
+InvalidValueChecker_500: 3
+PayloadBodyChecker_500: 26
+main_driver_500: 4
+See 'coverage_failures_to_investigate.txt' to investigate API coverage.
+Task FuzzLean succeeded.
+Collecting logs...

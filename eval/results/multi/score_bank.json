@@ -1,0 +1,52 @@
+{
+  "tp": 2,
+  "fn": 0,
+  "fp": 0,
+  "tn": 3,
+  "precision": 1.0,
+  "recall": 1.0,
+  "total_requests": 662,
+  "bootstrap_requests": 600,
+  "probe_requests": 60,
+  "first_finding_at_request": 614,
+  "requests_to_first_finding_after_bootstrap": 12,
+  "mode": "evo",
+  "unique_findings": 2,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/transfers/{id}",
+      "truth": "vuln",
+      "gap": "path-id",
+      "verdict": "FOUND"
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts/{account_id}/transfers/{transfer_id}",
+      "truth": "vuln",
+      "gap": "nested",
+      "verdict": "FOUND"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/transfers/{id}",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts/",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts/{account_id}/transfers/",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    }
+  ]
+}

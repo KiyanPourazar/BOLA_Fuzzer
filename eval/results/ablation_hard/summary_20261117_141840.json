@@ -1,0 +1,143 @@
+{
+  "config": {
+    "hard_n": 200,
+    "id_max": 5000,
+    "n_reps": 3,
+    "budgets": [
+      200,
+      1000
+    ],
+    "modes": [
+      "evo",
+      "seed_only",
+      "random",
+      "brute"
+    ],
+    "expected_vuln": 2,
+    "blind_pool": true,
+    "smart_seeds": false,
+    "full": false
+  },
+  "cells": [
+    {
+      "mode": "brute",
+      "budget": 200,
+      "n": 3,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "precision_mean": null,
+      "precision_std": null,
+      "success_mean": 0.0,
+      "success_std": 0.0,
+      "req_to_first_mean": null,
+      "req_to_first_std": null,
+      "req_to_all_mean": null,
+      "req_to_all_std": null
+    },
+    {
+      "mode": "evo",
+      "budget": 200,
+      "n": 3,
+      "recall_mean": 0.3333333333333333,
+      "recall_std": 0.0,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 0.0,
+      "success_std": 0.0,
+      "req_to_first_mean": 94.0,
+      "req_to_first_std": 3.605551275463989,
+      "req_to_all_mean": null,
+      "req_to_all_std": null
+    },
+    {
+      "mode": "random",
+      "budget": 200,
+      "n": 3,
+      "recall_mean": 0.2222222222222222,
+      "recall_std": 0.19245008972987523,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 0.0,
+      "success_std": 0.0,
+      "req_to_first_mean": 116.5,
+      "req_to_first_std": 21.920310216782973,
+      "req_to_all_mean": null,
+      "req_to_all_std": null
+    },
+    {
+      "mode": "seed_only",
+      "budget": 200,
+      "n": 3,
+      "recall_mean": 0.1111111111111111,
+      "recall_std": 0.19245008972987523,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 0.0,
+      "success_std": 0.0,
+      "req_to_first_mean": 74.0,
+      "req_to_first_std": 0.0,
+      "req_to_all_mean": null,
+      "req_to_all_std": null
+    },
+    {
+      "mode": "brute",
+      "budget": 1000,
+      "n": 3,
+      "recall_mean": 0.4444444444444444,
+      "recall_std": 0.19245008972987523,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 0.3333333333333333,
+      "success_std": 0.5773502691896257,
+      "req_to_first_mean": 551.0,
+      "req_to_first_std": 245.95121467478057,
+      "req_to_all_mean": 432.0,
+      "req_to_all_std": 0.0
+    },
+    {
+      "mode": "evo",
+      "budget": 1000,
+      "n": 3,
+      "recall_mean": 0.6666666666666666,
+      "recall_std": 0.0,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 1.0,
+      "success_std": 0.0,
+      "req_to_first_mean": 96.0,
+      "req_to_first_std": 12.0,
+      "req_to_all_mean": 214.66666666666666,
+      "req_to_all_std": 15.50268793897798
+    },
+    {
+      "mode": "random",
+      "budget": 1000,
+      "n": 3,
+      "recall_mean": 0.3333333333333333,
+      "recall_std": 0.3333333333333333,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "success_mean": 0.3333333333333333,
+      "success_std": 0.5773502691896257,
+      "req_to_first_mean": 134.5,
+      "req_to_first_std": 13.435028842544403,
+      "req_to_all_mean": 410.0,
+      "req_to_all_std": 0.0
+    },
+    {
+      "mode": "seed_only",
+      "budget": 1000,
+      "n": 3,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "precision_mean": null,
+      "precision_std": null,
+      "success_mean": 0.0,
+      "success_std": 0.0,
+      "req_to_first_mean": null,
+      "req_to_first_std": null,
+      "req_to_all_mean": null,
+      "req_to_all_std": null
+    }
+  ]
+}

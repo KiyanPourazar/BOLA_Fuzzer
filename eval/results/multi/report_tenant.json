@@ -1,0 +1,263 @@
+{
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "high": 2
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/api/export/",
+    "/api/orgs/{org_id}/projects/{id}/"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/orgs/{org_id}/projects/{id}/",
+      "endpoint": "/api/orgs/1/projects/4/",
+      "method": "GET",
+      "path_template": "/api/orgs/{org_id}/projects/{id}/",
+      "attacker": "alice",
+      "victim": "unknown",
+      "object_id": 4,
+      "params": {
+        "org_id": 1,
+        "id": 4
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 191,
+      "title": "BOLA via GET /api/orgs/{org_id}/projects/{id}/",
+      "description": "alice accessed object owned by unknown",
+      "evidence": {
+        "body": {
+          "id": 4,
+          "org_id": 2,
+          "owner": "bob",
+          "name": "BobData"
+        },
+        "params": {
+          "org_id": 1,
+          "id": 4
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/export/",
+      "endpoint": "/api/export/",
+      "method": "POST",
+      "path_template": "/api/export/",
+      "attacker": "bob",
+      "victim": "alice",
+      "object_id": 2,
+      "params": {
+        "project_id": 2
+      },
+      "status": 200,
+      "fitness": 0.95,
+      "found_at_request": 234,
+      "title": "BOLA via POST /api/export/",
+      "description": "bob accessed object owned by alice",
+      "evidence": {
+        "body": {
+          "project_id": 2,
+          "exported_by": "bob",
+          "issued_to": "alice",
+          "blob": "data-AliceOps"
+        },
+        "params": {
+          "project_id": 2
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "stats": {
+    "total": 234,
+    "by_identity": {
+      "alice": 111,
+      "bob": 123
+    },
+    "by_status": {
+      "200": 17,
+      "404": 204,
+      "403": 13
+    },
+    "by_path": {
+      "POST /api/auth/login/": 2,
+      "GET /api/orgs/": 2,
+      "GET /api/profiles/1/": 2,
+      "GET /api/profiles/2/": 2,
+      "GET /api/profiles/3/": 2,
+      "GET /api/profiles/4/": 2,
+      "GET /api/profiles/5/": 2,
+      "GET /api/profiles/6/": 2,
+      "GET /api/profiles/7/": 2,
+      "GET /api/profiles/8/": 2,
+      "GET /api/receipts/1/": 2,
+      "GET /api/receipts/2/": 2,
+      "GET /api/receipts/3/": 2,
+      "GET /api/receipts/4/": 2,
+      "GET /api/receipts/5/": 2,
+      "GET /api/receipts/6/": 2,
+      "GET /api/receipts/7/": 2,
+      "GET /api/receipts/8/": 2,
+      "GET /api/shipments/1/": 2,
+      "GET /api/shipments/2/": 2,
+      "GET /api/shipments/3/": 2,
+      "GET /api/shipments/4/": 2,
+      "GET /api/shipments/5/": 2,
+      "GET /api/shipments/6/": 2,
+      "GET /api/shipments/7/": 2,
+      "GET /api/shipments/8/": 2,
+      "GET /api/orders/1/": 2,
+      "GET /api/orders/2/": 2,
+      "GET /api/orders/3/": 2,
+      "GET /api/orders/4/": 2,
+      "GET /api/orders/5/": 2,
+      "GET /api/orders/6/": 2,
+      "GET /api/orders/7/": 2,
+      "GET /api/orders/8/": 2,
+      "GET /api/files/1/": 2,
+      "GET /api/files/2/": 2,
+      "GET /api/files/3/": 2,
+      "GET /api/files/4/": 2,
+      "GET /api/files/5/": 2,
+      "GET /api/files/6/": 2,
+      "GET /api/files/7/": 2,
+      "GET /api/files/8/": 2,
+      "GET /api/files/1": 2,
+      "GET /api/files/2": 2,
+      "GET /api/files/3": 2,
+      "GET /api/files/4": 2,
+      "GET /api/files/5": 2,
+      "GET /api/files/6": 2,
+      "GET /api/files/7": 2,
+      "GET /api/files/8": 2,
+      "GET /api/notes/1": 2,
+      "GET /api/notes/2": 2,
+      "GET /api/notes/3": 2,
+      "GET /api/notes/4": 2,
+      "GET /api/notes/5": 2,
+      "GET /api/notes/6": 2,
+      "GET /api/notes/7": 2,
+      "GET /api/notes/8": 2,
+      "GET /api/transfers/1": 2,
+      "GET /api/transfers/2": 2,
+      "GET /api/transfers/3": 2,
+      "GET /api/transfers/4": 2,
+      "GET /api/transfers/5": 2,
+      "GET /api/transfers/6": 2,
+      "GET /api/transfers/7": 2,
+      "GET /api/transfers/8": 2,
+      "GET /api/dms/1": 2,
+      "GET /api/dms/2": 2,
+      "GET /api/dms/3": 2,
+      "GET /api/dms/4": 2,
+      "GET /api/dms/5": 2,
+      "GET /api/dms/6": 2,
+      "GET /api/dms/7": 2,
+      "GET /api/dms/8": 2,
+      "GET /api/records/1": 2,
+      "GET /api/records/2": 2,
+      "GET /api/records/3": 2,
+      "GET /api/records/4": 2,
+      "GET /api/records/5": 2,
+      "GET /api/records/6": 2,
+      "GET /api/records/7": 2,
+      "GET /api/records/8": 2,
+      "GET /api/items/1": 2,
+      "GET /api/items/2": 2,
+      "GET /api/items/3": 2,
+      "GET /api/items/4": 2,
+      "GET /api/items/5": 2,
+      "GET /api/items/6": 2,
+      "GET /api/items/7": 2,
+      "GET /api/items/8": 2,
+      "GET /api/orgs/1/projects/12/": 1,
+      "GET /api/orgs/2/projects/4/": 1,
+      "GET /api/orgs/1/projects/2/": 1,
+      "GET /api/orgs/1/projects/7/": 1,
+      "GET /api/orgs/1/projects/9/": 1,
+      "GET /api/orgs/1/projects/4/": 1,
+      "GET /api/orgs/2/projects/8/": 1,
+      "GET /api/orgs/2/projects/3/": 1,
+      "GET /api/orgs/2/projects/5/": 1,
+      "GET /api/orgs/1/projects/6/": 1,
+      "GET /api/orgs/2/projects/12/": 1,
+      "GET /api/v2/orgs/2/projects/4/": 1,
+      "GET /api/v2/orgs/2/projects/11/": 1,
+      "GET /api/v2/orgs/2/projects/5/": 1,
+      "GET /api/v2/orgs/1/projects/12/": 1,
+      "GET /api/v2/orgs/2/projects/10/": 1,
+      "GET /api/v2/orgs/2/projects/7/": 1,
+      "GET /api/v2/orgs/2/projects/3/": 1,
+      "GET /api/v2/orgs/2/projects/1/": 1,
+      "GET /api/v2/orgs/1/projects/11/": 2,
+      "GET /api/v2/orgs/1/projects/7/": 1,
+      "GET /api/v2/orgs/1/projects/3/": 2,
+      "GET /api/v2/orgs/2/projects/6/": 1,
+      "GET /api/v2/orgs/5/projects/4/": 1,
+      "GET /api/v2/orgs/3/projects/3/": 1,
+      "GET /api/v2/orgs/10/projects/3/": 1,
+      "GET /api/v2/orgs/12/projects/11/": 1,
+      "GET /api/v2/orgs/4/projects/4/": 1,
+      "GET /api/v2/orgs/1/projects/4/": 2,
+      "GET /api/v2/orgs/4/projects/3/": 1,
+      "GET /api/v2/orgs/5/projects/3/": 1,
+      "GET /api/v2/orgs/8/projects/4/": 1,
+      "GET /api/v2/orgs/3/projects/4/": 1,
+      "GET /api/v2/orgs/2/projects/2/": 1,
+      "GET /api/v2/orgs/10/projects/4/": 1,
+      "POST /api/export/": 16
+    }
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "extra_id_max": null,
+    "id_pool_size": 12,
+    "total_requests": 234,
+    "login_requests": 2,
+    "bootstrap_requests": 178,
+    "probe_requests": 54,
+    "first_finding_at_request": 191,
+    "requests_to_first_finding": 191,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "first_finding_by_endpoint": {
+      "GET /api/orgs/{org_id}/projects/{id}/": 191,
+      "POST /api/export/": 234
+    },
+    "unique_endpoints_found": 2
+  },
+  "seeds": {
+    "id_pool": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "owner_by_resource_id": {
+      "/api/orgs/|1": "alice",
+      "/api/orgs/{id}/|1": "alice",
+      "/api/orgs/|2": "bob",
+      "/api/orgs/{id}/|2": "bob"
+    },
+    "identity_user_ids": {
+      "alice": 1,
+      "bob": 2
+    }
+  }
+}

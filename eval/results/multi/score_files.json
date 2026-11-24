@@ -1,0 +1,31 @@
+{
+  "tp": 1,
+  "fn": 0,
+  "fp": 0,
+  "tn": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "total_requests": 224,
+  "bootstrap_requests": 192,
+  "probe_requests": 30,
+  "first_finding_at_request": 205,
+  "requests_to_first_finding_after_bootstrap": 11,
+  "mode": "evo",
+  "unique_findings": 1,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/files/{id}",
+      "truth": "vuln",
+      "gap": "no list",
+      "verdict": "FOUND"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vault/{id}",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    }
+  ]
+}

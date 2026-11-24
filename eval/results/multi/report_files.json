@@ -1,0 +1,202 @@
+{
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "high": 1
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/api/files/{id}/"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/files/{id}/",
+      "endpoint": "/api/files/3/",
+      "method": "GET",
+      "path_template": "/api/files/{id}/",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 3,
+      "params": {
+        "id": 3
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 205,
+      "title": "BOLA via GET /api/files/{id}/",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 3,
+          "owner": 2,
+          "name": "b-cv.pdf",
+          "secret": "bob-cv"
+        },
+        "params": {
+          "id": 3
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "stats": {
+    "total": 224,
+    "by_identity": {
+      "alice": 114,
+      "bob": 110
+    },
+    "by_status": {
+      "200": 32,
+      "404": 165,
+      "403": 27
+    },
+    "by_path": {
+      "POST /api/auth/login/": 2,
+      "GET /api/profiles/1/": 2,
+      "GET /api/profiles/2/": 2,
+      "GET /api/profiles/3/": 2,
+      "GET /api/profiles/4/": 2,
+      "GET /api/profiles/5/": 2,
+      "GET /api/profiles/6/": 2,
+      "GET /api/profiles/7/": 2,
+      "GET /api/profiles/8/": 2,
+      "GET /api/receipts/1/": 2,
+      "GET /api/receipts/2/": 2,
+      "GET /api/receipts/3/": 2,
+      "GET /api/receipts/4/": 2,
+      "GET /api/receipts/5/": 2,
+      "GET /api/receipts/6/": 2,
+      "GET /api/receipts/7/": 2,
+      "GET /api/receipts/8/": 2,
+      "GET /api/shipments/1/": 2,
+      "GET /api/shipments/2/": 2,
+      "GET /api/shipments/3/": 2,
+      "GET /api/shipments/4/": 2,
+      "GET /api/shipments/5/": 2,
+      "GET /api/shipments/6/": 2,
+      "GET /api/shipments/7/": 2,
+      "GET /api/shipments/8/": 2,
+      "GET /api/orders/1/": 2,
+      "GET /api/orders/2/": 2,
+      "GET /api/orders/3/": 2,
+      "GET /api/orders/4/": 2,
+      "GET /api/orders/5/": 2,
+      "GET /api/orders/6/": 2,
+      "GET /api/orders/7/": 2,
+      "GET /api/orders/8/": 2,
+      "GET /api/files/1/": 4,
+      "GET /api/files/2/": 3,
+      "GET /api/files/3/": 3,
+      "GET /api/files/4/": 4,
+      "GET /api/files/5/": 2,
+      "GET /api/files/6/": 2,
+      "GET /api/files/7/": 2,
+      "GET /api/files/8/": 2,
+      "GET /api/files/1": 2,
+      "GET /api/files/2": 2,
+      "GET /api/files/3": 2,
+      "GET /api/files/4": 2,
+      "GET /api/files/5": 2,
+      "GET /api/files/6": 2,
+      "GET /api/files/7": 2,
+      "GET /api/files/8": 2,
+      "GET /api/notes/1": 2,
+      "GET /api/notes/2": 2,
+      "GET /api/notes/3": 2,
+      "GET /api/notes/4": 2,
+      "GET /api/notes/5": 2,
+      "GET /api/notes/6": 2,
+      "GET /api/notes/7": 2,
+      "GET /api/notes/8": 2,
+      "GET /api/transfers/1": 2,
+      "GET /api/transfers/2": 2,
+      "GET /api/transfers/3": 2,
+      "GET /api/transfers/4": 2,
+      "GET /api/transfers/5": 2,
+      "GET /api/transfers/6": 2,
+      "GET /api/transfers/7": 2,
+      "GET /api/transfers/8": 2,
+      "GET /api/dms/1": 2,
+      "GET /api/dms/2": 2,
+      "GET /api/dms/3": 2,
+      "GET /api/dms/4": 2,
+      "GET /api/dms/5": 2,
+      "GET /api/dms/6": 2,
+      "GET /api/dms/7": 2,
+      "GET /api/dms/8": 2,
+      "GET /api/records/1": 2,
+      "GET /api/records/2": 2,
+      "GET /api/records/3": 2,
+      "GET /api/records/4": 2,
+      "GET /api/records/5": 2,
+      "GET /api/records/6": 2,
+      "GET /api/records/7": 2,
+      "GET /api/records/8": 2,
+      "GET /api/items/1": 2,
+      "GET /api/items/2": 2,
+      "GET /api/items/3": 2,
+      "GET /api/items/4": 2,
+      "GET /api/items/5": 2,
+      "GET /api/items/6": 2,
+      "GET /api/items/7": 2,
+      "GET /api/items/8": 2,
+      "GET /api/vault/1/": 4,
+      "GET /api/vault/2/": 4,
+      "GET /api/vault/3/": 4,
+      "GET /api/vault/4/": 4,
+      "GET /api/vault/5/": 3,
+      "GET /api/vault/6/": 3,
+      "GET /api/vault/7/": 3,
+      "GET /api/vault/8/": 3,
+      "GET /api/files/11/": 1,
+      "GET /api/files/10/": 2,
+      "GET /api/files/9/": 1,
+      "GET /api/files/12/": 1,
+      "GET /api/vault/9/": 1,
+      "GET /api/vault/11/": 2,
+      "GET /api/vault/10/": 2,
+      "GET /api/vault/12/": 2
+    }
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "extra_id_max": null,
+    "id_pool_size": 12,
+    "total_requests": 224,
+    "login_requests": 2,
+    "bootstrap_requests": 192,
+    "probe_requests": 30,
+    "first_finding_at_request": 205,
+    "requests_to_first_finding": 205,
+    "requests_to_first_finding_after_bootstrap": 11,
+    "first_finding_by_endpoint": {
+      "GET /api/files/{id}/": 205
+    },
+    "unique_endpoints_found": 1
+  },
+  "seeds": {
+    "id_pool": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "owner_by_resource_id": {},
+    "identity_user_ids": {
+      "alice": 1,
+      "bob": 2
+    }
+  }
+}

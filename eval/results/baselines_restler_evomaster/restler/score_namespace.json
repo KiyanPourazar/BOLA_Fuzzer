@@ -1,0 +1,18 @@
+{
+  "tool": "RESTler-namespace",
+  "metric_A_reported_bola": {
+    "reported": [],
+    "tp_reported": 0,
+    "fn_reported": 8,
+    "recall_reported": 0.0
+  },
+  "metric_B_triggered_via_log": {
+    "n_requests": 30,
+    "triggered": [],
+    "tp_triggered": 0,
+    "fn_triggered": 8,
+    "recall_triggered": 0.0,
+    "details": []
+  },
+  "note": "Metric A = explicit BOLA/IDOR/authz detection in tool output. Metric B = alice-token traffic got HTTP 200 on bob-owned planted ids (exercise, not report)."
+}

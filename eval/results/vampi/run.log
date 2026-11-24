@@ -1,0 +1,4 @@
+Mode: evo
+Findings (unique endpoints): 0
+HTTP: total=321 bootstrap=236 probe=83 first_finding_at=None
+Wrote eval/results/vampi/evo_report.json

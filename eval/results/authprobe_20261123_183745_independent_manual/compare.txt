@@ -1,0 +1,34 @@
+Resource names in the report: ['orders', 'documents', 'shipments', 'profiles', 'receipts', 'v2_orders', 'nested_orders']
+
+| Method | Path | Truth | Gap probed | Verdict |
+|---|---|---|---|---|
+| GET | /api/orders/{id}/ | vulnerable |  | FOUND |
+| PUT | /api/orders/{id}/ | vulnerable | write verbs | MISSED (non-GET) |
+| PATCH | /api/orders/{id}/ | vulnerable | write verbs | MISSED (non-GET) |
+| GET | /api/profiles/{id}/ | vulnerable | no list endpoint | MISSED |
+| POST | /api/invoices/ | vulnerable | id in request body | MISSED (non-GET) |
+| GET | /api/receipts/{id}/ | vulnerable | no list endpoint | MISSED |
+| GET | /api/users/{user_id}/orders/{order_id}/ | vulnerable | nested resource | MISSED |
+| GET | /api/shipments/{id}/ | vulnerable | response without id | FOUND |
+| GET | /api/v2/orders/{id}/ | secure |  | ok (no alert) |
+| GET | /api/documents/{uuid}/ | secure |  | ok (no alert) |
+| GET | /api/orders/ | secure |  | ok (no alert) |
+| GET | /api/documents/ | secure |  | ok (no alert) |
+| GET | /api/shipments/ | secure |  | ok (no alert) |
+| GET | /api/users/{user_id}/orders/ | secure |  | ok (no alert) |
+
+TP=2 FN=6 FP=0 TN=6
+Precision = 1.00
+Recall (all 8 vulnerable entries) = 0.25
+Recall (GET-only, 5 entries) = 0.40
+
+Informational / other findings:
+  - enumerable_id [medium] /api/orders/{id}/
+  - existence_oracle [low] /api/documents/{id}/
+  - enumerable_id [medium] /api/shipments/{id}/
+
+HTTP requests received by the testbed: 54
+  by method: {'GET': 54}
+  by credential tail: {'299390': 31, '7a9de7': 13, '(no auth)': 10}
+  by status: {200: 26, 401: 6, 403: 3, 404: 19}
+  top paths: [('/orders/{}', 14), ('/shipments/{}', 12), ('/orders', 3), ('/documents', 3), ('/shipments', 3), ('/profiles', 3), ('/receipts', 3), ('/v2/orders', 3)]

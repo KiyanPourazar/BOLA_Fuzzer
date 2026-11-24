@@ -1,0 +1,45 @@
+{
+  "tp": 2,
+  "fn": 0,
+  "fp": 0,
+  "tn": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "total_requests": 253,
+  "bootstrap_requests": 210,
+  "probe_requests": 41,
+  "first_finding_at_request": 223,
+  "requests_to_first_finding_after_bootstrap": 11,
+  "mode": "evo",
+  "unique_findings": 2,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/records/{id}",
+      "truth": "vuln",
+      "gap": "path-id",
+      "verdict": "FOUND"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/records/{id}",
+      "truth": "vuln",
+      "gap": "write",
+      "verdict": "FOUND"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/records/{id}",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/api/records/",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    }
+  ]
+}

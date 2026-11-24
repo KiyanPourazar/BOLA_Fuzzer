@@ -1,0 +1,43 @@
+# Token-free resource list for an optional AuthProbe run.
+# When this block is present, AuthProbe uses it INSTEAD of detect_resources
+# (scanner.py: `config.resources or detect_resources(spec)`).
+# Paths match the testbed OpenAPI document, including trailing slashes.
+# There is no owned-id seed key in AuthProbe's config; list endpoints that
+# do not exist are declared anyway so the run shows that a pair alone does
+# not supply object ids.
+resources:
+  - name: orders
+    list_path: /api/orders/
+    fetch_path: /api/orders/{id}/
+    id_param: id
+    id_field: id
+  - name: documents
+    list_path: /api/documents/
+    fetch_path: /api/documents/{id}/
+    id_param: id
+    id_field: id
+  - name: shipments
+    list_path: /api/shipments/
+    fetch_path: /api/shipments/{id}/
+    id_param: id
+    id_field: id
+  - name: profiles
+    list_path: /api/profiles/
+    fetch_path: /api/profiles/{id}/
+    id_param: id
+    id_field: id
+  - name: receipts
+    list_path: /api/receipts/
+    fetch_path: /api/receipts/{id}/
+    id_param: id
+    id_field: id
+  - name: v2_orders
+    list_path: /api/v2/orders/
+    fetch_path: /api/v2/orders/{id}/
+    id_param: id
+    id_field: id
+  - name: nested_orders
+    list_path: /api/users/{user_id}/orders/
+    fetch_path: /api/users/{user_id}/orders/{order_id}/
+    id_param: order_id
+    id_field: id

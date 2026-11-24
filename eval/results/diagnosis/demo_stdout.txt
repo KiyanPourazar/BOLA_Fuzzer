@@ -1,0 +1,15 @@
+
+=== Scanning VULNERABLE target (http://127.0.0.1:58239) ===
+  [HIGH] Broken Object Level Authorization (BOLA)  (applications /applications/{app_id})
+          Identity 'alice' retrieved object '2' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.
+  [HIGH] Broken Object Level Authorization (BOLA)  (applications /applications/{app_id})
+          Identity 'bob' retrieved object '1' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.
+  [HIGH] IDOR via sequential-ID enumeration  (applications /applications/{app_id})
+          Identity 'alice' reached non-owned objects [2] by walking sequential IDs around its own object 1.
+  [MED ] Enumerable (sequential/numeric) object identifiers  (applications /applications/{app_id})
+          Object identifiers are numeric and likely sequential, enabling enumeration.
+AuthProbe summary: 4 finding(s) [high=3, medium=1]
+
+=== Scanning SECURE target (http://127.0.0.1:58245) ===
+AuthProbe: no authorization findings.
+AuthProbe summary: 0 finding(s) [none]

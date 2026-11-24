@@ -1,0 +1,38 @@
+{
+  "tp": 0,
+  "fn": 0,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": null,
+  "total_requests": 233,
+  "bootstrap_requests": 194,
+  "probe_requests": 37,
+  "first_finding_at_request": null,
+  "requests_to_first_finding_after_bootstrap": null,
+  "mode": "evo",
+  "unique_findings": 0,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/items/{id}",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/items/{id}",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    },
+    {
+      "method": "GET",
+      "path": "/api/items/",
+      "truth": "secure",
+      "gap": "",
+      "verdict": "ok"
+    }
+  ]
+}

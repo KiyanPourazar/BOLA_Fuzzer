@@ -1,0 +1,11 @@
+# Fill in the two tokens printed by `python manage.py seed`.
+target:
+  base_url: "http://127.0.0.1:8000"
+  spec: "auto"            # fetches http://127.0.0.1:8000/openapi.json (added to the testbed)
+identities:
+  - name: alice
+    headers: { Authorization: "Token PUT_ALICE_TOKEN_HERE" }
+  - name: bob
+    headers: { Authorization: "Token PUT_BOB_TOKEN_HERE" }
+settings:
+  fail_on: high

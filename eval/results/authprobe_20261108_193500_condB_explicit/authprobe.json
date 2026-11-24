@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "total": 15,
+    "by_severity": {
+      "high": 12,
+      "medium": 2,
+      "low": 1
+    }
+  },
+  "resources": [
+    "orders",
+    "documents",
+    "shipments",
+    "nested_orders"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '4' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 4,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '5' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 5,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '6' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 6,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '1' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 1,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '2' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 2,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '3' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 3,
+        "status": 200
+      }
+    },
+    {
+      "probe": "enumerable_id",
+      "severity": "medium",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "Enumerable (sequential/numeric) object identifiers",
+      "description": "Object identifiers are numeric and likely sequential, enabling enumeration.",
+      "remediation": "Use non-sequential, unguessable identifiers (e.g. UUIDv4) as defense in depth.",
+      "evidence": {
+        "sample_ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "probe": "idor",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/api/orders/{id}/",
+      "title": "IDOR via sequential-ID enumeration",
+      "description": "Identity 'alice' reached non-owned objects [4, 5, 6] by walking sequential IDs around its own object 1.",
+      "remediation": "Combine object-level authorization with non-sequential IDs and enumeration rate-limiting/anomaly detection.",
+      "evidence": {
+        "walked_from": 1,
+        "reached": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "probe": "existence_oracle",
+      "severity": "low",
+      "resource": "documents",
+      "endpoint": "/api/documents/{id}/",
+      "title": "Object-existence oracle (403 vs 404)",
+      "description": "Unauthorized-but-existing objects return a different status than missing ones, letting an attacker confirm which identifiers are real.",
+      "remediation": "Return a uniform 404 for both unauthorized and non-existent objects.",
+      "evidence": {
+        "forbidden_status": 403,
+        "missing_status": 404
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '3' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 3,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '4' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 4,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '1' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 1,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '2' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 2,
+        "status": 200
+      }
+    },
+    {
+      "probe": "enumerable_id",
+      "severity": "medium",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "Enumerable (sequential/numeric) object identifiers",
+      "description": "Object identifiers are numeric and likely sequential, enabling enumeration.",
+      "remediation": "Use non-sequential, unguessable identifiers (e.g. UUIDv4) as defense in depth.",
+      "evidence": {
+        "sample_ids": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "probe": "idor",
+      "severity": "high",
+      "resource": "shipments",
+      "endpoint": "/api/shipments/{id}/",
+      "title": "IDOR via sequential-ID enumeration",
+      "description": "Identity 'alice' reached non-owned objects [3, 4] by walking sequential IDs around its own object 1.",
+      "remediation": "Combine object-level authorization with non-sequential IDs and enumeration rate-limiting/anomaly detection.",
+      "evidence": {
+        "walked_from": 1,
+        "reached": [
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}
