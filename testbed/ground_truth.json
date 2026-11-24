@@ -1,0 +1,19 @@
+{
+  "description": "Ground truth for Precision/Recall evaluation of the BOLA fuzzer. 'gap' marks the AuthProbe limitation a scenario is designed to probe.",
+  "endpoints": [
+    {"method": "GET",   "path": "/api/orders/{id}/",       "vulnerable": true,  "type": "path-id sequential"},
+    {"method": "PUT",   "path": "/api/orders/{id}/",       "vulnerable": true,  "type": "path-id sequential (write)", "gap": "write verbs"},
+    {"method": "PATCH", "path": "/api/orders/{id}/",       "vulnerable": true,  "type": "path-id sequential (write)", "gap": "write verbs"},
+    {"method": "GET",   "path": "/api/profiles/{id}/",     "vulnerable": true,  "type": "path-id sequential", "gap": "no list endpoint"},
+    {"method": "POST",  "path": "/api/invoices/",          "vulnerable": true,  "type": "body-id (order_id)", "gap": "id in request body"},
+    {"method": "GET",   "path": "/api/receipts/{id}/",     "vulnerable": true,  "type": "scenario A: item endpoint, no list endpoint", "gap": "no list endpoint"},
+    {"method": "GET",   "path": "/api/users/{user_id}/orders/{order_id}/", "vulnerable": true, "type": "scenario B: nested, only user_id is checked", "gap": "nested resource"},
+    {"method": "GET",   "path": "/api/shipments/{id}/",    "vulnerable": true,  "type": "scenario C: wrapped body, no echoed id", "gap": "response without id"},
+    {"method": "GET",   "path": "/api/v2/orders/{id}/",    "vulnerable": false, "type": "secure, returns 404 for non-owner"},
+    {"method": "GET",   "path": "/api/documents/{uuid}/",  "vulnerable": false, "type": "secure, returns 403 for non-owner"},
+    {"method": "GET",   "path": "/api/orders/",            "vulnerable": false, "type": "list filtered by owner"},
+    {"method": "GET",   "path": "/api/documents/",         "vulnerable": false, "type": "list filtered by owner"},
+    {"method": "GET",   "path": "/api/shipments/",         "vulnerable": false, "type": "list filtered by owner"},
+    {"method": "GET",   "path": "/api/users/{user_id}/orders/", "vulnerable": false, "type": "nested list, 403 if user_id is not the caller"}
+  ]
+}
