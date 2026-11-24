@@ -1,0 +1,14 @@
+[project]
+name = "bola-fuzzer"
+version = "1.0.0"
+description = "Evolutionary black-box BOLA/IDOR fuzzer for REST APIs (BSc project)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Educational / research use — localhost authorized targets only" }
+authors = [{ name = "Kiyan Pourazar" }]
+
+[project.scripts]
+bola-fuzzer = "fuzzer.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["fuzzer*"]

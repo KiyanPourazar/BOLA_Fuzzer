@@ -1,0 +1,6 @@
+# Core fuzzer: Python 3.11+ standard library only (urllib, json, argparse, …).
+# No pip packages required to run:  python -m fuzzer --config fuzzer/config.yaml
+#
+# Optional environments (install separately):
+#   testbed/requirements.txt   — Django shop
+#   testbeds/requirements.txt  — FastAPI micro-testbeds (+ shop-hard)
