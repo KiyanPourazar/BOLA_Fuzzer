@@ -1,0 +1,31 @@
+# Copy to config.yaml (or pass --config path).
+#
+# Django shop (default Token auth):
+target:
+  base_url: "http://127.0.0.1:8000"
+  # spec: "auto"  → client uses {base_url}/openapi.json when omitted
+identities:
+  - name: alice
+    username: alice
+    password: alice-pass-123
+  - name: bob
+    username: bob
+    password: bob-pass-123
+settings:
+  max_requests: 5000
+
+# --- VAmPI example (Bearer JWT) ---
+# target:
+#   base_url: "http://127.0.0.1:5002"
+#   spec: "http://127.0.0.1:5002/openapi.json"
+# auth:
+#   login_path: "/users/v1/login"
+#   login_json: true
+#   scheme: bearer
+# identities:
+#   - name: name1
+#     username: name1
+#     password: pass1
+#   - name: name2
+#     username: name2
+#     password: pass2
