@@ -1,0 +1,11 @@
+target:
+  base_url: "http://127.0.0.1:8102"
+identities:
+  - name: alice
+    username: alice
+    password: alice-pass-123
+  - name: bob
+    username: bob
+    password: bob-pass-123
+settings:
+  max_requests: 5000

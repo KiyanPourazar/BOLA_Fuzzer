@@ -1,0 +1,8 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/records/{id}", "vulnerable": true, "gap": "path-id"},
+    {"method": "PATCH", "path": "/api/records/{id}", "vulnerable": true, "gap": "write"},
+    {"method": "GET", "path": "/api/v2/records/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/records/", "vulnerable": false}
+  ]
+}

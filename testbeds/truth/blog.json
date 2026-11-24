@@ -1,0 +1,8 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/notes/{id}", "vulnerable": true, "gap": "path-id"},
+    {"method": "PUT", "path": "/api/notes/{id}", "vulnerable": true, "gap": "write"},
+    {"method": "GET", "path": "/api/v2/notes/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/notes/", "vulnerable": false}
+  ]
+}

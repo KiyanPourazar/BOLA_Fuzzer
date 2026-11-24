@@ -1,0 +1,11 @@
+{
+  "description": "shop-hard: sparse ticket IDs + no-list secrets",
+  "endpoints": [
+    {"method": "GET", "path": "/api/tickets/{id}/", "vulnerable": true, "gap": "sparse path-id"},
+    {"method": "PATCH", "path": "/api/tickets/{id}/", "vulnerable": true, "gap": "write sparse"},
+    {"method": "GET", "path": "/api/secrets/{id}/", "vulnerable": true, "gap": "no list sparse"},
+    {"method": "GET", "path": "/api/v2/tickets/{id}/", "vulnerable": false},
+    {"method": "GET", "path": "/api/vault/{id}/", "vulnerable": false},
+    {"method": "GET", "path": "/api/tickets/", "vulnerable": false}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/orgs/{org_id}/projects/{id}", "vulnerable": true, "gap": "tenant bypass"},
+    {"method": "POST", "path": "/api/export/", "vulnerable": true, "gap": "body id"},
+    {"method": "GET", "path": "/api/v2/orgs/{org_id}/projects/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/orgs/{org_id}/projects/", "vulnerable": false}
+  ]
+}

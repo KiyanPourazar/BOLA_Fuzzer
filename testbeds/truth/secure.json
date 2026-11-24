@@ -1,0 +1,7 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/items/{id}", "vulnerable": false},
+    {"method": "PATCH", "path": "/api/items/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/items/", "vulnerable": false}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/files/{id}", "vulnerable": true, "gap": "no list"},
+    {"method": "GET", "path": "/api/vault/{id}", "vulnerable": false}
+  ]
+}

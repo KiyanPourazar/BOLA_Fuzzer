@@ -1,0 +1,7 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/dms/{id}", "vulnerable": true, "gap": "wrapped body"},
+    {"method": "GET", "path": "/api/v2/dms/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/dms/", "vulnerable": false}
+  ]
+}

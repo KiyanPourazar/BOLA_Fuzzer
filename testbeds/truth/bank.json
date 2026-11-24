@@ -1,0 +1,9 @@
+{
+  "endpoints": [
+    {"method": "GET", "path": "/api/transfers/{id}", "vulnerable": true, "gap": "path-id"},
+    {"method": "GET", "path": "/api/accounts/{account_id}/transfers/{transfer_id}", "vulnerable": true, "gap": "nested"},
+    {"method": "GET", "path": "/api/v2/transfers/{id}", "vulnerable": false},
+    {"method": "GET", "path": "/api/accounts/", "vulnerable": false},
+    {"method": "GET", "path": "/api/accounts/{account_id}/transfers/", "vulnerable": false}
+  ]
+}
