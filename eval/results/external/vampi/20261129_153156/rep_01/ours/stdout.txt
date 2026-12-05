@@ -1,0 +1,7 @@
+Mode: evo
+Findings (unique endpoints): 3
+  [high] GET /books/v1/{book_title} ex=/books/v1/bookTitle94 attacker=name1 victim=name2 fit=0.95
+  [high] GET /users/v1/{username} ex=/users/v1/name2 attacker=name1 victim=name2 fit=1.00
+  [high] PUT /users/v1/{username}/password ex=/users/v1/name2/password attacker=name1 victim=name2 fit=0.90
+HTTP: total=58 bootstrap=10 probe=46 first_finding_at=14
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/vampi/20261129_153156/rep_01/ours/evo_report.json

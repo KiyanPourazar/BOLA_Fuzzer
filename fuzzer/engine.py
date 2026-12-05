@@ -57,7 +57,14 @@ class BolaFuzzer:
         probe_budget: int | None = None,
         expected_vuln_count: int | None = None,
         rng_seed: int = 42,
+        profile: str = "testbed",
+        bootstrap_budget: int = 400,
     ):
+        self.profile = profile
+        self.bootstrap_budget = bootstrap_budget
+        self.suppressed: list[dict[str, Any]] = []
+        self.public_ids: set[tuple[str, Any]] = set()
+        self._row_cache: dict[tuple[str, Any], dict] = {}
         self.client = client
         self.sessions = sessions
         self.generations = generations
@@ -247,9 +254,18 @@ class BolaFuzzer:
                 if op.method == "GET" and len(op.path_params) == 1 and op.path_params[0] in {"id", "pk"}:
                     if op.path not in no_list_templates:
                         no_list_templates.append(op.path)
-            trial_ids = list(
-                dict.fromkeys([i for i in self.id_pool if isinstance(i, int)] + list(range(1, 9)))
-            )
+            # Cap no-list probing: a polluted DB (other fuzzers creating hundreds of
+            # objects) must not burn the global HTTP budget during bootstrap.
+            raw_ids = [i for i in self.id_pool if isinstance(i, int)] + list(range(1, 9))
+            trial_ids = list(dict.fromkeys(raw_ids))
+            max_trial = 24
+            if len(trial_ids) > max_trial:
+                # keep low sequential ids (seeded GT) + a few from the pool tail
+                keep = [i for i in trial_ids if i <= 12]
+                rest = [i for i in trial_ids if i > 12]
+                trial_ids = list(dict.fromkeys(keep + rest[: max(0, max_trial - len(keep))]))[
+                    :max_trial
+                ]
             for name in self.sessions.names():
                 my_uid = self.identity_user_ids.get(name)
                 for tmpl in no_list_templates:
@@ -307,14 +323,564 @@ class BolaFuzzer:
                     self.id_pool.append(i)
         self.bootstrap_requests = self.client.request_count - before
 
+    # ------------------------------------------------------------------
+    # Generic (real-world) profile: no app-specific paths or identities.
+    # ------------------------------------------------------------------
+    OWNER_KEYS = (
+        "owner", "owner_id", "ownerId", "user", "user_id", "userId", "UserId", "username",
+        "email", "created_by", "createdBy", "author", "author_id", "customer_id",
+        "account_id", "member_id",
+    )
+    ID_KEYS = ("id", "uuid", "pk", "_id", "slug")
+    WHOAMI_TAILS = ("me", "whoami", "self", "current", "profile", "account", "user")
+    SKIP_LIST_TAILS = ("health", "healthz", "status", "ping", "version", "docs", "openapi.json",
+                       "logout", "login", "signup", "register", "createdb", "debug", "metrics")
+
+    def _identity_markers(self, name: str) -> set[Any]:
+        ident = self.sessions.get(name)
+        marks: set[Any] = {name}
+        for v in (getattr(ident, "username", None), getattr(ident, "email", None),
+                  getattr(ident, "user_id", None), self.identity_user_ids.get(name)):
+            if v is not None:
+                marks.add(v)
+                if isinstance(v, str) and v.isdigit():
+                    marks.add(int(v))
+        return marks
+
+    def _owner_from_body(self, body: Any) -> str | None:
+        """Map an owner-ish field in a response row to one of our identities."""
+        if not isinstance(body, dict):
+            return None
+        nodes: list[dict] = []
+
+        def collect(node: Any, depth: int) -> None:
+            if isinstance(node, dict):
+                nodes.append(node)
+                if depth < 3:
+                    for v in node.values():
+                        collect(v, depth + 1)
+
+        collect(body, 0)
+        for node in nodes:
+            for key in self.OWNER_KEYS:
+                if key not in node:
+                    continue
+                val = node[key]
+                if isinstance(val, dict):  # nested {"owner": {"id": 3, "username": "x"}}
+                    cands = [val.get(k) for k in ("id", "username", "email", "uuid")]
+                else:
+                    cands = [val]
+                for cand in cands:
+                    if cand is None:
+                        continue
+                    for iname in self.sessions.names():
+                        if cand in self._identity_markers(iname):
+                            return iname
+        return self._owner_from_foreign_key(nodes)
+
+    def _owner_from_foreign_key(self, nodes: list[dict]) -> str | None:
+        """Child rows (cart items, order lines) often carry no owner, only a parent reference
+        (`BasketId`, `order_id`). If that parent is a resource whose owner we already learned,
+        the child is owned by the same identity."""
+        if not self.owner_by_resource_id:
+            return None
+        by_noun: dict[str, dict[Any, str]] = {}
+        for (res, oid), owner in self.owner_by_resource_id.items():
+            if owner in self.sessions.names():
+                by_noun.setdefault(self._singular(self._noun(res)), {})[oid] = owner
+        for node in nodes:
+            for key, val in node.items():
+                if key in self.OWNER_KEYS or key.lower() in {"id", "uuid"}:
+                    continue
+                low = key.lower()
+                if not (low.endswith("id") and len(low) > 2) or isinstance(val, (dict, list, bool)):
+                    continue
+                noun = self._singular(low[:-2].rstrip("_"))
+                owner = by_noun.get(noun, {}).get(val)
+                if owner is None and isinstance(val, str) and val.isdigit():
+                    owner = by_noun.get(noun, {}).get(int(val))
+                if owner is not None:
+                    return owner
+        return None
+
+    def _discover_whoami(self, ops: list[Operation]) -> None:
+        """Learn each identity's user id/email from /me-style endpoints (read-only)."""
+        for op in ops:
+            if op.method != "GET" or op.path_params:
+                continue
+            tail = op.path.rstrip("/").rsplit("/", 1)[-1].lower()
+            if tail not in self.WHOAMI_TAILS:
+                continue
+            for name in self.sessions.names():
+                resp = self.sessions.request(name, "GET", op.path)
+                if resp.status != 200:
+                    continue
+                try:
+                    body = resp.json()
+                except Exception:
+                    continue
+                if isinstance(body, dict) and isinstance(body.get("data"), dict):
+                    body = body["data"]
+                if not isinstance(body, dict):
+                    continue
+                for key in ("id", "user_id", "userId", "uuid", "pk"):
+                    if body.get(key) is not None:
+                        self.identity_user_ids.setdefault(name, body[key])
+                        break
+                ident = self.sessions.get(name)
+                if getattr(ident, "email", None) is None and isinstance(body.get("email"), str):
+                    ident.email = body["email"]
+
+    def _item_ops_for(self, list_path: str, ops: list[Operation]) -> list[Operation]:
+        """GET item operations whose collection is `list_path` (e.g. /books/ -> /books/{title})."""
+        base = list_path.rstrip("/")
+        for suffix in ("/all", "/list", "/index"):
+            if base.endswith(suffix):
+                base = base[: -len(suffix)]
+                break
+        out = []
+        for o in ops:
+            if o.method != "GET" or len(o.path_params) != 1:
+                continue
+            head, _, tail = o.path.rstrip("/").rpartition("/")
+            if head == base and tail.startswith("{"):
+                out.append(o)
+        return out
+
+    @staticmethod
+    def _rows_of(payload: Any) -> list[dict]:
+        if isinstance(payload, list):
+            rows = payload
+        elif isinstance(payload, dict):
+            rows = []
+            for key in ("results", "data", "items", "records", "content", "rows"):
+                if isinstance(payload.get(key), list):
+                    rows = payload[key]
+                    break
+            if not rows:
+                lists = [v for v in payload.values() if isinstance(v, list)]
+                if len(lists) == 1:
+                    rows = lists[0]
+        else:
+            rows = []
+        return [r for r in rows if isinstance(r, dict)]
+
+    def bootstrap_generic(self, ops: list[Operation]) -> None:
+        """Ownership discovery without hardcoded paths/identities.
+
+        1. /me-style endpoints -> identity ids.
+        2. Every parameterless GET collection, requested as each identity.
+        3. Ownership = explicit owner field if present, else "the identity that lists it".
+        4. Ids visible to several identities with no explicit owner are PUBLIC and removed
+           from the ownership map (prevents false BOLA on shared catalogs).
+        """
+        before = self.client.request_count
+        for iname in self.sessions.names():
+            uid = getattr(self.sessions.get(iname), "user_id", None)
+            if uid is not None:
+                self.identity_user_ids.setdefault(iname, uid)
+        self._discover_whoami(ops)
+        seen_by: dict[tuple[str, Any], set[str]] = {}
+        explicit: set[tuple[str, Any]] = set()
+
+        for op in list_operations(ops):
+            tail = op.path.rstrip("/").rsplit("/", 1)[-1].lower()
+            if tail in self.SKIP_LIST_TAILS or tail in self.WHOAMI_TAILS:
+                continue
+            if self.client.request_count - before >= self.bootstrap_budget:
+                break
+            item_ops = self._item_ops_for(op.path, ops)
+            param_names = [o.path_params[0] for o in item_ops]
+            for name in self.sessions.names():
+                resp = self.sessions.request(name, "GET", op.path)
+                if resp.status != 200:
+                    continue
+                try:
+                    payload = resp.json()
+                except Exception:
+                    continue
+                for row in self._rows_of(payload):
+                    # every id-like scalar of the row can address it (e.g. numeric id AND uuid)
+                    oids: list[Any] = []
+                    for key in param_names + list(self.ID_KEYS):
+                        v = row.get(key)
+                        if v is not None and isinstance(v, (int, str)) and not isinstance(v, bool) and v not in oids:
+                            oids.append(v)
+                    if not oids:
+                        continue
+                    owner = self._owner_from_body(row)
+                    keys = [op.path] + [o.path for o in item_ops]
+                    owners_final = owner or name
+                    for oid in oids:
+                        for res in keys:
+                            seen_by.setdefault((res, oid), set()).add(name)
+                            self._row_cache.setdefault((res, oid), row)
+                            if owner:
+                                explicit.add((res, oid))
+                        for res in keys:
+                            # first writer wins; shared ids are pruned below
+                            if (res, oid) not in self.owner_by_resource_id or owner:
+                                self._remember(res, oid, owners_final, row)
+                    if owners_final == name:
+                        self.own_bodies[name].append(row)
+
+        for (res, oid), who in seen_by.items():
+            if len(who) > 1 and (res, oid) not in explicit:
+                self.public_ids.add((res, oid))
+                self.owner_by_resource_id.pop((res, oid), None)
+                for iname in self.own_ids:
+                    if oid in self.own_ids[iname]:
+                        self.own_ids[iname].remove(oid)
+                    self.references.pop((iname, res, oid), None)
+                if oid in self.id_pool:
+                    self.id_pool.remove(oid)
+
+        self._learn_owner_markers(seen_by)
+        self._seed_self_identifying(ops)
+
+        # No-list item endpoints (e.g. GET /profiles/{id}): probe a few ids per identity
+        # and infer ownership from owner-ish fields in the body.
+        self._probe_no_list_items(ops, before)
+        self._reclaim_public_by_fk()
+
+        # Alias ownership across paths that share the same resource noun
+        # (/api/orders/ -> /api/users/{user_id}/orders/{order_id}/).
+        self._alias_by_noun(ops)
+        # Any string slot, whatever it is called, filled with each identity's own marker.
+        # Kept only when the bodies differ and a cross-identity read reproduces the victim's body.
+        self._probe_identity_swap(ops)
+
+        # Bind container ids (user_id / account_id) from learned identities.
+        for name, uid in self.identity_user_ids.items():
+            self.identity_bindings.setdefault(name, {}).setdefault("user_id", uid)
+
+        # Small neighbourhood for sequential-int APIs (cheap exploration).
+        ints = sorted(i for i in self.id_pool if isinstance(i, int))
+        if ints:
+            for i in range(max(1, ints[0] - 2), ints[-1] + 4):
+                if i not in self.id_pool:
+                    self.id_pool.append(i)
+        self.bootstrap_requests = self.client.request_count - before
+
+    SELF_ID_PARAMS = {"username", "user_name", "login", "handle", "email", "userid", "user_id_str"}
+
+    def _seed_self_identifying(self, ops: list[Operation]) -> None:
+        """Resources addressed by the owner's own username/email (/users/{username}/...)."""
+        for op in ops:
+            if len(op.path_params) == 1:
+                pname = op.path_params[0]
+            elif not op.path_params and op.method in {"PUT", "PATCH"}:
+                # owner named in the request body (PUT /profile {"username": ...})
+                pname = next((n for n in op.id_like if n in op.body_params and n.lower() in self.SELF_ID_PARAMS), "")
+            elif not op.path_params and op.method == "GET":
+                # owner named in the query string (GET /getNote?username=...)
+                pname = next((n for n in op.id_like if n in op.query_params and n.lower() in self.SELF_ID_PARAMS), "")
+            else:
+                continue
+            if pname.lower() not in self.SELF_ID_PARAMS:
+                continue
+            for iname in self.sessions.names():
+                ident = self.sessions.get(iname)
+                if pname.lower() == "email":
+                    val = ident.email or (ident.username if ident.username and "@" in ident.username else None)
+                else:
+                    val = ident.username
+                if val:
+                    ref = None
+                    if op.method == "GET" and not op.path_params and self._budget_left():
+                        # the owner reads their own object once: the reference body that a
+                        # foreign read is later compared against
+                        resp = self.sessions.request(iname, "GET", self._rendered(op, {pname: val}))
+                        if resp.status == 200:
+                            try:
+                                ref = resp.json()
+                            except Exception:
+                                ref = None
+                    self._remember(op.path, val, iname, ref, into_search_pool=False)
+
+    _SWAP_SKIP = {
+        "password", "pass", "pwd", "secret", "token", "otp", "code",
+        "limit", "offset", "page", "q", "query", "search", "sort", "order", "format", "filter",
+    }
+
+    def _swap_slots(self, op: Operation) -> list[str]:
+        """String parameters that might name an owner, excluding the ones already seeded by name."""
+        if len(op.path_params) > 1:
+            return []
+        names: list[str] = []
+        if len(op.path_params) == 1:
+            names.append(op.path_params[0])
+        elif op.path_params:
+            return []
+        else:
+            names.extend(op.query_params)
+            if op.method in {"PUT", "PATCH"}:
+                for bname in op.body_params:
+                    if op.body_types.get(bname, "string") in {"integer", "number", "boolean", "array", "object"}:
+                        continue
+                    names.append(bname)
+        out = []
+        for n in names:
+            if not n or n.lower() in self.SELF_ID_PARAMS or n.lower() in self._SWAP_SKIP:
+                continue
+            if n not in out:
+                out.append(n)
+        return out[:4]
+
+    def _swap_call(self, op: Operation, pname: str, value: str, identity: str) -> tuple[int, Any]:
+        params = {pname: value}
+        path = self._rendered(op, params)
+        if "{" in path:
+            return 400, None
+        body = body_payload(op, params, generic=True) if op.method != "GET" else None
+        resp = self.sessions.request(identity, op.method, path, json_body=body)
+        try:
+            parsed = resp.json()
+        except Exception:
+            parsed = None
+        return resp.status, parsed
+
+    @staticmethod
+    def _canon(body: Any) -> str:
+        return json.dumps(body, sort_keys=True, default=str)
+
+    @classmethod
+    def _blank_exact(cls, body: Any, marker: str) -> str:
+        def walk(node: Any) -> Any:
+            if isinstance(node, dict):
+                return {k: walk(v) for k, v in node.items()}
+            if isinstance(node, list):
+                return [walk(v) for v in node]
+            if node == marker:
+                return "\x00"
+            return node
+
+        return cls._canon(walk(body))
+
+    def _probe_identity_swap(self, ops: list[Operation]) -> None:
+        """Owner referenced by an arbitrary string parameter (not only one named username)."""
+        names = self.sessions.names()
+        if len(names) < 2:
+            return
+        markers: dict[str, str] = {}
+        for n in names:
+            ident = self.sessions.get(n)
+            markers[n] = ident.username or ident.email or ""
+        if any(not markers[n] for n in names):
+            return
+        for op in ops:
+            if op.method not in {"GET", "PUT", "PATCH"}:
+                continue
+            for pname in self._swap_slots(op):
+                if not self._budget_left():
+                    return
+                own: dict[str, Any] = {}
+                for n in names:
+                    status, body = self._swap_call(op, pname, markers[n], n)
+                    if 200 <= status < 300 and body is not None:
+                        own[n] = body
+                if len(own) < 2:
+                    continue
+                blobs = {n: self._canon(b) for n, b in own.items()}
+                if len(set(blobs.values())) < 2:
+                    continue
+                # Drop parameters that only reflect the exact value we sent.
+                blanked = {n: self._blank_exact(own[n], markers[n]) for n in names}
+                if len(set(blanked.values())) < 2:
+                    continue
+                for victim in names:
+                    attacker = next(n for n in names if n != victim)
+                    status, body = self._swap_call(op, pname, markers[victim], attacker)
+                    if not (200 <= status < 300) or body is None:
+                        continue
+                    named = self._owner_from_body(body)
+                    same = self._canon(body) == blobs[victim]
+                    if named == victim or same:
+                        if pname not in op.id_like:
+                            op.id_like.append(pname)
+                        self._remember(op.path, markers[victim], victim, own[victim], into_search_pool=False)
+
+    @staticmethod
+    def _noun(path: str) -> str:
+        parts = [x for x in path.split("/") if x and not x.startswith("{")]
+        while len(parts) > 1 and parts[-1].lower() in {"all", "list", "index", "search"}:
+            parts.pop()
+        return parts[-1].lower() if parts else ""
+
+    @staticmethod
+    def _singular(word: str) -> str:
+        w = word.lower()
+        if w.endswith("ies") and len(w) > 4:
+            return w[:-3] + "y"
+        if w.endswith("ses") and len(w) > 4:
+            return w[:-2]
+        if w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+            return w[:-1]
+        return w
+
+    @classmethod
+    def _noun_before_param(cls, path: str) -> str:
+        """Collection word right before the first {param} (/vehicle/{vehicleId}/location -> vehicle)."""
+        segs = [x for x in path.split("/") if x]
+        for i, seg in enumerate(segs):
+            if seg.startswith("{") and i > 0:
+                return cls._singular(segs[i - 1])
+        return ""
+
+    def _learn_owner_markers(self, seen_by: dict[tuple[str, Any], set[str]]) -> None:
+        """Learn which owner-field value belongs to which identity from rows only it can list."""
+        values: dict[str, dict[str, set[Any]]] = {n: {} for n in self.sessions.names()}
+        for (res, oid), who in seen_by.items():
+            if len(who) != 1:
+                continue
+            name = next(iter(who))
+            row = self.references.get((name, res, oid))
+            if not isinstance(row, dict):
+                continue
+            for key in self.OWNER_KEYS:
+                v = row.get(key)
+                if isinstance(v, (int, str)):
+                    values[name].setdefault(key, set()).add(v)
+        names = self.sessions.names()
+        for key in self.OWNER_KEYS:
+            per = {n: values[n].get(key) for n in names}
+            if any(v is None or len(v) != 1 for v in per.values()):
+                continue
+            singles = {n: next(iter(v)) for n, v in per.items()}
+            if len(set(singles.values())) != len(names):
+                continue  # not discriminative
+            for n, val in singles.items():
+                self.identity_user_ids.setdefault(n, val)
+            return
+
+    @staticmethod
+    def _id_params(op: Operation) -> list[str]:
+        """Object-reference parameters: path params, else id-like query params."""
+        if op.path_params:
+            return list(op.path_params)
+        return [q for q in op.query_params if q in op.id_like]
+
+    @staticmethod
+    def _rendered(op: Operation, params: dict[str, Any]) -> str:
+        """Concrete request target: path template filled + query-string id params."""
+        from urllib.parse import urlencode
+
+        path = render_path(op.path, params)
+        query = {q: params[q] for q in op.query_params if q in params}
+        return path + ("?" + urlencode(query) if query else "")
+
+    def _probe_no_list_items(self, ops: list[Operation], before: int) -> None:
+        item_ops = [
+            o for o in ops
+            if o.method == "GET" and len(self._id_params(o)) == 1
+            and not any(k[0] == o.path for k in self.owner_by_resource_id)
+        ]
+        if not item_ops:
+            return
+        ints = [i for i in self.id_pool if isinstance(i, int)]
+        # ids the login response / JWT reveals for each identity (user id, basket id, ...)
+        revealed: list[int] = []
+        for iname in self.sessions.names():
+            ident = self.sessions.get(iname)
+            for v in [getattr(ident, "user_id", None), *getattr(ident, "hints", {}).values()]:
+                if isinstance(v, str) and v.isdigit():
+                    v = int(v)
+                if isinstance(v, int) and not isinstance(v, bool):
+                    revealed.append(v)
+        trial = list(dict.fromkeys(revealed + sorted(ints)[:8] + list(range(1, 7))))[:16]
+        for op in item_ops:
+            for name in self.sessions.names():
+                for oid in trial:
+                    if self.client.request_count - before >= self.bootstrap_budget:
+                        return
+                    resp = self.sessions.request(
+                        name, "GET", self._rendered(op, {self._id_params(op)[0]: oid})
+                    )
+                    if resp.status != 200:
+                        continue
+                    try:
+                        body = resp.json()
+                    except Exception:
+                        continue
+                    owner = self._owner_from_body(body)
+                    if owner:
+                        self._remember(op.path, oid, owner, body)
+
+    def _reclaim_public_by_fk(self) -> None:
+        """A global list is visible to everyone, so its rows were pruned as 'public'. Rows whose
+        parent reference (BasketId, order_id ...) points at a parent we learned the owner of are
+        private after all: restore them with that owner."""
+        for key in list(self.public_ids):
+            row = self._row_cache.get(key)
+            if row is None:
+                continue
+            owner = self._owner_from_foreign_key([row])
+            if owner is None:
+                continue
+            res, oid = key
+            self.public_ids.discard(key)
+            self._remember(res, oid, owner, row)
+
+    def _alias_by_noun(self, ops: list[Operation]) -> None:
+        by_noun: dict[str, dict[Any, tuple[str, Any]]] = {}
+        for (res, oid), owner in list(self.owner_by_resource_id.items()):
+            ref = None
+            for n in self.sessions.names():
+                if (n, res, oid) in self.references:
+                    ref = self.references[(n, res, oid)]
+                    break
+            by_noun.setdefault(self._singular(self._noun(res)), {})[oid] = (owner, ref)
+        for op in ops:
+            if op.method != "GET" or not op.path_params:
+                continue
+            if any(k[0] == op.path for k in self.owner_by_resource_id):
+                continue
+            candidates = [self._noun_before_param(op.path), self._singular(self._noun(op.path))]
+            for noun in dict.fromkeys(c for c in candidates if c):
+                for oid, (owner, ref) in by_noun.get(noun, {}).items():
+                    self._remember(op.path, oid, owner, ref, into_search_pool=False)
+
+    def _pool_for(self, op: Operation, evo: EvolutionaryEngine) -> list[Any]:
+        family = [i for i in evo._owners_for(op).keys()]
+        if not family:
+            return []
+        pool = list(family)
+        ints = [i for i in family if isinstance(i, int)]
+        if ints:
+            for i in range(max(1, min(ints) - 2), max(ints) + 4):
+                if i not in pool:
+                    pool.append(i)
+        return pool
+
+    def _anon_control(self, op: Operation, path: str, body: Any) -> bool:
+        """True if the same URL returns the same body with NO credentials (public resource)."""
+        if op.method != "GET":
+            return False
+        resp = self.client.request("GET", path, identity="(anon)")
+        if resp.status != 200:
+            return False
+        try:
+            anon = resp.json()
+        except Exception:
+            return False
+        from .oracle import similarity
+
+        if similarity(anon, body) < 0.9:
+            return False
+        # A body that names one of OUR identities as owner is private data that is merely
+        # exposed without credentials (broken authentication + BOLA), not a public catalog.
+        if self._owner_from_body(anon) is not None:
+            return False
+        return True
+
     def _execute(self, g: Genome) -> tuple[int, Any]:
         if not self._budget_left():
             return 429, None
         op = g.operation
-        path = render_path(op.path, g.params)
+        path = self._rendered(op, g.params)
         if "{" in path:
             return 400, None
-        body = body_payload(op, g.params)
+        body = body_payload(op, g.params, generic=self.profile == "generic")
         cache_key = (g.identity, op.method, path, json_dumps_stable(body))
         if cache_key in self._cache:
             return self._cache[cache_key]
@@ -326,8 +892,27 @@ class BolaFuzzer:
         self._cache[cache_key] = (resp.status, parsed)
         return resp.status, parsed
 
+    def _write_control(self, g: Genome) -> bool:
+        """True if the same write on a nonexistent id is rejected (so success was meaningful)."""
+        if not self._budget_left():
+            return False
+        op = g.operation
+        params: dict[str, Any] = {}
+        for n in op.id_like:
+            cur = g.params.get(n)
+            numeric = isinstance(cur, int) or (isinstance(cur, str) and cur.isdigit())
+            params[n] = 987654321 if numeric else "bola-nonexistent-0000"
+        path = self._rendered(op, params)
+        if "{" in path:
+            return False
+        resp = self.sessions.request(g.identity, op.method, path, json_body=body_payload(op, params, generic=self.profile == "generic"))
+        return resp.status >= 400
+
     def _victim_for(self, op: Operation, primary: Any, body: Any, attacker: str) -> str:
         victim = self.owner_by_resource_id.get((op.path, primary), "unknown")
+        if victim == "unknown" and getattr(self, "_evo", None) is not None:
+            # sub-resource / sibling-verb ownership (e.g. POST /basket/{id}/checkout)
+            victim = self._evo._owners_for(op).get(primary, "unknown")
         if victim == "unknown" and isinstance(body, dict):
             if body.get("issued_to") in self.sessions.names():
                 return body["issued_to"]
@@ -342,7 +927,7 @@ class BolaFuzzer:
         return victim
 
     def _record_finding(self, op: Operation, g: Genome) -> None:
-        path = render_path(g.operation.path, g.params)
+        path = self._rendered(g.operation, g.params)
         primary = (
             g.params.get("id")
             or g.params.get("order_id")
@@ -366,6 +951,19 @@ class BolaFuzzer:
                     )
                 )
             ):
+                return
+
+        if self.profile == "generic" and self._budget_left():
+            if self._anon_control(op, path, g.last_body):
+                self.suppressed.append(
+                    {
+                        "reason": "public_resource (same body without credentials)",
+                        "method": op.method,
+                        "path_template": op.path,
+                        "endpoint": path,
+                        "attacker": g.identity,
+                    }
+                )
                 return
 
         ep_key = f"{op.method} {op.path}"
@@ -407,6 +1005,8 @@ class BolaFuzzer:
 
     def _fuzz_targets(self, ops: list[Operation]) -> list[Operation]:
         fuzz_targets = [o for o in candidates_for_fuzzing(ops) if o.id_like and o.method != "DELETE"]
+        if getattr(self.client, "read_only", False):
+            fuzz_targets = [o for o in fuzz_targets if o.method in {"GET", "HEAD"}]
         fuzz_targets = [
             o
             for o in fuzz_targets
@@ -461,6 +1061,9 @@ class BolaFuzzer:
             id_universe_max=self.id_universe_max,
             rng=_random.Random(self.rng_seed),
         )
+        if self.profile == "generic":
+            evo.write_control = self._write_control
+            evo.body_owner = self._owner_from_body
         for op in self._fuzz_targets(ops):
             if not self._budget_left():
                 break
@@ -502,7 +1105,10 @@ class BolaFuzzer:
         login_requests = self.client.request_count
         spec = load_openapi(self.spec_url)
         ops = extract_operations(spec)
-        self.bootstrap_seeds(ops)
+        if self.profile == "generic":
+            self.bootstrap_generic(ops)
+        else:
+            self.bootstrap_seeds(ops)
         probe_start = self.client.request_count
         self.probe_start_count = probe_start
         t0 = _time.perf_counter()
@@ -517,6 +1123,11 @@ class BolaFuzzer:
                 self.identity_bindings.setdefault(name, {})["user_id"] = uid
             # If still missing uids, use common alice=1 bob=2 convention from testbeds
             for name in self.sessions.names():
+                if self.profile == "generic":
+                    uid = self.identity_user_ids.get(name)
+                    if uid is not None:
+                        self.identity_bindings.setdefault(name, {}).setdefault("user_id", uid)
+                    continue
                 self.identity_user_ids.setdefault(name, {"alice": 1, "bob": 2}.get(name, 0))
                 self.identity_bindings.setdefault(name, {}).setdefault(
                     "user_id", self.identity_user_ids[name]
@@ -537,11 +1148,19 @@ class BolaFuzzer:
                 id_universe_max=self.id_universe_max,
                 rng=_random.Random(self.rng_seed),
             )
+            if self.profile == "generic":
+                evo.write_control = self._write_control
+                evo.body_owner = self._owner_from_body
+            self._evo = evo
             hot_ids: list[Any] = []
             for op in self._fuzz_targets(ops):
                 if not self._budget_left():
                     break
-                if "document" in op.path or "book_title" in (op.id_like or []) or "book" in op.path:
+                if self.profile == "generic":
+                    evo.id_pool = self._pool_for(op, evo)
+                    if not evo.id_pool:
+                        continue
+                elif "document" in op.path or "book_title" in (op.id_like or []) or "book" in op.path:
                     str_pool = [i for i in self.id_pool if not isinstance(i, int)]
                     if not str_pool:
                         continue
@@ -662,6 +1281,9 @@ class BolaFuzzer:
             "first_finding_by_endpoint": self.first_finding_by_endpoint,
             "unique_endpoints_found": len({(f["method"], f["path_template"]) for f in self.findings}),
             "rng_seed": self.rng_seed,
+            "profile": self.profile,
+            "read_only": bool(getattr(self.client, "read_only", False)),
+            "public_ids_pruned": len(self.public_ids),
         }
 
         return {
@@ -672,6 +1294,7 @@ class BolaFuzzer:
             },
             "resources": sorted({f["path_template"] for f in self.findings}),
             "findings": self.findings,
+            "suppressed": self.suppressed,
             "stats": self.client.stats(),
             "metrics": metrics,
             "seeds": {

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/__main__.py", line 195, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/__main__.py", line 166, in main
+    report = fuzzer.run()
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/engine.py", line 505, in run
+    self.bootstrap_seeds(ops)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/engine.py", line 258, in bootstrap_seeds
+    resp = self.sessions.request(name, "GET", path)
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/session.py", line 113, in request
+    return self.client.request(
+           ~~~~~~~~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<4 lines>...
+        form_body=form_body,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/kiyan/Documents/bola-fuzzer/fuzzer/client.py", line 84, in request
+    raise RuntimeError(f"HTTP budget exhausted ({self.max_requests} requests)")
+RuntimeError: HTTP budget exhausted (5000 requests)

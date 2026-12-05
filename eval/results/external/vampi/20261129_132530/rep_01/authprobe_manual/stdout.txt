@@ -1,0 +1,5 @@
+  [CRIT] Missing authentication on collection endpoint  (books /books/v1)
+          The list endpoint returned data without any credentials.
+  [CRIT] Missing authentication on collection endpoint  (users /users/v1)
+          The list endpoint returned data without any credentials.
+AuthProbe summary: 2 finding(s) [critical=2]

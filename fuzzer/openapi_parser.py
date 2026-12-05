@@ -23,6 +23,7 @@ class Operation:
     path_params: list[str] = field(default_factory=list)
     query_params: list[str] = field(default_factory=list)
     body_params: list[str] = field(default_factory=list)
+    body_types: dict[str, str] = field(default_factory=dict)
     id_like: list[str] = field(default_factory=list)  # union of id-like names
     has_list_sibling: bool = False
     list_path: str | None = None
@@ -38,6 +39,9 @@ def load_openapi(source: str) -> dict[str, Any]:
         with urlopen(source, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
     return json.loads(Path(source).read_text(encoding="utf-8"))
+
+
+BODY_SELF_ID_NAMES = {"username", "user_name", "login", "handle", "email"}
 
 
 def _is_id_like(name: str) -> bool:
@@ -66,6 +70,29 @@ def _schema_properties(spec: dict[str, Any], schema: dict[str, Any]) -> list[str
         if isinstance(sub, dict):
             names.extend(_schema_properties(spec, sub))
     return names
+
+
+def _body_property_types(spec: dict[str, Any], op_obj: dict[str, Any]) -> dict[str, str]:
+    """name -> JSON schema type (best effort) for request-body properties."""
+    types: dict[str, str] = {}
+
+    def walk(schema: dict[str, Any]) -> None:
+        if not schema:
+            return
+        if "$ref" in schema:
+            schema = _resolve_ref(spec, schema["$ref"])
+        for name, sub in (schema.get("properties") or {}).items():
+            if isinstance(sub, dict):
+                if "$ref" in sub:
+                    sub = _resolve_ref(spec, sub["$ref"])
+                types[name] = str(sub.get("type") or "string")
+        for sub in schema.get("allOf") or []:
+            if isinstance(sub, dict):
+                walk(sub)
+
+    for media in ((op_obj.get("requestBody") or {}).get("content") or {}).values():
+        walk(media.get("schema") or {})
+    return types
 
 
 def _body_properties(spec: dict[str, Any], op_obj: dict[str, Any]) -> list[str]:
@@ -117,6 +144,19 @@ def extract_operations(spec: dict[str, Any]) -> list[Operation]:
                 if n not in id_like:
                     id_like.append(n)
 
+            # Owner referenced from the request BODY (PUT /profile {"username": ...}): a write whose
+            # target is named by a self-identifying body field counts as an object reference.
+            if method.lower() in {"put", "patch"} and not path_params:
+                for n in body_params:
+                    if n.lower() in BODY_SELF_ID_NAMES and n not in id_like:
+                        id_like.append(n)
+
+            # Same for a self-identifying QUERY parameter (GET /getNote?username=...).
+            if not path_params:
+                for n in query_params:
+                    if n and n.lower() in BODY_SELF_ID_NAMES and n not in id_like:
+                        id_like.append(n)
+
             list_path = _normalize_coll_path(path)
             # multi-param nested: list sibling may be parent without last param
             has_list = False
@@ -150,6 +190,7 @@ def extract_operations(spec: dict[str, Any]) -> list[Operation]:
                     path_params=path_params,
                     query_params=[q for q in query_params if q],
                     body_params=body_params,
+                    body_types=_body_property_types(spec, op_obj),
                     id_like=list(dict.fromkeys(id_like)),
                     has_list_sibling=has_list,
                     list_path=sibling,

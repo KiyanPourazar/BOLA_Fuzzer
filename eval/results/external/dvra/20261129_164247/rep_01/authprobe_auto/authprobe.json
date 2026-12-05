@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "total": 4,
+    "by_severity": {
+      "high": 3,
+      "medium": 1
+    }
+  },
+  "resources": [
+    "orders"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/orders/{order_id}",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object '5' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": 5,
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/orders/{order_id}",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '4' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": 4,
+        "status": 200
+      }
+    },
+    {
+      "probe": "enumerable_id",
+      "severity": "medium",
+      "resource": "orders",
+      "endpoint": "/orders/{order_id}",
+      "title": "Enumerable (sequential/numeric) object identifiers",
+      "description": "Object identifiers are numeric and likely sequential, enabling enumeration.",
+      "remediation": "Use non-sequential, unguessable identifiers (e.g. UUIDv4) as defense in depth.",
+      "evidence": {
+        "sample_ids": [
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "probe": "idor",
+      "severity": "high",
+      "resource": "orders",
+      "endpoint": "/orders/{order_id}",
+      "title": "IDOR via sequential-ID enumeration",
+      "description": "Identity 'alice' reached non-owned objects [5, 3, 2, 1] by walking sequential IDs around its own object 4.",
+      "remediation": "Combine object-level authorization with non-sequential IDs and enumeration rate-limiting/anomaly detection.",
+      "evidence": {
+        "walked_from": 4,
+        "reached": [
+          5,
+          3,
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}

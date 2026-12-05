@@ -1,0 +1,18 @@
+{
+  "tool": "restler",
+  "label": "RESTler",
+  "source": "live",
+  "precision": null,
+  "recall": 0.0,
+  "tp": 0,
+  "fn": 8,
+  "fp": 0,
+  "tn": 6,
+  "found_urls": [],
+  "notes": "live compile+test; exit=0; http500_bug_files=8; Metric A=explicit BOLA/IDOR only",
+  "exit_code": 0,
+  "bug_bucket_files": [
+    "bug_buckets.json",
+    "bug_buckets.txt"
+  ]
+}

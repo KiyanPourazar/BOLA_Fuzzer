@@ -1,0 +1,296 @@
+* [34m
+ _____          ___  ___          _
+|  ___|         |  \/  |         | |
+| |____   _____ | .  . | __ _ ___| |_ ___ _ __
+|  __\ \ / / _ \| |\/| |/ _` / __| __/ _ \ '__|
+| |___\ V / (_) | |  | | (_| \__ \ ||  __/ |
+\____/ \_/ \___/\_|  |_/\__,_|___/\__\___|_|
+
+                    [0m
+* EvoMaster version: 6.2.0
+* Loading configuration file from: /cfg/em.yaml
+* [31mWARNING: You are doing Black-Box testing, but you did not specify the 'problemType'. The system will default to RESTful API testing.[0m
+* [31mWARNING: You have not setup 'ratePerMinute'. If you are doing testing of a remote service which you do not own, you might want to put a rate-limiter to prevent EvoMaster from bombarding such service with HTTP requests. EvoMaster automatically honors 429 responses, and waits accordingly based on the returned Retry-After header. Still, you might also want to use 'ratePerMinute' if you are just testing EvoMaster out on some public APIs.[0m
+* [31mWARNING: [33mYou are modifying the value of some internal settings. In general, this is not recommended, especially if it is first time you use EvoMaster, unless you are an experienced user. Involved features: [bbSwaggerUrl, bbTargetUrl, runningInDocker]. Especially for beginners, you should only modify the 'important' settings:[0m[34m [base, blackBox, configPath, dtoForRequestPayload, endpointExclude, endpointFocus, endpointPrefix, endpointTagFilter, fieldsToSkipInAssertions, header0, header1, header2, maxTestsPerTestSuite, maxTime, outputFilePrefix, outputFileSuffix, outputFolder, outputFormat, overlay, overlayFileSuffixes, overlayLenient, overrideOpenAPIUrl, prematureStop, ratePerMinute, schema, sutControllerHost, sutControllerPort, testTimeout].[0m[33m For more information, see the documentation at:[0m[34m https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md[0m[0m
+* [32mYou are running EvoMaster inside Docker. To access the generated test suite under '/generated_tests', you will need to mount a folder or volume. Also references to host machine on 'localhost' would need to be replaced with 'host.docker.internal'. If this is the first time you run EvoMaster in Docker, you are strongly recommended to first check the documentation at:[0m [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/docker.md[0m
+* Initializing...
+* There are 14 usable RESTful API endpoints defined in the schema configuration
+* [31mThere are 14 detected issues when analyzing the schema. These are not necessarily problems in the schema, but possible (temporary) limitations of EvoMaster itself.[0m
+* [33m0: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: book99[0m
+* [33m1: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1secret[0m
+* [33m2: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: bookTitle77[0m
+* [33m3: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1[0m
+* [33m4: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m5: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: user@tempmail.com[0m
+* [33m6: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1[0m
+* [33m7: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m8: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m9: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m10: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m11: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: mail3@mail.com[0m
+* [33m12: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m13: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass4[0m
+* [33m[WARNING] [0m[33mSome experimental settings have been activated. Those might not work as expected, or simply straight out crash. Furthermore, they might simply be incomplete features still under development. Activated experimental settings: [enableStaticFlakyInference, skipAIModelUpdateWhenResponseIsNot2xxOr400][0m
+* Starting phase SEARCH
+* Starting to generate test cases
+10:44:51.138 [main] WARN  o.e.c.s.s.time.SearchTimeController - The SUT sent a 'Connection: close' HTTP header. This should be avoided, if possible
+[2K* Consumed search budget: 1.900%
+[2K* Covered targets: 0
+[2K* Time per test: 1136.0ms (1.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A10:44:51.436 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name2' on endpoint: /users/v1/{username}
+10:44:51.885 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name1' on endpoint: /users/v1/{username}
+[2K* Consumed search budget: 2.770%
+[2K* Covered targets: 52
+[2K* Time per test: 95.9ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 3.693%
+[2K* Covered targets: 93
+[2K* Time per test: 56.9ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 4.700%
+[2K* Covered targets: 108
+[2K* Time per test: 51.2ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 5.547%
+[2K* Covered targets: 124
+[2K* Time per test: 46.8ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 6.495%
+[2K* Covered targets: 125
+[2K* Time per test: 47.2ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 7.358%
+[2K* Covered targets: 128
+[2K* Time per test: 47.4ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 8.278%
+[2K* Covered targets: 132
+[2K* Time per test: 36.1ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 9.180%
+[2K* Covered targets: 137
+[2K* Time per test: 35.6ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 10.085%
+[2K* Covered targets: 137
+[2K* Time per test: 38.3ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 10.942%
+[2K* Covered targets: 137
+[2K* Time per test: 39.2ms (1.9 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 11.788%
+[2K* Covered targets: 142
+[2K* Time per test: 39.8ms (1.9 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.692%
+[2K* Covered targets: 142
+[2K* Time per test: 38.2ms (1.9 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 13.540%
+[2K* Covered targets: 142
+[2K* Time per test: 36.0ms (1.8 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 14.390%
+[2K* Covered targets: 144
+[2K* Time per test: 33.9ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 15.348%
+[2K* Covered targets: 144
+[2K* Time per test: 36.2ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 16.230%
+[2K* Covered targets: 144
+[2K* Time per test: 36.4ms (1.7 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.093%
+[2K* Covered targets: 146
+[2K* Time per test: 37.5ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.982%
+[2K* Covered targets: 146
+[2K* Time per test: 37.6ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 18.955%
+[2K* Covered targets: 146
+[2K* Time per test: 39.9ms (1.8 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 19.898%
+[2K* Covered targets: 146
+[2K* Time per test: 39.8ms (1.9 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 20.745%
+[2K* Covered targets: 146
+[2K* Time per test: 41.5ms (1.9 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 21.602%
+[2K* Covered targets: 146
+[2K* Time per test: 40.2ms (2.0 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 22.452%
+[2K* Covered targets: 146
+[2K* Time per test: 35.7ms (1.8 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 23.373%
+[2K* Covered targets: 146
+[2K* Time per test: 33.8ms (1.8 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 24.285%
+[2K* Covered targets: 146
+[2K* Time per test: 33.1ms (1.9 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 25.138%
+[2K* Covered targets: 146
+[2K* Time per test: 27.7ms (1.6 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 26.000%
+[2K* Covered targets: 156
+[2K* Time per test: 28.5ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 26.927%
+[2K* Covered targets: 156
+[2K* Time per test: 30.8ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 27.782%
+[2K* Covered targets: 157
+[2K* Time per test: 32.3ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 28.673%
+[2K* Covered targets: 158
+[2K* Time per test: 30.6ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 29.528%
+[2K* Covered targets: 158
+[2K* Time per test: 30.9ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 30.368%
+[2K* Covered targets: 158
+[2K* Time per test: 32.2ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 31.313%
+[2K* Covered targets: 158
+[2K* Time per test: 33.1ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 32.160%
+[2K* Covered targets: 158
+[2K* Time per test: 32.3ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.125%
+[2K* Covered targets: 158
+[2K* Time per test: 30.8ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.980%
+[2K* Covered targets: 158
+[2K* Time per test: 32.5ms (1.6 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 34.837%
+[2K* Covered targets: 158
+[2K* Time per test: 32.1ms (1.6 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 35.955%
+[2K* Covered targets: 158
+[2K* Time per test: 34.5ms (1.6 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 36.995%
+[2K* Covered targets: 158
+[2K* Time per test: 34.5ms (1.7 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 37.848%
+[2K* Covered targets: 158
+[2K* Time per test: 33.7ms (1.7 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 38.705%
+[2K* Covered targets: 158
+[2K* Time per test: 36.3ms (1.8 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 39.688%
+[2K* Covered targets: 158
+[2K* Time per test: 39.9ms (1.9 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 40.537%
+[2K* Covered targets: 158
+[2K* Time per test: 38.1ms (1.9 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 41.383%
+[2K* Covered targets: 158
+[2K* Time per test: 36.9ms (1.9 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 42.355%
+[2K* Covered targets: 158
+[2K* Time per test: 37.0ms (1.8 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 43.327%
+[2K* Covered targets: 158
+[2K* Time per test: 39.4ms (1.9 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 44.207%
+[2K* Covered targets: 158
+[2K* Time per test: 37.1ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 45.365%
+[2K* Covered targets: 158
+[2K* Time per test: 39.0ms (1.8 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 46.332%
+[2K* Covered targets: 158
+[2K* Time per test: 38.0ms (1.7 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 47.232%
+[2K* Covered targets: 158
+[2K* Time per test: 34.4ms (1.6 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 48.068%
+[2K* Covered targets: 158
+[2K* Time per test: 34.4ms (1.6 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 48.953%
+[2K* Covered targets: 158
+[2K* Time per test: 34.3ms (1.6 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A* [31m[ERROR] [0m[33mEvoMaster process terminated abruptly. This is likely a bug in EvoMaster. Please copy&paste the following stacktrace, and create a new issue on [34mhttps://github.com/WebFuzzing/EvoMaster/issues[0m[0m
+javax.ws.rs.ProcessingException: org.apache.http.conn.ConnectTimeoutException: Connect to host.docker.internal:5002 [host.docker.internal/192.168.65.254] failed: Connect timed out
+	at org.glassfish.jersey.apache.connector.ApacheConnector.apply(ApacheConnector.java:534)
+	at org.glassfish.jersey.client.ClientRuntime.invoke(ClientRuntime.java:300)
+	at org.glassfish.jersey.client.JerseyInvocation.lambda$invoke$0(JerseyInvocation.java:674)
+	at org.glassfish.jersey.client.JerseyInvocation.call(JerseyInvocation.java:709)
+	at org.glassfish.jersey.client.JerseyInvocation.lambda$runInScope$3(JerseyInvocation.java:703)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:292)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:274)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:205)
+	at org.glassfish.jersey.process.internal.RequestScope.runInScope(RequestScope.java:390)
+	at org.glassfish.jersey.client.JerseyInvocation.runInScope(JerseyInvocation.java:703)
+	at org.glassfish.jersey.client.JerseyInvocation.invoke(JerseyInvocation.java:673)
+	at org.evomaster.core.problem.rest.service.fitness.AbstractRestFitness.handleRestCall(AbstractRestFitness.kt:676)
+	at org.evomaster.core.problem.rest.service.fitness.BlackBoxRestFitness.doCalculateCoverage(BlackBoxRestFitness.kt:68)
+	at org.evomaster.core.problem.rest.service.fitness.BlackBoxRestFitness.doCalculateCoverage(BlackBoxRestFitness.kt:22)
+	at org.evomaster.core.search.service.FitnessFunction.calculateIndividualCoverageWithStats(FitnessFunction.kt:156)
+	at org.evomaster.core.search.service.FitnessFunction.calculateCoverage(FitnessFunction.kt:69)
+	at org.evomaster.core.search.service.FitnessFunction.calculateCoverage$default(FitnessFunction.kt:60)
+	at org.evomaster.core.search.algorithms.SmartsAlgorithm.searchOnce(SmartsAlgorithm.kt:30)
+	at org.evomaster.core.search.service.SearchAlgorithm.search(SearchAlgorithm.kt:80)
+	at org.evomaster.core.Main$Companion.run(Main.kt:934)
+	at org.evomaster.core.Main$Companion.runAndPostProcess(Main.kt:259)
+	at org.evomaster.core.Main$Companion.initAndRun(Main.kt:236)
+	at org.evomaster.core.Main$Companion.main(Main.kt:140)
+	at org.evomaster.core.Main.main(Main.kt)
+Caused by: org.apache.http.conn.ConnectTimeoutException: Connect to host.docker.internal:5002 [host.docker.internal/192.168.65.254] failed: Connect timed out
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:151)
+	at org.apache.http.impl.conn.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:376)
+	at org.apache.http.impl.execchain.MainClientExec.establishRoute(MainClientExec.java:393)
+	at org.apache.http.impl.execchain.MainClientExec.execute(MainClientExec.java:236)
+	at org.apache.http.impl.execchain.ProtocolExec.execute(ProtocolExec.java:186)
+	at org.apache.http.impl.execchain.RetryExec.execute(RetryExec.java:89)
+	at org.apache.http.impl.execchain.RedirectExec.execute(RedirectExec.java:110)
+	at org.apache.http.impl.client.InternalHttpClient.doExecute(InternalHttpClient.java:185)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:72)
+	at org.glassfish.jersey.apache.connector.ApacheConnector.apply(ApacheConnector.java:486)
+	... 23 common frames omitted
+Caused by: java.net.SocketTimeoutException: Connect timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:546)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.apache.http.conn.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:75)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
+	... 32 common frames omitted

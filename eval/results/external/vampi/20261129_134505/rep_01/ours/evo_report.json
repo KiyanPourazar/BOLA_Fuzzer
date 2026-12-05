@@ -1,0 +1,194 @@
+{
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "high": 3
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/books/v1/{book_title}",
+    "/users/v1/{username}",
+    "/users/v1/{username}/password"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/books/v1/{book_title}",
+      "endpoint": "/books/v1/bookTitle7",
+      "method": "GET",
+      "path_template": "/books/v1/{book_title}",
+      "attacker": "name1",
+      "victim": "name2",
+      "object_id": "bookTitle7",
+      "params": {
+        "book_title": "bookTitle7"
+      },
+      "status": 200,
+      "fitness": 0.95,
+      "found_at_request": 14,
+      "title": "BOLA via GET /books/v1/{book_title}",
+      "description": "name1 accessed object owned by name2",
+      "evidence": {
+        "body": {
+          "book_title": "bookTitle7",
+          "owner": "name2",
+          "secret": "secret for bookTitle7"
+        },
+        "params": {
+          "book_title": "bookTitle7"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/users/v1/{username}",
+      "endpoint": "/users/v1/name2",
+      "method": "GET",
+      "path_template": "/users/v1/{username}",
+      "attacker": "name1",
+      "victim": "name2",
+      "object_id": "name2",
+      "params": {
+        "username": "name2"
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 16,
+      "title": "BOLA via GET /users/v1/{username}",
+      "description": "name1 accessed object owned by name2",
+      "evidence": {
+        "body": {
+          "username": "name2",
+          "email": "mail2@mail.com"
+        },
+        "params": {
+          "username": "name2"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/users/v1/{username}/password",
+      "endpoint": "/users/v1/name2/password",
+      "method": "PUT",
+      "path_template": "/users/v1/{username}/password",
+      "attacker": "name1",
+      "victim": "name2",
+      "object_id": "name2",
+      "params": {
+        "username": "name2"
+      },
+      "status": 204,
+      "fitness": 0.9,
+      "found_at_request": 58,
+      "title": "BOLA via PUT /users/v1/{username}/password",
+      "description": "name1 accessed object owned by name2",
+      "evidence": {
+        "body": null,
+        "params": {
+          "username": "name2"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "suppressed": [],
+  "stats": {
+    "total": 58,
+    "by_identity": {
+      "name1": 33,
+      "name2": 23,
+      "(anon)": 2
+    },
+    "by_status": {
+      "200": 15,
+      "401": 1,
+      "204": 41,
+      "400": 1
+    },
+    "by_path": {
+      "POST /users/v1/login": 2,
+      "GET /me": 2,
+      "GET /": 2,
+      "GET /books/v1": 2,
+      "GET /users/v1": 2,
+      "GET /users/v1/_debug": 2,
+      "GET /books/v1/bookTitle7": 2,
+      "GET /users/v1/name2": 2,
+      "PUT /users/v1/name2/email": 2,
+      "PUT /users/v1/bola-nonexistent-0000/email": 36,
+      "PUT /users/v1/name1/email": 2,
+      "PUT /users/v1/name2/password": 1,
+      "PUT /users/v1/bola-nonexistent-0000/password": 1
+    },
+    "blocked_by_policy": 0,
+    "retries": 0,
+    "read_only": false,
+    "host": "127.0.0.1"
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 4,
+    "total_requests": 58,
+    "login_requests": 2,
+    "bootstrap_requests": 10,
+    "probe_requests": 46,
+    "first_finding_at_request": 14,
+    "requests_to_first_finding": 14,
+    "requests_to_first_finding_after_bootstrap": 2,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.013159810998331523,
+    "time_to_all_s": null,
+    "wall_time_s": 0.4230336399996304,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /books/v1/{book_title}": 14,
+      "GET /users/v1/{username}": 16,
+      "PUT /users/v1/{username}/password": 58
+    },
+    "unique_endpoints_found": 3,
+    "rng_seed": 42,
+    "profile": "generic",
+    "read_only": false,
+    "public_ids_pruned": 4
+  },
+  "seeds": {
+    "id_pool": [
+      "bookTitle9",
+      "bookTitle7",
+      "name1",
+      "name2"
+    ],
+    "own_ids": {
+      "name1": [
+        "bookTitle9",
+        "name1"
+      ],
+      "name2": [
+        "bookTitle7",
+        "name2"
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 12,
+    "identity_user_ids": {
+      "name1": "name1",
+      "name2": "name2"
+    }
+  }
+}

@@ -1,0 +1,217 @@
+* [34m
+ _____          ___  ___          _
+|  ___|         |  \/  |         | |
+| |____   _____ | .  . | __ _ ___| |_ ___ _ __
+|  __\ \ / / _ \| |\/| |/ _` / __| __/ _ \ '__|
+| |___\ V / (_) | |  | | (_| \__ \ ||  __/ |
+\____/ \_/ \___/\_|  |_/\__,_|___/\__\___|_|
+
+                    [0m
+* EvoMaster version: 6.2.0
+* [31mWARNING: You are doing Black-Box testing, but you did not specify the 'problemType'. The system will default to RESTful API testing.[0m
+* [31mWARNING: You have not setup 'ratePerMinute'. If you are doing testing of a remote service which you do not own, you might want to put a rate-limiter to prevent EvoMaster from bombarding such service with HTTP requests. EvoMaster automatically honors 429 responses, and waits accordingly based on the returned Retry-After header. Still, you might also want to use 'ratePerMinute' if you are just testing EvoMaster out on some public APIs.[0m
+* Going to create configuration file at: /em.yaml
+* [31mWARNING: [33mYou are modifying the value of some internal settings. In general, this is not recommended, especially if it is first time you use EvoMaster, unless you are an experienced user. Involved features: [bbSwaggerUrl, runningInDocker]. Especially for beginners, you should only modify the 'important' settings:[0m[34m [base, blackBox, configPath, dtoForRequestPayload, endpointExclude, endpointFocus, endpointPrefix, endpointTagFilter, fieldsToSkipInAssertions, header0, header1, header2, maxTestsPerTestSuite, maxTime, outputFilePrefix, outputFileSuffix, outputFolder, outputFormat, overlay, overlayFileSuffixes, overlayLenient, overrideOpenAPIUrl, prematureStop, ratePerMinute, schema, sutControllerHost, sutControllerPort, testTimeout].[0m[33m For more information, see the documentation at:[0m[34m https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md[0m[0m
+* Loading configuration file from: /em.yaml
+* [32mYou are running EvoMaster inside Docker. To access the generated test suite under '/generated_tests', you will need to mount a folder or volume. Also references to host machine on 'localhost' would need to be replaced with 'host.docker.internal'. If this is the first time you run EvoMaster in Docker, you are strongly recommended to first check the documentation at:[0m [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/docker.md[0m
+* Initializing...
+* [31mWARNING: You have provided authentication information only for a single user. Many of the automatic checks done by EvoMaster for access policy validation are based on the interactions of 2 or more users. To get better results, you are strongly recommended to provide more user authentication info, at the very minimum 2 in total, but better if at least 1 for each different access role you have in your system that you are testing. More info is currently available at [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/auth.md[0m[0m
+08:56:23.580 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - Cannot handle regex: ^-?\d{0,8}(?:\.\d{0,2})?$
+* There are 17 usable RESTful API endpoints defined in the schema configuration
+* [31mThere are 9 detected issues when analyzing the schema. These are not necessarily problems in the schema, but possible (temporary) limitations of EvoMaster itself.[0m
+* [33m0: Not supported content types for body payload in POST:/api/auth/login/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m1: Not supported content types for body payload in POST:/api/documents/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m2: Unhandled format 'uuid' for 'id'[0m
+* [33m3: Not supported content types for body payload in POST:/api/invoices/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m4: Unhandled format 'decimal' for 'amount'[0m
+* [33m5: Not supported content types for body payload in POST:/api/orders/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m6: Not supported content types for body payload in PUT:/api/orders/{id}/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m7: Unhandled format 'decimal' for 'amount'[0m
+* [33m8: Not supported content types for body payload in PATCH:/api/orders/{id}/ : multipart/form-data. It will be treated as TEXT.[0m
+* [33m[WARNING] [0m[33mSome experimental settings have been activated. Those might not work as expected, or simply straight out crash. Furthermore, they might simply be incomplete features still under development. Activated experimental settings: [enableStaticFlakyInference, skipAIModelUpdateWhenResponseIsNot2xxOr400][0m
+* Starting phase SEARCH
+* Starting to generate test cases
+[2K* Consumed search budget: 0.407%
+[2K* Covered targets: 0
+[2K* Time per test: 237.0ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A08:56:24.873 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Cannot handle body type: multipart/form-data. It will be treated as TEXT.
+[2K* Consumed search budget: 1.530%
+[2K* Covered targets: 50
+[2K* Time per test: 74.1ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 2.800%
+[2K* Covered targets: 71
+[2K* Time per test: 96.6ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 4.142%
+[2K* Covered targets: 116
+[2K* Time per test: 71.5ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A08:56:26.990 [main] WARN  o.e.c.s.s.time.SearchTimeController - The SUT sent a 'Connection: close' HTTP header. This should be avoided, if possible
+[2K* Consumed search budget: 5.553%
+[2K* Covered targets: 131
+[2K* Time per test: 81.2ms (1.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 7.378%
+[2K* Covered targets: 155
+[2K* Time per test: 69.2ms (1.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 8.680%
+[2K* Covered targets: 162
+[2K* Time per test: 74.4ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 10.435%
+[2K* Covered targets: 162
+[2K* Time per test: 82.3ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.183%
+[2K* Covered targets: 162
+[2K* Time per test: 83.7ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 14.027%
+[2K* Covered targets: 163
+[2K* Time per test: 81.8ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 15.823%
+[2K* Covered targets: 169
+[2K* Time per test: 75.7ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 16.758%
+[2K* Covered targets: 169
+[2K* Time per test: 73.2ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.792%
+[2K* Covered targets: 170
+[2K* Time per test: 67.2ms (2.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 18.720%
+[2K* Covered targets: 172
+[2K* Time per test: 54.3ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 19.850%
+[2K* Covered targets: 172
+[2K* Time per test: 53.1ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 20.720%
+[2K* Covered targets: 174
+[2K* Time per test: 45.4ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 22.042%
+[2K* Covered targets: 174
+[2K* Time per test: 46.2ms (2.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 23.933%
+[2K* Covered targets: 174
+[2K* Time per test: 43.8ms (2.1 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 25.350%
+[2K* Covered targets: 174
+[2K* Time per test: 49.7ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 27.120%
+[2K* Covered targets: 175
+[2K* Time per test: 55.8ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 28.797%
+[2K* Covered targets: 175
+[2K* Time per test: 60.3ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 29.717%
+[2K* Covered targets: 175
+[2K* Time per test: 55.1ms (2.1 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 31.553%
+[2K* Covered targets: 175
+[2K* Time per test: 53.2ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 32.393%
+[2K* Covered targets: 175
+[2K* Time per test: 39.5ms (1.9 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.315%
+[2K* Covered targets: 176
+[2K* Time per test: 33.6ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 35.155%
+[2K* Covered targets: 176
+[2K* Time per test: 30.6ms (1.8 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 36.870%
+[2K* Covered targets: 176
+[2K* Time per test: 38.2ms (1.9 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 38.410%
+[2K* Covered targets: 176
+[2K* Time per test: 40.0ms (1.9 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 40.022%
+[2K* Covered targets: 179
+[2K* Time per test: 47.0ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 41.148%
+[2K* Covered targets: 179
+[2K* Time per test: 53.4ms (2.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 42.552%
+[2K* Covered targets: 179
+[2K* Time per test: 61.0ms (2.2 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 43.417%
+[2K* Covered targets: 179
+[2K* Time per test: 60.3ms (2.1 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 45.108%
+[2K* Covered targets: 179
+[2K* Time per test: 68.9ms (2.3 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 46.578%
+[2K* Covered targets: 179
+[2K* Time per test: 75.1ms (2.3 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A* [31m[ERROR] [0m[33mEvoMaster process terminated abruptly. This is likely a bug in EvoMaster. Please copy&paste the following stacktrace, and create a new issue on [34mhttps://github.com/WebFuzzing/EvoMaster/issues[0m[0m
+javax.ws.rs.ProcessingException: org.apache.http.conn.ConnectTimeoutException: Connect to host.docker.internal:8000 [host.docker.internal/192.168.65.254] failed: Connect timed out
+	at org.glassfish.jersey.apache.connector.ApacheConnector.apply(ApacheConnector.java:534)
+	at org.glassfish.jersey.client.ClientRuntime.invoke(ClientRuntime.java:300)
+	at org.glassfish.jersey.client.JerseyInvocation.lambda$invoke$0(JerseyInvocation.java:674)
+	at org.glassfish.jersey.client.JerseyInvocation.call(JerseyInvocation.java:709)
+	at org.glassfish.jersey.client.JerseyInvocation.lambda$runInScope$3(JerseyInvocation.java:703)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:292)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:274)
+	at org.glassfish.jersey.internal.Errors.process(Errors.java:205)
+	at org.glassfish.jersey.process.internal.RequestScope.runInScope(RequestScope.java:390)
+	at org.glassfish.jersey.client.JerseyInvocation.runInScope(JerseyInvocation.java:703)
+	at org.glassfish.jersey.client.JerseyInvocation.invoke(JerseyInvocation.java:673)
+	at org.evomaster.core.problem.rest.service.fitness.AbstractRestFitness.handleRestCall(AbstractRestFitness.kt:676)
+	at org.evomaster.core.problem.rest.service.fitness.BlackBoxRestFitness.doCalculateCoverage(BlackBoxRestFitness.kt:68)
+	at org.evomaster.core.problem.rest.service.fitness.BlackBoxRestFitness.doCalculateCoverage(BlackBoxRestFitness.kt:22)
+	at org.evomaster.core.search.service.FitnessFunction.calculateIndividualCoverageWithStats(FitnessFunction.kt:156)
+	at org.evomaster.core.search.service.FitnessFunction.calculateCoverage(FitnessFunction.kt:69)
+	at org.evomaster.core.search.service.FitnessFunction.calculateCoverage$default(FitnessFunction.kt:60)
+	at org.evomaster.core.search.algorithms.SmartsAlgorithm.searchOnce(SmartsAlgorithm.kt:30)
+	at org.evomaster.core.search.service.SearchAlgorithm.search(SearchAlgorithm.kt:80)
+	at org.evomaster.core.Main$Companion.run(Main.kt:934)
+	at org.evomaster.core.Main$Companion.runAndPostProcess(Main.kt:259)
+	at org.evomaster.core.Main$Companion.initAndRun(Main.kt:236)
+	at org.evomaster.core.Main$Companion.main(Main.kt:140)
+	at org.evomaster.core.Main.main(Main.kt)
+Caused by: org.apache.http.conn.ConnectTimeoutException: Connect to host.docker.internal:8000 [host.docker.internal/192.168.65.254] failed: Connect timed out
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:151)
+	at org.apache.http.impl.conn.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:376)
+	at org.apache.http.impl.execchain.MainClientExec.establishRoute(MainClientExec.java:393)
+	at org.apache.http.impl.execchain.MainClientExec.execute(MainClientExec.java:236)
+	at org.apache.http.impl.execchain.ProtocolExec.execute(ProtocolExec.java:186)
+	at org.apache.http.impl.execchain.RetryExec.execute(RetryExec.java:89)
+	at org.apache.http.impl.execchain.RedirectExec.execute(RedirectExec.java:110)
+	at org.apache.http.impl.client.InternalHttpClient.doExecute(InternalHttpClient.java:185)
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:72)
+	at org.glassfish.jersey.apache.connector.ApacheConnector.apply(ApacheConnector.java:486)
+	... 23 common frames omitted
+Caused by: java.net.SocketTimeoutException: Connect timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:546)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.apache.http.conn.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:75)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
+	... 32 common frames omitted

@@ -1,0 +1,6 @@
+Mode: evo
+Findings (unique endpoints): 2
+  [high] GET /identity/api/v2/vehicle/{vehicleId}/location ex=/identity/api/v2/vehicle/74d11825-732d-458e-ba0b-4854b8a56daf/location attacker=alice victim=bob fit=0.90
+  [high] GET /workshop/api/mechanic/mechanic_report ex=/workshop/api/mechanic/mechanic_report?report_id=11 attacker=alice victim=bob fit=1.00
+HTTP: total=142 bootstrap=104 probe=36 first_finding_at=140
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/crapi/20261129_133539/rep_01/ours/evo_report.json

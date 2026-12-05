@@ -1,0 +1,41 @@
+{
+  "tp": 2,
+  "fn": 0,
+  "fp": 0,
+  "tn": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/books/v1/{book_title}",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/password",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": "write verbs"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/email",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": 57,
+  "wall_s": 0.7,
+  "notes": "HTTP total=57",
+  "tool": "ours",
+  "label": "Our fuzzer (evo)",
+  "rep": 3,
+  "source": "live"
+}

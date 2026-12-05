@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "fuzzer_sha256": "21921c84891291bd",
+    "stamp": "20261129_142533",
+    "reps": 1,
+    "target": "dvra",
+    "tools": [
+      "ours",
+      "authprobe_auto",
+      "authprobe_manual",
+      "evomaster",
+      "restler"
+    ],
+    "evomaster_seconds": 90
+  },
+  "runs": [
+    {
+      "tp": 1,
+      "fn": 1,
+      "fp": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 0.5,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/profile",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "body-embedded object reference"
+        },
+        {
+          "method": "GET",
+          "path": "/orders/status/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "/profile",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 47,
+      "wall_s": 1.6,
+      "notes": "HTTP total=47",
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /orders/{order_id}"
+        ],
+        "reached_by_all_identities": [
+          "GET /orders/{order_id}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 1,
+      "fn": 1,
+      "fp": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 0.5,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/profile",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "body-embedded object reference"
+        },
+        {
+          "method": "GET",
+          "path": "/orders/status/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "/profile",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.8,
+      "notes": "authprobe findings=4",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 1,
+      "fn": 1,
+      "fp": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 0.5,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/profile",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "body-embedded object reference"
+        },
+        {
+          "method": "GET",
+          "path": "/orders/status/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "/profile",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.7,
+      "notes": "authprobe findings=4",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/profile",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "body-embedded object reference"
+        },
+        {
+          "method": "GET",
+          "path": "/orders/status/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "/profile",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 106.0,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /orders/{}",
+          "PUT /profile"
+        ],
+        "reached_by_all_identities": [
+          "GET /orders/{}",
+          "PUT /profile"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=79; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/profile",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "body-embedded object reference"
+        },
+        {
+          "method": "GET",
+          "path": "/orders/status/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PATCH",
+          "path": "/profile",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/orders",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 12.1,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /orders/{}"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "alice"
+        ]
+      },
+      "notes": "bug_bucket_files=7; parsed_calls=29",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 1,
+      "source": "live"
+    }
+  ]
+}

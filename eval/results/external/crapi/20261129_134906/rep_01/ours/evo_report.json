@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "total": 3,
+    "by_severity": {
+      "high": 3
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/identity/api/v2/vehicle/{vehicleId}/location",
+    "/workshop/api/mechanic/mechanic_report",
+    "/workshop/api/shop/orders/{order_id}"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/workshop/api/shop/orders/{order_id}",
+      "endpoint": "/workshop/api/shop/orders/7",
+      "method": "GET",
+      "path_template": "/workshop/api/shop/orders/{order_id}",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 7,
+      "params": {
+        "order_id": 7
+      },
+      "status": 200,
+      "fitness": 0.9,
+      "found_at_request": 98,
+      "title": "BOLA via GET /workshop/api/shop/orders/{order_id}",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "order": {
+            "id": 7,
+            "user": {
+              "email": "bob.825aaa5f@bola.test",
+              "number": "9136686246"
+            },
+            "product": {
+              "id": 1,
+              "name": "Seat",
+              "price": "10.00",
+              "image_url": "images/seat.svg"
+            },
+            "quantity": 1,
+            "status": "delivered",
+            "transaction_id": "2f178e19-f859-4fab-85aa-9042b176b6f6",
+            "created_on": "2026-11-29T10:21:19.214226"
+          },
+          "payment": {
+            "transaction_id": "2f178e19-f859-4fab-85aa-9042b176b6f6",
+            "order_id": 7,
+            "amount": 10,
+            "paid_on": "2026-11-29T10:21:19.214226",
+            "card_number": "XXXXXXXXXXXX7845",
+            "card_owner_name": "bob-825aaa5f",
+            "card_type": "Visa",
+            "card_expiry": "12/2028",
+            "currency": "USD"
+          }
+        },
+        "params": {
+          "order_id": 7
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "endpoint": "/identity/api/v2/vehicle/22790f43-f92b-43b3-99b9-51dba333794e/location",
+      "method": "GET",
+      "path_template": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": "22790f43-f92b-43b3-99b9-51dba333794e",
+      "params": {
+        "vehicleId": "22790f43-f92b-43b3-99b9-51dba333794e"
+      },
+      "status": 200,
+      "fitness": 0.9,
+      "found_at_request": 130,
+      "title": "BOLA via GET /identity/api/v2/vehicle/{vehicleId}/location",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "carId": "22790f43-f92b-43b3-99b9-51dba333794e",
+          "vehicleLocation": {
+            "id": 2,
+            "latitude": "31.284788",
+            "longitude": "-92.471176"
+          },
+          "fullName": "bob-825aaa5f",
+          "email": "bob.825aaa5f@bola.test"
+        },
+        "params": {
+          "vehicleId": "22790f43-f92b-43b3-99b9-51dba333794e"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/workshop/api/mechanic/mechanic_report",
+      "endpoint": "/workshop/api/mechanic/mechanic_report?report_id=7",
+      "method": "GET",
+      "path_template": "/workshop/api/mechanic/mechanic_report",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 7,
+      "params": {
+        "report_id": 7
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 132,
+      "title": "BOLA via GET /workshop/api/mechanic/mechanic_report",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "id": 7,
+          "mechanic": {
+            "id": 2,
+            "mechanic_code": "TRAC_JME",
+            "user": {
+              "email": "james@example.com",
+              "number": ""
+            }
+          },
+          "vehicle": {
+            "id": 7,
+            "vin": "56XS04UX2N7NL6YC8",
+            "owner": {
+              "email": "bob.825aaa5f@bola.test",
+              "number": "9136686246"
+            }
+          },
+          "problem_details": "bob engine noise",
+          "status": "pending",
+          "created_on": "29 November, 2026, 10:21:19",
+          "updated_on": null,
+          "comments": []
+        },
+        "params": {
+          "report_id": 7
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "suppressed": [],
+  "stats": {
+    "total": 132,
+    "by_identity": {
+      "alice": 71,
+      "bob": 58,
+      "(anon)": 3
+    },
+    "by_status": {
+      "200": 45,
+      "403": 26,
+      "400": 32,
+      "500": 13,
+      "404": 14,
+      "401": 2
+    },
+    "by_path": {
+      "POST /identity/api/auth/login": 2,
+      "GET /identity/api/v2/user/dashboard": 2,
+      "GET /identity/api/v2/user/videos/convert_video": 2,
+      "GET /identity/api/v2/vehicle/vehicles": 2,
+      "GET /community/api/v2/community/posts/recent": 2,
+      "GET /workshop/api/shop/products": 2,
+      "GET /workshop/api/shop/orders/all": 2,
+      "GET /workshop/api/shop/return_qr_code": 2,
+      "GET /workshop/api/management/users/all": 2,
+      "GET /workshop/api/mechanic/": 2,
+      "GET /workshop/api/mechanic/receive_report": 2,
+      "GET /workshop/api/mechanic/mechanic_report": 2,
+      "GET /workshop/api/mechanic/service_requests": 2,
+      "GET /identity/api/v2/user/videos/6": 2,
+      "GET /identity/api/v2/user/videos/7": 2,
+      "GET /identity/api/v2/user/videos/1": 2,
+      "GET /identity/api/v2/user/videos/2": 2,
+      "GET /identity/api/v2/user/videos/3": 2,
+      "GET /identity/api/v2/user/videos/4": 2,
+      "GET /identity/api/v2/user/videos/5": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=6": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=7": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=1": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=2": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=3": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=4": 2,
+      "GET /identity/api/v2/user/videos/convert_video?video_id=5": 2,
+      "GET /identity/api/v2/vehicle/6/location": 2,
+      "GET /identity/api/v2/vehicle/7/location": 4,
+      "GET /identity/api/v2/vehicle/1/location": 2,
+      "GET /identity/api/v2/vehicle/2/location": 2,
+      "GET /identity/api/v2/vehicle/3/location": 2,
+      "GET /identity/api/v2/vehicle/4/location": 2,
+      "GET /identity/api/v2/vehicle/5/location": 2,
+      "GET /community/api/v2/community/posts/6": 2,
+      "GET /community/api/v2/community/posts/7": 2,
+      "GET /community/api/v2/community/posts/1": 2,
+      "GET /community/api/v2/community/posts/2": 2,
+      "GET /community/api/v2/community/posts/3": 2,
+      "GET /community/api/v2/community/posts/4": 2,
+      "GET /community/api/v2/community/posts/5": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=6": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=7": 4,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=1": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=2": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=3": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=4": 2,
+      "GET /workshop/api/mechanic/mechanic_report?report_id=5": 2,
+      "GET /workshop/api/shop/orders/7": 2,
+      "PUT /workshop/api/shop/orders/7": 3,
+      "PUT /workshop/api/shop/orders/6": 9,
+      "PUT /workshop/api/shop/orders/10": 5,
+      "PUT /workshop/api/shop/orders/9": 2,
+      "PUT /workshop/api/shop/orders/4": 3,
+      "PUT /workshop/api/shop/orders/8": 4,
+      "PUT /workshop/api/shop/orders/5": 2,
+      "GET /identity/api/v2/vehicle/22790f43-f92b-43b3-99b9-51dba333794e/location": 2
+    },
+    "blocked_by_policy": 0,
+    "retries": 0,
+    "read_only": false,
+    "host": "127.0.0.1"
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 9,
+    "total_requests": 132,
+    "login_requests": 2,
+    "bootstrap_requests": 94,
+    "probe_requests": 36,
+    "first_finding_at_request": 98,
+    "requests_to_first_finding": 98,
+    "requests_to_first_finding_after_bootstrap": 2,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.30353635500068776,
+    "time_to_all_s": null,
+    "wall_time_s": 4.012967671002116,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /workshop/api/shop/orders/{order_id}": 98,
+      "GET /identity/api/v2/vehicle/{vehicleId}/location": 130,
+      "GET /workshop/api/mechanic/mechanic_report": 132
+    },
+    "unique_endpoints_found": 3,
+    "rng_seed": 42,
+    "profile": "generic",
+    "read_only": false,
+    "public_ids_pruned": 7
+  },
+  "seeds": {
+    "id_pool": [
+      6,
+      "111f4a7a-43ec-4c77-ae7b-aaeaf3e52f23",
+      7,
+      "22790f43-f92b-43b3-99b9-51dba333794e",
+      4,
+      5,
+      8,
+      9,
+      10
+    ],
+    "own_ids": {
+      "alice": [
+        6,
+        "111f4a7a-43ec-4c77-ae7b-aaeaf3e52f23"
+      ],
+      "bob": [
+        7,
+        "22790f43-f92b-43b3-99b9-51dba333794e"
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 14,
+    "identity_user_ids": {
+      "alice": "alice.825aaa5f@bola.test",
+      "bob": "bob.825aaa5f@bola.test"
+    }
+  }
+}

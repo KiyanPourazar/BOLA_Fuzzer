@@ -4,6 +4,7 @@ db.sqlite3
 .venv/
 venv/
 .venv-docx/
+.venv-thesis/
 .env
 *.egg-info/
 request_log.jsonl
@@ -20,7 +21,7 @@ fuzzer/config.local.yaml
 fuzzer/out/
 
 # Vendored upstream clones (install/run separately; see README)
-external/
+/external/
 
 # Bulky tool working dirs (keep COMPARISON.md + score JSON)
 eval/results/baselines_restler_evomaster/restler/work/
@@ -30,3 +31,14 @@ eval/results/ablation_hard/report_*.json
 eval/results/ablation_hard/score_*.json
 
 ~$*
+
+# Vendored third-party targets cloned on demand by eval/external/targets.py
+eval/external/_vendor/
+
+# Raw external-tool runs: bearer tokens and multi-megabyte logs.
+eval/results/**/restler/work/
+eval/results/**/evomaster/generated_tests/
+eval/results/**/evomaster/cfg/
+eval/results/**/config.json
+eval/results/**/authprobe.yaml
+eval/results/**/get_token.py

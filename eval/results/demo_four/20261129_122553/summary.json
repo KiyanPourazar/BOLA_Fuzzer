@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "timestamp": "20261129_122553",
+    "base_url": "http://127.0.0.1:8000",
+    "truth": "testbed/ground_truth.json",
+    "evomaster_seconds": 60,
+    "evomaster_image": "webfuzzing/evomaster:latest",
+    "restler_image": "restler-local:latest",
+    "all_live": true,
+    "rescored_strict_metric_A": true
+  },
+  "results": [
+    {
+      "tool": "our_evo",
+      "label": "فازر ما (evo)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "PUT /api/orders/{id}/",
+        "PATCH /api/orders/{id}/",
+        "GET /api/profiles/{id}/",
+        "POST /api/invoices/",
+        "GET /api/receipts/{id}/",
+        "GET /api/users/{user_id}/orders/{order_id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "notes": "live evo; HTTP total=2341",
+      "exit_code": 0
+    },
+    {
+      "tool": "authprobe",
+      "label": "AuthProbe (دستی)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 0.25,
+      "tp": 2,
+      "fn": 6,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "notes": "live manual-resources scan",
+      "exit_code": 1
+    },
+    {
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "source": "live",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "notes": "live docker run; strict Metric A (\\bBOLA\\b/\\bIDOR\\b only)",
+      "exit_code": 1,
+      "raw_faults_mentioned": 0
+    },
+    {
+      "tool": "restler",
+      "label": "RESTler",
+      "source": "live",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "notes": "live compile+test; http500_bug_files=8; strict Metric A",
+      "exit_code": 0
+    }
+  ]
+}

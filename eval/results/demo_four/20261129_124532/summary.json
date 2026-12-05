@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "timestamp": "20261129_124532",
+    "base_url": "http://127.0.0.1:8000",
+    "truth": "testbed/ground_truth.json",
+    "evomaster_seconds": 90,
+    "evomaster_image": "webfuzzing/evomaster:latest",
+    "restler_image": "restler-local:latest",
+    "all_live": true
+  },
+  "results": [
+    {
+      "tool": "our_evo",
+      "label": "Our fuzzer (evo)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "PUT /api/orders/{id}/",
+        "PATCH /api/orders/{id}/",
+        "GET /api/profiles/{id}/",
+        "POST /api/invoices/",
+        "GET /api/receipts/{id}/",
+        "GET /api/users/{user_id}/orders/{order_id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/profiles/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "id in request body"
+        },
+        {
+          "method": "GET",
+          "path": "/api/receipts/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/{order_id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "nested resource"
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "response without id"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v2/orders/{id}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/{uuid}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "notes": "live evo; HTTP total=334",
+      "exit_code": 0
+    },
+    {
+      "tool": "authprobe",
+      "label": "AuthProbe (manual)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 0.25,
+      "tp": 2,
+      "fn": 6,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/profiles/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "id in request body"
+        },
+        {
+          "method": "GET",
+          "path": "/api/receipts/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/{order_id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "nested resource"
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/{id}/",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "response without id"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v2/orders/{id}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/{uuid}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "notes": "live manual-resources scan",
+      "exit_code": 1
+    },
+    {
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "source": "live",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/profiles/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "id in request body"
+        },
+        {
+          "method": "GET",
+          "path": "/api/receipts/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/{order_id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "nested resource"
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "response without id"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v2/orders/{id}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/{uuid}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "notes": "live docker 90s; potential_faults≈0; Metric A=explicit BOLA/IDOR only",
+      "exit_code": 1,
+      "raw_faults_mentioned": 0
+    },
+    {
+      "tool": "restler",
+      "label": "RESTler",
+      "source": "live",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/orders/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/profiles/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "id in request body"
+        },
+        {
+          "method": "GET",
+          "path": "/api/receipts/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "no list endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/{order_id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "nested resource"
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/{id}/",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "response without id"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v2/orders/{id}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/{uuid}/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/documents/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/shipments/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/{user_id}/orders/",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "notes": "live compile+test; exit=0; http500_bug_files=8; Metric A=explicit BOLA/IDOR only",
+      "exit_code": 0,
+      "bug_bucket_files": [
+        "bug_buckets.json",
+        "bug_buckets.txt"
+      ]
+    }
+  ]
+}

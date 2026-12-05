@@ -1,0 +1,177 @@
+{
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "high": 2
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/orders/{order_id}",
+    "/profile"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/orders/{order_id}",
+      "endpoint": "/orders/5",
+      "method": "GET",
+      "path_template": "/orders/{order_id}",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 5,
+      "params": {
+        "order_id": 5
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 30,
+      "title": "BOLA via GET /orders/{order_id}",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "delivery_address": "bob street 1",
+          "phone_number": "+15556102464",
+          "id": 5,
+          "user_id": 8,
+          "items": [
+            {
+              "menu_item_id": 1,
+              "quantity": 1
+            }
+          ],
+          "status": "OnTheWay",
+          "final_price": 2.99
+        },
+        "params": {
+          "order_id": 5
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/profile",
+      "endpoint": "/profile",
+      "method": "PUT",
+      "path_template": "/profile",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": "bob177aca",
+      "params": {
+        "username": "bob177aca"
+      },
+      "status": 200,
+      "fitness": 0.9,
+      "found_at_request": 51,
+      "title": "BOLA via PUT /profile",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "username": "bob177aca",
+          "first_name": "fuzzed",
+          "last_name": "fuzzed",
+          "phone_number": "fuzzed"
+        },
+        "params": {
+          "username": "bob177aca"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "suppressed": [],
+  "stats": {
+    "total": 57,
+    "by_identity": {
+      "alice": 28,
+      "bob": 28,
+      "(anon)": 1
+    },
+    "by_status": {
+      "200": 18,
+      "403": 2,
+      "404": 27,
+      "401": 1,
+      "422": 4,
+      "500": 5
+    },
+    "by_path": {
+      "POST /token": 2,
+      "GET /profile": 2,
+      "GET /healthcheck": 2,
+      "GET /menu": 2,
+      "GET /orders": 2,
+      "GET /admin/stats/disk": 2,
+      "GET /referral-code": 2,
+      "GET /discount-coupons": 2,
+      "GET /orders/status/1": 2,
+      "GET /orders/status/2": 2,
+      "GET /orders/status/3": 2,
+      "GET /orders/status/4": 2,
+      "GET /orders/status/5": 2,
+      "GET /orders/status/6": 2,
+      "GET /orders/5": 2,
+      "POST /orders": 17,
+      "PUT /profile": 4,
+      "PUT /users/update_role": 6
+    },
+    "blocked_by_policy": 0,
+    "retries": 0,
+    "read_only": false,
+    "host": "127.0.0.1"
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 0,
+    "total_requests": 57,
+    "login_requests": 2,
+    "bootstrap_requests": 26,
+    "probe_requests": 29,
+    "first_finding_at_request": 30,
+    "requests_to_first_finding": 30,
+    "requests_to_first_finding_after_bootstrap": 2,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.015397168001072714,
+    "time_to_all_s": null,
+    "wall_time_s": 0.293086885001685,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /orders/{order_id}": 30,
+      "PUT /profile": 51
+    },
+    "unique_endpoints_found": 2,
+    "rng_seed": 42,
+    "profile": "generic",
+    "read_only": false,
+    "public_ids_pruned": 14
+  },
+  "seeds": {
+    "id_pool": [],
+    "own_ids": {
+      "alice": [
+        "alicefa9a72"
+      ],
+      "bob": [
+        "bob177aca"
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 8,
+    "identity_user_ids": {
+      "alice": "alicefa9a72",
+      "bob": "bob177aca"
+    }
+  }
+}

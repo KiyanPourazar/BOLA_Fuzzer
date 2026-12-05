@@ -1,0 +1,16 @@
+{
+  "tool": "restler",
+  "label": "RESTler",
+  "source": "live",
+  "precision": 1.0,
+  "recall": 0.125,
+  "tp": 1,
+  "fn": 7,
+  "fp": 0,
+  "tn": 6,
+  "found_urls": [
+    "POST /api/invoices/"
+  ],
+  "notes": "live compile+test; exit=0; '500' mentions\u224843; Metric A=explicit BOLA/IDOR only",
+  "exit_code": 0
+}

@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "high": 2
+    }
+  },
+  "resources": [
+    "orders",
+    "vehicles"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "vehicles",
+      "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'alice' retrieved object 'ee6f06cb-3f8d-48b6-9ac9-d4dd7353bbd9' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "alice",
+        "victim": "bob",
+        "object_id": "ee6f06cb-3f8d-48b6-9ac9-d4dd7353bbd9",
+        "status": 200
+      }
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "vehicles",
+      "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "title": "Broken Object Level Authorization (BOLA)",
+      "description": "Identity 'bob' retrieved object '62b2c52e-6b07-4397-b3f1-55ed1fd6f179' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.",
+      "remediation": "Enforce object-level authorization at a single central checkpoint; deny by default; return a uniform 404 for unauthorized and missing.",
+      "evidence": {
+        "attacker": "bob",
+        "victim": "alice",
+        "object_id": "62b2c52e-6b07-4397-b3f1-55ed1fd6f179",
+        "status": 200
+      }
+    }
+  ]
+}

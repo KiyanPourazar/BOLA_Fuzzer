@@ -1,0 +1,1008 @@
+{
+  "meta": {
+    "fuzzer_sha256": "076cd2f7ae9cafc0",
+    "stamp": "20261129_161424",
+    "reps": 3,
+    "target": "crapi",
+    "tools": [
+      "ours",
+      "authprobe_auto",
+      "authprobe_manual",
+      "evomaster",
+      "restler"
+    ],
+    "evomaster_seconds": 90
+  },
+  "runs": [
+    {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 132,
+      "wall_s": 12.6,
+      "notes": "HTTP total=132",
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=0",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 1,
+      "fn": 2,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 113.2,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=179; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 16.4,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "alice"
+        ]
+      },
+      "notes": "bug_bucket_files=11; parsed_calls=114",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 139,
+      "wall_s": 12.4,
+      "notes": "HTTP total=139",
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.8,
+      "notes": "authprobe findings=0",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 1,
+      "fn": 2,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 2.2,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 1041.5,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=232; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 15.3,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "alice"
+        ]
+      },
+      "notes": "bug_bucket_files=11; parsed_calls=102",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 136,
+      "wall_s": 12.5,
+      "notes": "HTTP total=136",
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.3,
+      "notes": "authprobe findings=0",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 1,
+      "fn": 2,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 115.6,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=172; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 13.9,
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{}"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "alice"
+        ]
+      },
+      "notes": "bug_bucket_files=11; parsed_calls=111",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 3,
+      "source": "live"
+    }
+  ]
+}

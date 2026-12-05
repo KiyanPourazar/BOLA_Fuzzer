@@ -1,0 +1,11 @@
+Starting task Test...
+Using python: 'python3' (Python 3.14.10)
+Request coverage (successful / total): 12 / 14
+Attempted requests: 14 / 14
+Bugs were found!
+Bug buckets:
+
+main_driver_500: 1
+See 'coverage_failures_to_investigate.txt' to investigate API coverage.
+Task Test succeeded.
+Collecting logs...

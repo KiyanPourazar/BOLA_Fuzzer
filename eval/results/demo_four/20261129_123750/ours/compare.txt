@@ -1,0 +1,28 @@
+
+| Method | Path | Truth | Gap | Verdict |
+|---|---|---|---|---|
+| GET | /api/orders/{id}/ | vuln |  | FOUND |
+| PUT | /api/orders/{id}/ | vuln | write verbs | FOUND |
+| PATCH | /api/orders/{id}/ | vuln | write verbs | FOUND |
+| GET | /api/profiles/{id}/ | vuln | no list endpoint | FOUND |
+| POST | /api/invoices/ | vuln | id in request body | FOUND |
+| GET | /api/receipts/{id}/ | vuln | no list endpoint | FOUND |
+| GET | /api/users/{user_id}/orders/{order_id}/ | vuln | nested resource | FOUND |
+| GET | /api/shipments/{id}/ | vuln | response without id | FOUND |
+| GET | /api/v2/orders/{id}/ | secure |  | ok |
+| GET | /api/documents/{uuid}/ | secure |  | ok |
+| GET | /api/orders/ | secure |  | ok |
+| GET | /api/documents/ | secure |  | ok |
+| GET | /api/shipments/ | secure |  | ok |
+| GET | /api/users/{user_id}/orders/ | secure |  | ok |
+
+TP=8 FN=0 FP=0 TN=6
+Precision = 1.00
+Recall = 1.00
+Mode: evo
+HTTP requests (total): 334
+Bootstrap requests: 294
+Probe requests: 38
+First finding at request #: 297
+Requests to first finding (after bootstrap): 1
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/demo_four/20261129_123750/ours/score.json

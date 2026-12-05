@@ -1,0 +1,70 @@
+{
+  "tp": 1,
+  "fn": 1,
+  "fp": 0,
+  "tn": 3,
+  "precision": 1.0,
+  "recall": 0.5,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/profile",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "body-embedded object reference"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/status/{order_id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PATCH",
+      "path": "/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": 47,
+  "wall_s": 1.6,
+  "notes": "HTTP total=47",
+  "reach": {
+    "vuln_total": 2,
+    "reached": [
+      "GET /orders/{order_id}"
+    ],
+    "reached_by_all_identities": [
+      "GET /orders/{order_id}"
+    ],
+    "identities_used": [
+      "alice",
+      "bob"
+    ]
+  },
+  "tool": "ours",
+  "label": "Our fuzzer (evo)",
+  "rep": 1,
+  "source": "live"
+}

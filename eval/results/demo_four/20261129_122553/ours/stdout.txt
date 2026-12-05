@@ -1,0 +1,12 @@
+Mode: evo
+Findings (unique endpoints): 8
+  [high] GET /api/orders/{id}/ ex=/api/orders/4/ attacker=alice victim=bob fit=1.00
+  [high] GET /api/profiles/{id}/ ex=/api/profiles/2/ attacker=alice victim=bob fit=1.00
+  [high] GET /api/users/{user_id}/orders/{order_id}/ ex=/api/users/1/orders/4/ attacker=alice victim=bob fit=1.00
+  [high] PATCH /api/orders/{id}/ ex=/api/orders/4/ attacker=alice victim=bob fit=1.00
+  [high] PUT /api/orders/{id}/ ex=/api/orders/4/ attacker=alice victim=bob fit=1.00
+  [high] POST /api/invoices/ ex=/api/invoices/ attacker=alice victim=bob fit=0.95
+  [high] GET /api/receipts/{id}/ ex=/api/receipts/4/ attacker=alice victim=bob fit=1.00
+  [high] GET /api/shipments/{id}/ ex=/api/shipments/4/ attacker=alice victim=bob fit=1.00
+HTTP: total=2341 bootstrap=2246 probe=93 first_finding_at=2249
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/demo_four/20261129_122553/ours/evo_report.json

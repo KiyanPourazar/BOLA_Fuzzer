@@ -1,0 +1,72 @@
+{
+  "tp": 2,
+  "fn": 0,
+  "fp": 0,
+  "tn": 3,
+  "precision": 1.0,
+  "recall": 1.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/profile",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": "body-embedded object reference"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/status/{order_id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PATCH",
+      "path": "/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": 69,
+  "wall_s": 1.1,
+  "notes": "HTTP total=69",
+  "reach": {
+    "vuln_total": 2,
+    "reached": [
+      "GET /orders/{order_id}",
+      "PUT /profile"
+    ],
+    "reached_by_all_identities": [
+      "GET /orders/{order_id}",
+      "PUT /profile"
+    ],
+    "identities_used": [
+      "alice",
+      "bob"
+    ]
+  },
+  "tool": "ours",
+  "label": "Our fuzzer (evo)",
+  "rep": 3,
+  "source": "live"
+}

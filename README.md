@@ -14,9 +14,9 @@ BSc project (AUT) — lab use on **localhost / authorized** targets only.
 | `fuzzer/` | Core CLI (`python -m fuzzer`) — stdlib only |
 | `testbed/` | Vulnerable Django shop + ground truth |
 | `testbeds/` | FastAPI micro-beds + **shop-hard** |
-| `eval/` | Scoring, ablation, AuthProbe fair tables, VAmPI notes |
-| `reports/` | Weekly / summary notes |
-| `thesis/` | Draft text (next phase) |
+| `eval/` | Scoring, ablation, AuthProbe fair tables, external four-tool runner |
+| `reports/slides/` | `external_evaluation.pptx` (built from live result JSON) |
+| `thesis/` | Persian thesis source and `THESIS.docx` |
 
 ## Quick start (Django shop)
 
@@ -34,6 +34,35 @@ python3 eval/compare_fuzzer.py --report fuzzer/out/evo_report.json --truth testb
 ```
 
 Or: `make fuzz-shop` (shop must already be up).
+
+## Any API other than the Django shop
+
+Use `settings.profile: generic`. That profile does not assume shop paths or `alice=1` / `bob=2`. It learns owners from the spec, the two logins, and response differences. Only localhost unless you pass `--i-am-authorized` and `--allow-host`.
+
+```bash
+python3 -m fuzzer --config path/to/their-api.yaml --json-out fuzzer/out/report.json
+```
+
+A filled-in example (commented) is at the bottom of `fuzzer/config.example.yaml`.
+
+One command, two test accounts, then OK / NOT OK. A run with no finding is not a certificate that the API is safe. Hosts other than localhost need `--i-am-authorized`.
+
+```bash
+python3 -m fuzzer.scan --url http://127.0.0.1:5002 --spec http://127.0.0.1:5002/openapi.json \
+  --login /users/v1/login --token-path auth_token \
+  --user1 name1:pass1 --user2 name2:pass2
+
+python3 -m fuzzer.web
+# then open http://127.0.0.1:8876
+```
+
+`--profile` overrides the file. If you omit it, `settings.profile` is used, and the shop default stays `testbed`.
+
+Already run live (3 repetitions, same harness) on Juice Shop, VAmPI, crAPI, Damn Vulnerable RESTaurant, and DVAPI. Boards: `eval/results/external/*/LATEST.md`. One command for all four tools:
+
+```bash
+python3 eval/external_four.py --target vampi --tools ours --reps 1
+```
 
 ## CLI cheat sheet
 
@@ -66,6 +95,14 @@ make hard-pilot                     # quick hard ablation
 # python3 eval/run_ablation_stats.py --full   # paper grid (slow)
 
 make fair                           # rebuild AuthProbe fair markdown
+
+# external vulnerable APIs (Docker). Held-out targets must be named.
+python3 eval/external_four.py --target juice,vampi,crapi,dvra,dvapi --reps 3
+make external-show                 # print the saved boards
+make external-slide                # rebuild the PowerPoint from those boards
+
+# live demo for one target (about 1–2 minutes, our fuzzer + AuthProbe)
+python3 eval/external_four.py --target dvra --tools ours,authprobe_auto --reps 1
 ```
 
 Canonical saved results (do not delete):
@@ -80,7 +117,7 @@ Canonical saved results (do not delete):
 | Django shop vs AuthProbe | Our evo Recall **1.00** (all methods); AuthProbe configured **0.25** (fair tables split GET vs all) |
 | shop-hard ablation (`smart=off`) | **evo ≫ seed_only/random**; vs brute ~**10×** fewer Req→all at Success=1 |
 | Multi FastAPI beds | Macro P/R **1.00** on vulnerable beds; secure FP=0 |
-| VAmPI (external) | Confirmed books BOLA `GET /books/v1/{book_title}` |
+| Five public vulnerable APIs, 3 reps | Our fuzzer R=P=**1.00**, FP=0 after heuristic fixes. AuthProbe best R=0.50 (DVRA) or 0.33 (crAPI manual). EvoMaster/RESTler BOLA recall 0 (Metric A) while often reaching the endpoints (Metric B). Held-out *first* runs, before those fixes: DVRA 0.50, DVAPI 0.00. Boards: `eval/results/external/*/LATEST.md` |
 
 ## AuthProbe gap scenarios (shop)
 | Gap | Example |

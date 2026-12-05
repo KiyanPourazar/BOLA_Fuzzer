@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "high": 2
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/orders/{order_id}",
+    "/profile"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/orders/{order_id}",
+      "endpoint": "/orders/5",
+      "method": "GET",
+      "path_template": "/orders/{order_id}",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": 5,
+      "params": {
+        "order_id": 5
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 43,
+      "title": "BOLA via GET /orders/{order_id}",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "delivery_address": "bob street 1",
+          "phone_number": "+15555565309",
+          "id": 5,
+          "user_id": 8,
+          "items": [
+            {
+              "menu_item_id": 1,
+              "quantity": 1
+            }
+          ],
+          "status": "OnTheWay",
+          "final_price": 2.99
+        },
+        "params": {
+          "order_id": 5
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    },
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/profile",
+      "endpoint": "/profile",
+      "method": "PUT",
+      "path_template": "/profile",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": "bobf6ec21",
+      "params": {
+        "username": "bobf6ec21"
+      },
+      "status": 200,
+      "fitness": 0.9,
+      "found_at_request": 62,
+      "title": "BOLA via PUT /profile",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "username": "bobf6ec21",
+          "first_name": "fuzzed",
+          "last_name": "fuzzed",
+          "phone_number": "fuzzed"
+        },
+        "params": {
+          "username": "bobf6ec21"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "suppressed": [],
+  "stats": {
+    "total": 68,
+    "by_identity": {
+      "alice": 35,
+      "bob": 32,
+      "(anon)": 1
+    },
+    "by_status": {
+      "200": 20,
+      "403": 2,
+      "404": 36,
+      "401": 1,
+      "422": 4,
+      "500": 5
+    },
+    "by_path": {
+      "POST /token": 2,
+      "GET /profile": 2,
+      "GET /healthcheck": 2,
+      "GET /menu": 2,
+      "GET /orders": 2,
+      "GET /admin/stats/disk": 2,
+      "GET /referral-code": 2,
+      "GET /discount-coupons": 2,
+      "GET /orders/status/1": 2,
+      "GET /orders/status/2": 3,
+      "GET /orders/status/3": 4,
+      "GET /orders/status/4": 4,
+      "GET /orders/status/5": 4,
+      "GET /orders/status/6": 4,
+      "GET /orders/status/7": 2,
+      "GET /orders/status/8": 2,
+      "GET /orders/5": 2,
+      "POST /orders": 15,
+      "PUT /profile": 4,
+      "PUT /users/update_role": 6
+    },
+    "blocked_by_policy": 0,
+    "retries": 0,
+    "read_only": false,
+    "host": "127.0.0.1"
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 7,
+    "total_requests": 68,
+    "login_requests": 2,
+    "bootstrap_requests": 26,
+    "probe_requests": 40,
+    "first_finding_at_request": 43,
+    "requests_to_first_finding": 43,
+    "requests_to_first_finding_after_bootstrap": 15,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.10357744700013427,
+    "time_to_all_s": null,
+    "wall_time_s": 0.3113844430008612,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /orders/{order_id}": 43,
+      "PUT /profile": 62
+    },
+    "unique_endpoints_found": 2,
+    "rng_seed": 42,
+    "profile": "generic",
+    "read_only": false,
+    "public_ids_pruned": 14
+  },
+  "seeds": {
+    "id_pool": [
+      4,
+      5,
+      2,
+      3,
+      6,
+      7,
+      8
+    ],
+    "own_ids": {
+      "alice": [
+        "aliceada3d5",
+        4
+      ],
+      "bob": [
+        "bobf6ec21",
+        5
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 10,
+    "identity_user_ids": {
+      "alice": "aliceada3d5",
+      "bob": "bobf6ec21"
+    }
+  }
+}

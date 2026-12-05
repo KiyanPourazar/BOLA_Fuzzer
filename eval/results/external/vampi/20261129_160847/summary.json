@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "fuzzer_sha256": "076cd2f7ae9cafc0",
+    "stamp": "20261129_160847",
+    "reps": 3,
+    "target": "vampi",
+    "tools": [
+      "ours",
+      "authprobe_auto",
+      "authprobe_manual",
+      "evomaster",
+      "restler"
+    ],
+    "evomaster_seconds": 90
+  },
+  "runs": [
+    {
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 58,
+      "wall_s": 0.5,
+      "notes": "HTTP total=58",
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "reached_by_all_identities": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.3,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 96.1,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{}",
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [
+          "GET /books/v1/{}",
+          "PUT /users/v1/{}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=58; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 7.5,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "name1"
+        ]
+      },
+      "notes": "bug_bucket_files=0; parsed_calls=22",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 55,
+      "wall_s": 0.5,
+      "notes": "HTTP total=55",
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "reached_by_all_identities": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.3,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 95.9,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{}",
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [
+          "PUT /users/v1/{}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=55; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 8.2,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "name1"
+        ]
+      },
+      "notes": "bug_bucket_files=0; parsed_calls=22",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 2,
+      "source": "live"
+    },
+    {
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 57,
+      "wall_s": 0.6,
+      "notes": "HTTP total=57",
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "reached_by_all_identities": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.4,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_auto",
+      "label": "AuthProbe (auto)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 0.3,
+      "notes": "authprobe findings=2",
+      "tool": "authprobe_manual",
+      "label": "AuthProbe (manual)",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 95.8,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [
+          "PUT /users/v1/{}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "notes": "90s budget, both identities via WFC auth file; parsed_calls=56; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 3,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 7.7,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "name1"
+        ]
+      },
+      "notes": "bug_bucket_files=0; parsed_calls=22",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 3,
+      "source": "live"
+    }
+  ]
+}

@@ -92,6 +92,30 @@ def main(argv: list[str] | None = None) -> int:
         help="Only run week-3 orders cross-GET (no evolution)",
     )
     parser.add_argument(
+        "--i-am-authorized",
+        action="store_true",
+        help="Required for any non-localhost target: you own it or have written permission",
+    )
+    parser.add_argument(
+        "--allow-host",
+        action="append",
+        default=[],
+        help="Extra non-local host allowed (repeatable). Needs --i-am-authorized",
+    )
+    parser.add_argument(
+        "--allow-writes",
+        action="store_true",
+        help="Allow POST/PUT/PATCH/DELETE (default: read-only for non-local targets)",
+    )
+    parser.add_argument("--delay-ms", type=int, default=-1, help="Pause between requests")
+    parser.add_argument("--insecure", action="store_true", help="Skip TLS verification (labs only)")
+    parser.add_argument(
+        "--profile",
+        choices=["testbed", "generic"],
+        default=None,
+        help="testbed=shop shortcuts; generic=any other API. Default: settings.profile, else testbed",
+    )
+    parser.add_argument(
         "--exit-zero",
         action="store_true",
         help="Always exit 0 on successful run (default: exit 1 if findings)",
@@ -105,13 +129,44 @@ def main(argv: list[str] | None = None) -> int:
     auth_cfg = cfg.get("auth") or {}
     max_requests = settings.get("max_requests", 5000)
 
-    client = HttpClient(base_url=base_url, max_requests=max_requests, localhost_only=True)
+    def _as_list(v):
+        if not v:
+            return []
+        if isinstance(v, str):
+            return [x.strip() for x in v.split(",") if x.strip()]
+        return list(v)
+
+    allowed_hosts = tuple(_as_list(target.get("allow_hosts")) + list(args.allow_host))
+    authorized = bool(args.i_am_authorized or target.get("authorized"))
+    read_only_cfg = settings.get("read_only")
+    if args.allow_writes:
+        read_only = False
+    elif read_only_cfg is not None:
+        read_only = bool(read_only_cfg)
+    else:
+        read_only = None  # auto: read-only unless localhost
+    delay_ms = args.delay_ms if args.delay_ms >= 0 else int(settings.get("delay_ms") or 0)
+    client = HttpClient(
+        base_url=base_url,
+        max_requests=max_requests,
+        localhost_only=True,
+        allowed_hosts=allowed_hosts,
+        authorized=authorized,
+        read_only=read_only,
+        delay_s=delay_ms / 1000.0,
+        extra_headers=dict(settings.get("headers") or {}),
+        verify_tls=not (args.insecure or settings.get("verify_tls") is False),
+    )
     sessions = SessionManager(
         client,
         identities_from_config(cfg),
         login_path=str(auth_cfg.get("login_path") or "/api/auth/login/"),
         login_json=bool(auth_cfg.get("login_json") or False),
         auth_scheme=str(auth_cfg.get("scheme") or "token"),
+        username_field=str(auth_cfg.get("username_field") or "username"),
+        password_field=str(auth_cfg.get("password_field") or "password"),
+        token_path=auth_cfg.get("token_path") or None,
+        token_header=auth_cfg.get("token_header") or None,
     )
 
     if args.legacy_cross_get:
@@ -159,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
             probe_budget=args.probe_budget or None,
             expected_vuln_count=args.expected_vuln or None,
             rng_seed=args.rng_seed,
+            profile=args.profile or str(settings.get("profile") or "testbed"),
             spec_url=target.get("spec")
             if target.get("spec") and target.get("spec") != "auto"
             else None,

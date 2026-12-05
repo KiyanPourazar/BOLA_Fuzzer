@@ -42,6 +42,8 @@ def identities_from_config(cfg: dict[str, Any]) -> list[Identity]:
                 password=raw.get("password"),
                 token=token,
                 auth_scheme=scheme,
+                user_id=raw.get("user_id"),
+                email=raw.get("email"),
                 extra_headers={k: v for k, v in headers.items() if k.lower() != "authorization"},
             )
         )

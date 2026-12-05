@@ -1,0 +1,9 @@
+  [HIGH] Broken Object Level Authorization (BOLA)  (orders /orders/{order_id})
+          Identity 'alice' retrieved object '5' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.
+  [HIGH] Broken Object Level Authorization (BOLA)  (orders /orders/{order_id})
+          Identity 'bob' retrieved object '4' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.
+  [HIGH] IDOR via sequential-ID enumeration  (orders /orders/{order_id})
+          Identity 'alice' reached non-owned objects [5, 3, 2, 1] by walking sequential IDs around its own object 4.
+  [MED ] Enumerable (sequential/numeric) object identifiers  (orders /orders/{order_id})
+          Object identifiers are numeric and likely sequential, enabling enumeration.
+AuthProbe summary: 4 finding(s) [high=3, medium=1]

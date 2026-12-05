@@ -1,0 +1,5 @@
+Mode: evo
+Findings (unique endpoints): 1
+  [high] GET /workshop/api/mechanic/mechanic_report ex=/workshop/api/mechanic/mechanic_report?report_id=7 attacker=alice victim=bob fit=1.00
+HTTP: total=142 bootstrap=108 probe=32 first_finding_at=142
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/crapi/20261129_133106/rep_01/ours/evo_report.json

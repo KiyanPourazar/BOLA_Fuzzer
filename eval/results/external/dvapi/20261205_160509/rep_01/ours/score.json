@@ -1,0 +1,62 @@
+{
+  "tp": 1,
+  "fn": 0,
+  "fp": 0,
+  "tn": 3,
+  "precision": 1.0,
+  "recall": 1.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/getNote",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/getSolves",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": 14,
+  "wall_s": 0.3,
+  "notes": "HTTP total=14",
+  "reach": {
+    "vuln_total": 1,
+    "reached": [
+      "GET /api/getNote"
+    ],
+    "reached_by_all_identities": [
+      "GET /api/getNote"
+    ],
+    "identities_used": [
+      "alice",
+      "bob"
+    ]
+  },
+  "tool": "ours",
+  "label": "Our fuzzer (evo)",
+  "rep": 1,
+  "source": "live"
+}

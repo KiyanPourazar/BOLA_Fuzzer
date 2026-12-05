@@ -1,0 +1,81 @@
+{
+  "tp": 0,
+  "fn": 5,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/rest/basket/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "POST",
+      "path": "/rest/basket/{id}/checkout",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Users/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/BasketItems/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/BasketItems/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Cards/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/Addresss/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/Products/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 0.5,
+  "notes": "authprobe findings=1",
+  "tool": "authprobe_auto",
+  "label": "AuthProbe (auto)",
+  "rep": 2,
+  "source": "live"
+}

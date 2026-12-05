@@ -1,0 +1,41 @@
+{
+  "tp": 0,
+  "fn": 2,
+  "fp": 0,
+  "tn": 1,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/books/v1/{book_title}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/password",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "write verbs"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/email",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 21.3,
+  "notes": "60s budget; potential_faults=?",
+  "tool": "evomaster",
+  "label": "EvoMaster",
+  "rep": 1,
+  "source": "live"
+}

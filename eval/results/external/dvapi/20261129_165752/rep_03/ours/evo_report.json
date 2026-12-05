@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "high": 1
+    },
+    "mode": "evo"
+  },
+  "resources": [
+    "/api/getNote"
+  ],
+  "findings": [
+    {
+      "probe": "bola",
+      "severity": "high",
+      "resource": "/api/getNote",
+      "endpoint": "/api/getNote?username=bobb8a74c",
+      "method": "GET",
+      "path_template": "/api/getNote",
+      "attacker": "alice",
+      "victim": "bob",
+      "object_id": "bobb8a74c",
+      "params": {
+        "username": "bobb8a74c"
+      },
+      "status": 200,
+      "fitness": 1.0,
+      "found_at_request": 14,
+      "title": "BOLA via GET /api/getNote",
+      "description": "alice accessed object owned by bob",
+      "evidence": {
+        "body": {
+          "status": "success",
+          "note": "bob-secret-note-f3057d"
+        },
+        "params": {
+          "username": "bobb8a74c"
+        }
+      },
+      "remediation": "Enforce object-level ownership checks."
+    }
+  ],
+  "suppressed": [],
+  "stats": {
+    "total": 14,
+    "by_identity": {
+      "alice": 7,
+      "bob": 6,
+      "(anon)": 1
+    },
+    "by_status": {
+      "200": 13,
+      "401": 1
+    },
+    "by_path": {
+      "GET /api/profile": 2,
+      "GET /api/user/user": 2,
+      "GET /api/scores": 2,
+      "GET /api/getNote": 2,
+      "GET /api/getSolves": 2,
+      "GET /api/getNote?username=alice346fb4": 1,
+      "GET /api/getNote?username=bobb8a74c": 3
+    },
+    "blocked_by_policy": 0,
+    "retries": 0,
+    "read_only": false,
+    "host": "127.0.0.1"
+  },
+  "metrics": {
+    "mode": "evo",
+    "smart_seeds": true,
+    "blind_pool": false,
+    "extra_id_max": null,
+    "id_universe_max": null,
+    "universe_samples": 0,
+    "probe_budget": null,
+    "expected_vuln_count": null,
+    "id_pool_size": 0,
+    "total_requests": 14,
+    "login_requests": 0,
+    "bootstrap_requests": 12,
+    "probe_requests": 2,
+    "first_finding_at_request": 14,
+    "requests_to_first_finding": 14,
+    "requests_to_first_finding_after_bootstrap": 2,
+    "all_vuln_found_at_request": null,
+    "requests_to_all_after_bootstrap": null,
+    "time_to_first_s": 0.007960425995406695,
+    "time_to_all_s": null,
+    "wall_time_s": 0.007962329000292812,
+    "success_at_budget": false,
+    "budget_exhausted": false,
+    "first_finding_by_endpoint": {
+      "GET /api/getNote": 14
+    },
+    "unique_endpoints_found": 1,
+    "rng_seed": 44,
+    "profile": "generic",
+    "read_only": false,
+    "public_ids_pruned": 0
+  },
+  "seeds": {
+    "id_pool": [],
+    "own_ids": {
+      "alice": [
+        "alice346fb4"
+      ],
+      "bob": [
+        "bobb8a74c"
+      ]
+    },
+    "universe_pool_size": 0,
+    "owner_by_resource_id_size": 2,
+    "identity_user_ids": {}
+  }
+}

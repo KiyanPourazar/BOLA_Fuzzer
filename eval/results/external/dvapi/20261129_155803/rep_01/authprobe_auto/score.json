@@ -1,0 +1,49 @@
+{
+  "tp": 0,
+  "fn": 1,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/getNote",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/getSolves",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 0.4,
+  "notes": "authprobe findings=0",
+  "tool": "authprobe_auto",
+  "label": "AuthProbe (auto)",
+  "rep": 1,
+  "source": "live"
+}

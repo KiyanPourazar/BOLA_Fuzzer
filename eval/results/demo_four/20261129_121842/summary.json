@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "timestamp": "20261129_121842",
+    "base_url": "http://127.0.0.1:8000",
+    "truth": "testbed/ground_truth.json",
+    "full": false,
+    "docker": false
+  },
+  "results": [
+    {
+      "tool": "our_evo",
+      "label": "فازر ما (evo)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "PUT /api/orders/{id}/",
+        "PATCH /api/orders/{id}/",
+        "GET /api/profiles/{id}/",
+        "POST /api/invoices/",
+        "GET /api/receipts/{id}/",
+        "GET /api/users/{user_id}/orders/{order_id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "notes": "Oracle چندهویتی + OpenAPI",
+      "exit_code": 0
+    },
+    {
+      "tool": "authprobe",
+      "label": "AuthProbe (دستی)",
+      "source": "live",
+      "precision": 1.0,
+      "recall": 0.25,
+      "tp": 2,
+      "fn": 6,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [
+        "GET /api/orders/{id}/",
+        "GET /api/shipments/{id}/"
+      ],
+      "notes": "manual resources — بهترین حالت منصفانه",
+      "exit_code": 1
+    },
+    {
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "source": "cached",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "notes": "Metric A=گزارش BOLA؛ اجرای قبلی black-box ≈۳ دقیقه",
+      "exit_code": null
+    },
+    {
+      "tool": "restler",
+      "label": "RESTler",
+      "source": "cached",
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "tn": 6,
+      "found_urls": [],
+      "notes": "Metric A=گزارش BOLA؛ اجرای قبلی test+fuzz-lean",
+      "exit_code": null
+    }
+  ]
+}

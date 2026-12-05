@@ -1,0 +1,4 @@
+Mode: evo
+Findings (unique endpoints): 0
+HTTP: total=10 bootstrap=10 probe=0 first_finding_at=None
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/dvapi/20261129_155803/rep_01/ours/evo_report.json

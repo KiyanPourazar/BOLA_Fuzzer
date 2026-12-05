@@ -1,0 +1,3 @@
+  [CRIT] Missing authentication on collection endpoint  (Products /api/Products)
+          The list endpoint returned data without any credentials.
+AuthProbe summary: 1 finding(s) [critical=1]

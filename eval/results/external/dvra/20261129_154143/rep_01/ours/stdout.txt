@@ -1,0 +1,6 @@
+Mode: evo
+Findings (unique endpoints): 2
+  [high] GET /orders/{order_id} ex=/orders/5 attacker=alice victim=bob fit=1.00
+  [high] PUT /profile ex=/profile attacker=alice victim=bob fit=0.90
+HTTP: total=68 bootstrap=26 probe=40 first_finding_at=43
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/dvra/20261129_154143/rep_01/ours/evo_report.json

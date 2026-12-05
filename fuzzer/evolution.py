@@ -44,10 +44,36 @@ def render_path(template: str, params: dict[str, Any]) -> str:
     return path
 
 
-def body_payload(op: Operation, params: dict[str, Any]) -> dict[str, Any] | None:
+def _typed_default(name: str, typ: str) -> Any:
+    low = name.lower()
+    if "password" in low or low in {"pass", "pwd", "secret"}:
+        return "Fuzzed#12345"
+    if "email" in low:
+        return "fuzz@example.com"
+    if "phone" in low or "mobile" in low:
+        # A word like "fuzzed" is rejected by apps that store a real phone number (DVRA).
+        return "+15555550100"
+    if typ in {"integer", "number"}:
+        return 1
+    if typ == "boolean":
+        return False
+    if typ == "array":
+        return []
+    if typ == "object":
+        return {}
+    return "fuzzed"
+
+
+def body_payload(op: Operation, params: dict[str, Any], *, generic: bool = False) -> dict[str, Any] | None:
     if op.method == "GET":
         return None
     body: dict[str, Any] = {}
+    if generic:
+        # Real-world specs: fill every declared property with a type-correct value, then let
+        # genome params override id-like ones.
+        for name in op.body_params:
+            body[name] = params[name] if name in params else _typed_default(name, op.body_types.get(name, "string"))
+        return body or ({} if op.method in {"POST", "PUT", "PATCH"} else None)
     for name in op.body_params:
         if name in params:
             body[name] = params[name]
@@ -100,6 +126,8 @@ class EvolutionaryEngine:
         self.own_ids = own_ids or {}
         self.universe_pool = list(universe_pool or [])
         self.priority_ids: list[Any] = []
+        self.write_control: Callable[[Genome], bool] | None = None
+        self.body_owner: Callable[[Any], str | None] | None = None
         self.blind_pool = blind_pool
         self.id_universe_max = id_universe_max
 
@@ -143,6 +171,10 @@ class EvolutionaryEngine:
             elif op.list_path and res == op.list_path:
                 out[oid] = owner
             elif "{id}" in family and res.endswith("/{id}/") and res.split("/{id}")[0] == family.split("/{id}")[0]:
+                out[oid] = owner
+            # action sub-resource inherits the parent object's owner
+            # (/rest/basket/{id}/checkout <- /rest/basket/{id})
+            elif res.rstrip("/").endswith("}") and family.startswith(res.rstrip("/") + "/"):
                 out[oid] = owner
         # Fallback: for invoices use orders ownership
         if not out and "invoice" in op.path:
@@ -344,6 +376,33 @@ class EvolutionaryEngine:
         ):
             g.confirmed = True
             g.fitness = max(g.fitness, 0.95)
+        # Real APIs often wrap or omit the object id, but name the owner in the payload
+        # (e.g. {"order": {"user": {"email": ...}}}). If a successful response names ANOTHER
+        # identity of ours as its owner, the attacker read a foreign object.
+        if (
+            not g.confirmed
+            and self.body_owner is not None
+            and status == 200
+            and g.operation.method == "GET"
+        ):
+            named = self.body_owner(body)
+            if named is not None and named != g.identity:
+                g.confirmed = True
+                g.fitness = max(g.fitness, 0.9)
+        # State-changing ops rarely echo the object. Differential write oracle: the attacker
+        # succeeded on a victim-owned id while the SAME request on a nonexistent id is rejected,
+        # i.e. the server really resolved (and mutated) the victim's object.
+        if (
+            not g.confirmed
+            and self.write_control is not None
+            and g.operation.method in {"POST", "PUT", "PATCH"}
+            and owner
+            and owner != g.identity
+            and status in {200, 201, 202, 204}
+        ):
+            if self.write_control(g):
+                g.confirmed = True
+                g.fitness = max(g.fitness, 0.9)
         return g.fitness
 
     def evolve(

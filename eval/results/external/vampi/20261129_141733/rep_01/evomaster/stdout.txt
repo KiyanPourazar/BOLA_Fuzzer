@@ -1,0 +1,528 @@
+* [34m
+ _____          ___  ___          _
+|  ___|         |  \/  |         | |
+| |____   _____ | .  . | __ _ ___| |_ ___ _ __
+|  __\ \ / / _ \| |\/| |/ _` / __| __/ _ \ '__|
+| |___\ V / (_) | |  | | (_| \__ \ ||  __/ |
+\____/ \_/ \___/\_|  |_/\__,_|___/\__\___|_|
+
+                    [0m
+* EvoMaster version: 6.2.0
+* Loading configuration file from: /cfg/em.yaml
+* [31mWARNING: You are doing Black-Box testing, but you did not specify the 'problemType'. The system will default to RESTful API testing.[0m
+* [31mWARNING: You have not setup 'ratePerMinute'. If you are doing testing of a remote service which you do not own, you might want to put a rate-limiter to prevent EvoMaster from bombarding such service with HTTP requests. EvoMaster automatically honors 429 responses, and waits accordingly based on the returned Retry-After header. Still, you might also want to use 'ratePerMinute' if you are just testing EvoMaster out on some public APIs.[0m
+* [31mWARNING: [33mYou are modifying the value of some internal settings. In general, this is not recommended, especially if it is first time you use EvoMaster, unless you are an experienced user. Involved features: [bbSwaggerUrl, bbTargetUrl, runningInDocker]. Especially for beginners, you should only modify the 'important' settings:[0m[34m [base, blackBox, configPath, dtoForRequestPayload, endpointExclude, endpointFocus, endpointPrefix, endpointTagFilter, fieldsToSkipInAssertions, header0, header1, header2, maxTestsPerTestSuite, maxTime, outputFilePrefix, outputFileSuffix, outputFolder, outputFormat, overlay, overlayFileSuffixes, overlayLenient, overrideOpenAPIUrl, prematureStop, ratePerMinute, schema, sutControllerHost, sutControllerPort, testTimeout].[0m[33m For more information, see the documentation at:[0m[34m https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md[0m[0m
+* [32mYou are running EvoMaster inside Docker. To access the generated test suite under '/generated_tests', you will need to mount a folder or volume. Also references to host machine on 'localhost' would need to be replaced with 'host.docker.internal'. If this is the first time you run EvoMaster in Docker, you are strongly recommended to first check the documentation at:[0m [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/docker.md[0m
+* Initializing...
+* There are 14 usable RESTful API endpoints defined in the schema configuration
+* [31mThere are 14 detected issues when analyzing the schema. These are not necessarily problems in the schema, but possible (temporary) limitations of EvoMaster itself.[0m
+* [33m0: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: book99[0m
+* [33m1: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1secret[0m
+* [33m2: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: bookTitle77[0m
+* [33m3: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1[0m
+* [33m4: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m5: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: user@tempmail.com[0m
+* [33m6: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass1[0m
+* [33m7: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m8: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m9: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m10: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m11: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: mail3@mail.com[0m
+* [33m12: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: name1[0m
+* [33m13: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: pass4[0m
+* [33m[WARNING] [0m[33mSome experimental settings have been activated. Those might not work as expected, or simply straight out crash. Furthermore, they might simply be incomplete features still under development. Activated experimental settings: [enableStaticFlakyInference, skipAIModelUpdateWhenResponseIsNot2xxOr400][0m
+* Starting phase SEARCH
+* Starting to generate test cases
+10:47:45.398 [main] WARN  o.e.c.s.s.time.SearchTimeController - The SUT sent a 'Connection: close' HTTP header. This should be avoided, if possible
+[2K* Consumed search budget: 1.673%
+[2K* Covered targets: 0
+[2K* Time per test: 1002.0ms (1.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A10:47:45.640 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name2' on endpoint: /users/v1/{username}
+10:47:46.040 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name1' on endpoint: /users/v1/{username}
+[2K* Consumed search budget: 2.533%
+[2K* Covered targets: 54
+[2K* Time per test: 74.4ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 3.753%
+[2K* Covered targets: 107
+[2K* Time per test: 50.8ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 4.597%
+[2K* Covered targets: 128
+[2K* Time per test: 47.1ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 5.465%
+[2K* Covered targets: 139
+[2K* Time per test: 38.0ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 6.338%
+[2K* Covered targets: 145
+[2K* Time per test: 24.9ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 7.283%
+[2K* Covered targets: 145
+[2K* Time per test: 24.2ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 8.132%
+[2K* Covered targets: 146
+[2K* Time per test: 23.6ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 9.092%
+[2K* Covered targets: 150
+[2K* Time per test: 25.0ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 10.043%
+[2K* Covered targets: 151
+[2K* Time per test: 27.2ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 10.882%
+[2K* Covered targets: 151
+[2K* Time per test: 26.9ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 11.748%
+[2K* Covered targets: 152
+[2K* Time per test: 27.9ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.635%
+[2K* Covered targets: 157
+[2K* Time per test: 29.5ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 13.502%
+[2K* Covered targets: 157
+[2K* Time per test: 22.4ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 14.347%
+[2K* Covered targets: 158
+[2K* Time per test: 21.5ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 15.342%
+[2K* Covered targets: 158
+[2K* Time per test: 21.9ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 16.257%
+[2K* Covered targets: 158
+[2K* Time per test: 22.7ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.207%
+[2K* Covered targets: 158
+[2K* Time per test: 22.2ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 18.142%
+[2K* Covered targets: 158
+[2K* Time per test: 23.6ms (1.8 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 18.988%
+[2K* Covered targets: 158
+[2K* Time per test: 25.1ms (1.9 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 19.870%
+[2K* Covered targets: 158
+[2K* Time per test: 27.4ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 20.763%
+[2K* Covered targets: 158
+[2K* Time per test: 24.3ms (1.9 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 21.690%
+[2K* Covered targets: 158
+[2K* Time per test: 24.2ms (1.8 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 22.550%
+[2K* Covered targets: 158
+[2K* Time per test: 22.0ms (1.7 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 23.447%
+[2K* Covered targets: 158
+[2K* Time per test: 23.6ms (1.7 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 24.287%
+[2K* Covered targets: 158
+[2K* Time per test: 24.6ms (1.6 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 25.132%
+[2K* Covered targets: 158
+[2K* Time per test: 26.8ms (1.7 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 25.972%
+[2K* Covered targets: 158
+[2K* Time per test: 29.2ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 26.807%
+[2K* Covered targets: 159
+[2K* Time per test: 31.7ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 27.678%
+[2K* Covered targets: 159
+[2K* Time per test: 33.6ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 28.692%
+[2K* Covered targets: 159
+[2K* Time per test: 29.7ms (2.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 29.527%
+[2K* Covered targets: 159
+[2K* Time per test: 27.8ms (1.9 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 30.407%
+[2K* Covered targets: 164
+[2K* Time per test: 24.2ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 31.252%
+[2K* Covered targets: 164
+[2K* Time per test: 25.3ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 32.100%
+[2K* Covered targets: 164
+[2K* Time per test: 25.0ms (1.7 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.010%
+[2K* Covered targets: 164
+[2K* Time per test: 25.1ms (1.7 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.852%
+[2K* Covered targets: 164
+[2K* Time per test: 22.8ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 34.693%
+[2K* Covered targets: 164
+[2K* Time per test: 20.0ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 35.585%
+[2K* Covered targets: 164
+[2K* Time per test: 18.7ms (1.6 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 36.430%
+[2K* Covered targets: 164
+[2K* Time per test: 19.6ms (1.6 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 37.322%
+[2K* Covered targets: 164
+[2K* Time per test: 21.7ms (1.6 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 38.212%
+[2K* Covered targets: 164
+[2K* Time per test: 23.8ms (1.7 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 39.218%
+[2K* Covered targets: 164
+[2K* Time per test: 25.9ms (1.8 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 40.062%
+[2K* Covered targets: 164
+[2K* Time per test: 26.8ms (1.8 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 40.983%
+[2K* Covered targets: 164
+[2K* Time per test: 26.4ms (1.9 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 41.863%
+[2K* Covered targets: 164
+[2K* Time per test: 26.4ms (1.9 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 42.720%
+[2K* Covered targets: 164
+[2K* Time per test: 24.0ms (1.8 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 43.558%
+[2K* Covered targets: 164
+[2K* Time per test: 21.8ms (1.6 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 44.445%
+[2K* Covered targets: 164
+[2K* Time per test: 21.5ms (1.7 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 45.292%
+[2K* Covered targets: 164
+[2K* Time per test: 21.1ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 46.197%
+[2K* Covered targets: 164
+[2K* Time per test: 21.9ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 47.038%
+[2K* Covered targets: 164
+[2K* Time per test: 23.0ms (1.7 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 47.895%
+[2K* Covered targets: 164
+[2K* Time per test: 23.9ms (1.7 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 48.808%
+[2K* Covered targets: 164
+[2K* Time per test: 26.3ms (1.8 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 49.663%
+[2K* Covered targets: 164
+[2K* Time per test: 23.4ms (1.5 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 50.655%
+[2K* Covered targets: 164
+[2K* Time per test: 23.6ms (1.6 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A[2K* Consumed search budget: 51.638%
+[2K* Covered targets: 164
+[2K* Time per test: 22.1ms (1.6 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A[2K* Consumed search budget: 52.483%
+[2K* Covered targets: 164
+[2K* Time per test: 19.1ms (1.5 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A[2K* Consumed search budget: 53.332%
+[2K* Covered targets: 164
+[2K* Time per test: 18.1ms (1.5 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A[2K* Consumed search budget: 54.170%
+[2K* Covered targets: 164
+[2K* Time per test: 17.7ms (1.4 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A[2K* Consumed search budget: 55.007%
+[2K* Covered targets: 164
+[2K* Time per test: 17.3ms (1.4 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A[2K* Consumed search budget: 55.897%
+[2K* Covered targets: 164
+[2K* Time per test: 17.8ms (1.5 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A[2K* Consumed search budget: 56.757%
+[2K* Covered targets: 164
+[2K* Time per test: 19.7ms (1.5 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A[2K* Consumed search budget: 57.620%
+[2K* Covered targets: 164
+[2K* Time per test: 22.7ms (1.5 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A[2K* Consumed search budget: 58.455%
+[2K* Covered targets: 164
+[2K* Time per test: 24.7ms (1.7 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A[2K* Consumed search budget: 59.295%
+[2K* Covered targets: 164
+[2K* Time per test: 25.6ms (1.8 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A[2K* Consumed search budget: 60.247%
+[2K* Covered targets: 164
+[2K* Time per test: 25.2ms (1.8 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A[2K* Consumed search budget: 61.148%
+[2K* Covered targets: 164
+[2K* Time per test: 24.7ms (1.9 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A[2K* Consumed search budget: 62.018%
+[2K* Covered targets: 164
+[2K* Time per test: 23.8ms (2.0 actions)
+[2K* Time since last improvement: 19s
+[1A[1A[1A[1A[2K* Consumed search budget: 62.925%
+[2K* Covered targets: 164
+[2K* Time per test: 21.1ms (1.8 actions)
+[2K* Time since last improvement: 19s
+[1A[1A[1A[1A[2K* Consumed search budget: 63.843%
+[2K* Covered targets: 164
+[2K* Time per test: 22.7ms (1.9 actions)
+[2K* Time since last improvement: 20s
+[1A[1A[1A[1A[2K* Consumed search budget: 64.698%
+[2K* Covered targets: 164
+[2K* Time per test: 24.5ms (1.9 actions)
+[2K* Time since last improvement: 20s
+[1A[1A[1A[1A[2K* Consumed search budget: 65.608%
+[2K* Covered targets: 165
+[2K* Time per test: 20.5ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 66.487%
+[2K* Covered targets: 165
+[2K* Time per test: 19.7ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 67.340%
+[2K* Covered targets: 165
+[2K* Time per test: 20.9ms (1.4 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 68.255%
+[2K* Covered targets: 165
+[2K* Time per test: 19.4ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 69.098%
+[2K* Covered targets: 165
+[2K* Time per test: 22.9ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 69.942%
+[2K* Covered targets: 165
+[2K* Time per test: 23.1ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 70.782%
+[2K* Covered targets: 165
+[2K* Time per test: 23.1ms (1.7 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 71.628%
+[2K* Covered targets: 165
+[2K* Time per test: 21.8ms (1.6 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 72.472%
+[2K* Covered targets: 165
+[2K* Time per test: 19.7ms (1.4 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 73.337%
+[2K* Covered targets: 165
+[2K* Time per test: 19.7ms (1.5 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 74.173%
+[2K* Covered targets: 165
+[2K* Time per test: 20.0ms (1.6 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 75.082%
+[2K* Covered targets: 165
+[2K* Time per test: 19.5ms (1.5 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 76.158%
+[2K* Covered targets: 165
+[2K* Time per test: 20.8ms (1.6 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 76.997%
+[2K* Covered targets: 165
+[2K* Time per test: 21.4ms (1.6 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 77.895%
+[2K* Covered targets: 165
+[2K* Time per test: 21.8ms (1.7 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 78.740%
+[2K* Covered targets: 165
+[2K* Time per test: 21.1ms (1.7 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 79.625%
+[2K* Covered targets: 165
+[2K* Time per test: 23.0ms (1.8 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 80.465%
+[2K* Covered targets: 165
+[2K* Time per test: 22.0ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 81.322%
+[2K* Covered targets: 165
+[2K* Time per test: 22.5ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 82.172%
+[2K* Covered targets: 165
+[2K* Time per test: 22.0ms (1.7 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 83.088%
+[2K* Covered targets: 165
+[2K* Time per test: 25.5ms (1.8 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A[2K* Consumed search budget: 83.930%
+[2K* Covered targets: 165
+[2K* Time per test: 27.7ms (1.9 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 84.792%
+[2K* Covered targets: 165
+[2K* Time per test: 25.1ms (1.8 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A[2K* Consumed search budget: 85.657%
+[2K* Covered targets: 165
+[2K* Time per test: 23.7ms (1.6 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A[2K* Consumed search budget: 86.502%
+[2K* Covered targets: 165
+[2K* Time per test: 23.3ms (1.5 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A[2K* Consumed search budget: 87.347%
+[2K* Covered targets: 165
+[2K* Time per test: 20.0ms (1.5 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A[2K* Consumed search budget: 88.225%
+[2K* Covered targets: 165
+[2K* Time per test: 20.7ms (1.7 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A[2K* Consumed search budget: 89.123%
+[2K* Covered targets: 165
+[2K* Time per test: 20.6ms (1.7 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A[2K* Consumed search budget: 90.015%
+[2K* Covered targets: 165
+[2K* Time per test: 22.8ms (1.9 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A[2K* Consumed search budget: 90.855%
+[2K* Covered targets: 165
+[2K* Time per test: 22.1ms (1.8 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A[2K* Consumed search budget: 91.750%
+[2K* Covered targets: 165
+[2K* Time per test: 23.8ms (1.9 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A[2K* Consumed search budget: 92.583%
+[2K* Covered targets: 165
+[2K* Time per test: 24.0ms (1.8 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A[2K* Consumed search budget: 93.420%
+[2K* Covered targets: 175
+[2K* Time per test: 25.0ms (1.9 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 94.260%
+[2K* Covered targets: 175
+[2K* Time per test: 24.5ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 95.123%
+[2K* Covered targets: 175
+[2K* Time per test: 24.2ms (1.8 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 95.960%
+[2K* Covered targets: 175
+[2K* Time per test: 20.2ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 96.797%
+[2K* Covered targets: 175
+[2K* Time per test: 20.5ms (1.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 97.680%
+[2K* Covered targets: 175
+[2K* Time per test: 19.4ms (1.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 98.582%
+[2K* Covered targets: 175
+[2K* Time per test: 19.4ms (1.5 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 99.542%
+[2K* Covered targets: 175
+[2K* Time per test: 20.9ms (1.7 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 99.542%
+[2K* Covered targets: 175
+[2K* Time per test: 20.3ms (1.8 actions)
+[2K* Time since last improvement: 4s
+* Evaluated tests: 2490
+* Evaluated actions: 4120
+* Needed budget: 92%
+* Passed time (seconds): 60
+* Execution time per test (ms): Avg=23.22 , min=4.00 , max=1002.00
+* Execution time per action (ms): Avg=14.38 , min=3.50 , max=1002.00
+* Computation overhead between tests (ms): Avg=0.86 , min=0.00 , max=12.00
+* Phase SEARCH lasted: 0h 1m 0s
+* Starting phase MINIMIZATION
+* Recomputing full coverage for 54 tests
+10:48:44.675 [main] WARN  o.e.core.search.service.Minimizer - Different status code 204 returned from original 500, ie, 500 != 204 for endpoint: PUT:/users/v1/{username}/email
+10:48:44.694 [main] WARN  o.e.core.search.service.Minimizer - Different status code 401 returned from original 500, ie, 500 != 401 for endpoint: DELETE:/users/v1/{username}
+10:48:44.811 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original 500, ie, 500 != 200 for endpoint: GET:/me
+10:48:44.931 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original 500, ie, 500 != 200 for endpoint: GET:/createdb
+10:48:44.975 [main] WARN  o.e.core.search.service.Minimizer - Mismatch between number of actions in re-evaluated individual. Original=2, Re-evaluated=1
+10:48:45.011 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original 500, ie, 500 != 200 for endpoint: POST:/books/v1
+10:48:45.047 [main] WARN  o.e.core.search.service.Minimizer - Different status code 500 returned from original 200, ie, 200 != 500 for endpoint: POST:/books/v1
+10:48:45.395 [main] WARN  o.e.core.search.service.Minimizer - Different status code 404 returned from original 200, ie, 200 != 404 for endpoint: GET:/books/v1/{book_title}
+* No test to minimize
+* Phase MINIMIZATION lasted: 0h 0m 0s
+* Starting phase SECURITY
+10:48:48.371 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name1' on endpoint: /users/v1/_debug
+10:48:48.412 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name1' on endpoint: /users/v1/login
+10:48:48.454 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'name1' on endpoint: /users/v1/register
+* Starting to apply HTTP oracle detection
+* Phase SECURITY lasted: 0h 0m 3s
+* Starting phase ADDITIONAL_ORACLES
+* Phase ADDITIONAL_ORACLES lasted: 0h 0m 0s
+* Starting phase WRITE_OUTPUT
+* Going to save 76 tests to /generated_tests
+10:48:48.957 [main] WARN  o.e.c.o.service.HttpWsTestCaseWriter - Currently no assertions are generated for response type: text/html;charset=utf-8
+* Potential faults: 24
+* Successfully executed (HTTP code 2xx) 12 endpoints out of 14 (86%)
+* [32mYou are using the default time budget '60s'. This is only for demo purposes.  You should increase such test budget. To obtain better results, use the '--maxTime' option to run the search for longer, like for example something between '1h' and '24h' hours.[0m
+* Phase WRITE_OUTPUT lasted: 0h 0m 1s
+* Fuzzing session has finished
+* EvoMaster process has completed successfully
+* Use [32m--help[0m and visit [34mhttps://www.evomaster.org[0m to learn more about available options

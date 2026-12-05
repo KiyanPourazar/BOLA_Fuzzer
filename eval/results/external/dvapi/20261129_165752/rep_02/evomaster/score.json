@@ -1,0 +1,62 @@
+{
+  "tp": 0,
+  "fn": 1,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/getNote",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/getSolves",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 94.9,
+  "reach": {
+    "vuln_total": 1,
+    "reached": [
+      "GET /getNote"
+    ],
+    "reached_by_all_identities": [
+      "GET /getNote"
+    ],
+    "identities_used": [
+      "alice",
+      "bob"
+    ]
+  },
+  "notes": "90s budget, both identities via WFC auth file; parsed_calls=50; potential_faults=1",
+  "tool": "evomaster",
+  "label": "EvoMaster",
+  "rep": 2,
+  "source": "live"
+}

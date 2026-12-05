@@ -57,7 +57,9 @@ class SessionManagerTests(unittest.TestCase):
             ],
         )
 
-        def fake_request(method, path, identity=None, headers=None, json_body=None, form_body=None):
+        def fake_request(
+            method, path, identity=None, headers=None, json_body=None, form_body=None, policy_exempt=False
+        ):
             token = "tok-" + (identity or "")
             body = json.dumps({"token": token}).encode()
             return Response(status=200, headers={}, body=body, elapsed_ms=1.0)
@@ -66,6 +68,33 @@ class SessionManagerTests(unittest.TestCase):
             sm.ensure_tokens()
         self.assertEqual(sm.get("alice").token, "tok-alice")
         self.assertEqual(sm.get("bob").token, "tok-bob")
+
+    def test_token_from_authorization_header(self):
+        client = HttpClient("http://127.0.0.1:8000")
+        sm = SessionManager(
+            client,
+            [
+                Identity(name="alice", username="alice", password="x"),
+                Identity(name="bob", username="bob", password="y"),
+            ],
+            token_header="Authorization",
+        )
+
+        def fake_request(
+            method, path, identity=None, headers=None, json_body=None, form_body=None, policy_exempt=False
+        ):
+            body = json.dumps({"status": "success"}).encode()
+            return Response(
+                status=200,
+                headers={"Authorization": "Bearer hdr-" + (identity or "")},
+                body=body,
+                elapsed_ms=1.0,
+            )
+
+        with patch.object(client, "request", side_effect=fake_request):
+            sm.ensure_tokens()
+        self.assertEqual(sm.get("alice").token, "hdr-alice")
+        self.assertEqual(sm.get("bob").token, "hdr-bob")
 
 
 if __name__ == "__main__":

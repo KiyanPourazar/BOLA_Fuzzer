@@ -1,0 +1,12 @@
+{
+  "precision": 1.0,
+  "recall": 0.25,
+  "tp": 2,
+  "fn": 6,
+  "fp": 0,
+  "tn": 6,
+  "found_urls": [
+    "GET /api/orders/{id}/",
+    "GET /api/shipments/{id}/"
+  ]
+}

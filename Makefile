@@ -2,7 +2,7 @@
 PYTHON ?= python3
 ROOT := $(shell pwd)
 
-.PHONY: help test-unit shop-seed shop-up fuzz-shop score-shop multi hard-pilot fair vampi-up smoke ready
+.PHONY: help test-unit shop-seed shop-up fuzz-shop score-shop multi hard-pilot fair vampi-up smoke ready demo-four demo-four-show external external-show
 
 help:
 	@echo "BOLA fuzzer — product targets"
@@ -15,6 +15,10 @@ help:
 	@echo "  make hard-pilot    shop-hard statistical ablation (quick)"
 	@echo "  make fair          rebuild fair AuthProbe tables (needs shop reports)"
 	@echo "  make vampi-up      start VAmPI vulnerable docker :5002"
+	@echo "  make demo-four     LIVE run all 4 tools → eval/results/demo_four/LATEST.* (needs Docker)"
+	@echo "  make demo-four-show  print last demo board"
+	@echo "  make external      LIVE 4-tool run on EXTERNAL targets (Juice Shop, VAmPI, crAPI); REPS=n"
+	@echo "  make external-show print last external boards"
 	@echo "  make smoke         unit + artifact + CLI checks"
 	@echo "  make ready         full product-ready gate"
 
@@ -50,6 +54,22 @@ vampi-up:
 	docker rm -f vampi-vuln 2>/dev/null || true
 	docker run -d --name vampi-vuln -p 5002:5000 -e vulnerable=1 -e tokentimetolive=7200 erev0s/vampi:latest
 	@echo "Wait a few seconds, then: curl http://127.0.0.1:5002/createdb"
+
+demo-four:
+	$(PYTHON) eval/demo_four.py --ensure-shop
+
+demo-four-show:
+	$(PYTHON) eval/demo_four.py --show
+
+REPS ?= 1
+external:
+	$(PYTHON) eval/external_four.py --target all --reps $(REPS)
+
+external-show:
+	$(PYTHON) eval/external_four.py --target juice,vampi,crapi,dvra,dvapi --show
+
+external-slide:
+	.venv-thesis/bin/python scripts/build_external_slide.py
 
 smoke:
 	$(PYTHON) eval/check_product_ready.py --smoke

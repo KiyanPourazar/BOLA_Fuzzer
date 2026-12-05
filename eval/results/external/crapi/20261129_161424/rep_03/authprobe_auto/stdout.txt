@@ -1,0 +1,2 @@
+AuthProbe: no authorization findings.
+AuthProbe summary: 0 finding(s) [none]

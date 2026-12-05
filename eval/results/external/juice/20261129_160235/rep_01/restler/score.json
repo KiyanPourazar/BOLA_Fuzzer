@@ -1,0 +1,93 @@
+{
+  "tp": 0,
+  "fn": 5,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/rest/basket/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "POST",
+      "path": "/rest/basket/{id}/checkout",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Users/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/BasketItems/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/api/BasketItems/{id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Cards/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/Addresss/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/Products/{id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 15.1,
+  "reach": {
+    "vuln_total": 5,
+    "reached": [
+      "GET /Users/{}",
+      "GET /rest/basket/{}",
+      "POST /rest/basket/{}/checkout"
+    ],
+    "reached_by_all_identities": [],
+    "identities_used": [
+      "alice"
+    ]
+  },
+  "notes": "bug_bucket_files=7; parsed_calls=33",
+  "tool": "restler",
+  "label": "RESTler",
+  "rep": 1,
+  "source": "live"
+}

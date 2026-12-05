@@ -1,0 +1,1088 @@
+* [34m
+ _____          ___  ___          _
+|  ___|         |  \/  |         | |
+| |____   _____ | .  . | __ _ ___| |_ ___ _ __
+|  __\ \ / / _ \| |\/| |/ _` / __| __/ _ \ '__|
+| |___\ V / (_) | |  | | (_| \__ \ ||  __/ |
+\____/ \_/ \___/\_|  |_/\__,_|___/\__\___|_|
+
+                    [0m
+* EvoMaster version: 6.2.0
+* Loading configuration file from: /cfg/em.yaml
+* [31mWARNING: You are doing Black-Box testing, but you did not specify the 'problemType'. The system will default to RESTful API testing.[0m
+* [31mWARNING: You have not setup 'ratePerMinute'. If you are doing testing of a remote service which you do not own, you might want to put a rate-limiter to prevent EvoMaster from bombarding such service with HTTP requests. EvoMaster automatically honors 429 responses, and waits accordingly based on the returned Retry-After header. Still, you might also want to use 'ratePerMinute' if you are just testing EvoMaster out on some public APIs.[0m
+* [31mWARNING: [33mYou are modifying the value of some internal settings. In general, this is not recommended, especially if it is first time you use EvoMaster, unless you are an experienced user. Involved features: [bbSwaggerUrl, bbTargetUrl, runningInDocker]. Especially for beginners, you should only modify the 'important' settings:[0m[34m [base, blackBox, configPath, dtoForRequestPayload, endpointExclude, endpointFocus, endpointPrefix, endpointTagFilter, fieldsToSkipInAssertions, header0, header1, header2, maxTestsPerTestSuite, maxTime, outputFilePrefix, outputFileSuffix, outputFolder, outputFormat, overlay, overlayFileSuffixes, overlayLenient, overrideOpenAPIUrl, prematureStop, ratePerMinute, schema, sutControllerHost, sutControllerPort, testTimeout].[0m[33m For more information, see the documentation at:[0m[34m https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md[0m[0m
+* [32mYou are running EvoMaster inside Docker. To access the generated test suite under '/generated_tests', you will need to mount a folder or volume. Also references to host machine on 'localhost' would need to be replaced with 'host.docker.internal'. If this is the first time you run EvoMaster in Docker, you are strongly recommended to first check the documentation at:[0m [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/docker.md[0m
+* Initializing...
+13:26:06.390 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'image_url'. Defaulting to 'string'
+13:26:06.402 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'description'. Defaulting to 'string'
+13:26:06.428 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'coupon_id'. Defaulting to 'string'
+13:26:06.429 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'first_name'. Defaulting to 'string'
+13:26:06.430 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'last_name'. Defaulting to 'string'
+13:26:06.430 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'phone_number'. Defaulting to 'string'
+13:26:06.509 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'grant_type'. Defaulting to 'string'
+13:26:06.509 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'client_id'. Defaulting to 'string'
+13:26:06.510 [main] WARN  o.e.c.p.r.b.RestActionBuilderV3 - No type/format information provided for 'client_secret'. Defaulting to 'string'
+* There are 21 usable RESTful API endpoints defined in the schema configuration
+* [31mThere are 15 detected issues when analyzing the schema. These are not necessarily problems in the schema, but possible (temporary) limitations of EvoMaster itself.[0m
+* [33m0: No fields for object definition: image_url[0m
+* [33m1: No fields for object definition: description[0m
+* [33m2: Unable to handle 'default': [][0m
+* [33m3: No fields for object definition: coupon_id[0m
+* [33m4: No fields for object definition: first_name[0m
+* [33m5: No fields for object definition: last_name[0m
+* [33m6: No fields for object definition: phone_number[0m
+* [33m7: No fields for object definition: first_name[0m
+* [33m8: No fields for object definition: last_name[0m
+* [33m9: No fields for object definition: phone_number[0m
+* [33m10: No fields for object definition: grant_type[0m
+* [33m11: No fields for object definition: client_id[0m
+* [33m12: No fields for object definition: client_secret[0m
+* [33m13: No fields for object definition: first_name[0m
+* [33m14: No fields for object definition: last_name[0m
+* [33m[WARNING] [0m[33mSome experimental settings have been activated. Those might not work as expected, or simply straight out crash. Furthermore, they might simply be incomplete features still under development. Activated experimental settings: [enableStaticFlakyInference, skipAIModelUpdateWhenResponseIsNot2xxOr400][0m
+* Starting phase SEARCH
+* Starting to generate test cases
+[2K* Consumed search budget: 0.540%
+[2K* Covered targets: 0
+[2K* Time per test: 484.0ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 1.320%
+[2K* Covered targets: 127
+[2K* Time per test: 23.1ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:09.056 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'alice' on endpoint: /token
+13:26:09.220 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 1.898%
+[2K* Covered targets: 127
+[2K* Time per test: 22.1ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:09.295 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:09.334 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:09.530 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:09.541 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:09.616 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 2.464%
+[2K* Covered targets: 205
+[2K* Time per test: 20.9ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 3.052%
+[2K* Covered targets: 209
+[2K* Time per test: 19.4ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:10.685 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'bob' on endpoint: /token
+[2K* Consumed search budget: 3.812%
+[2K* Covered targets: 209
+[2K* Time per test: 24.0ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:11.118 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:11.218 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 4.372%
+[2K* Covered targets: 223
+[2K* Time per test: 24.8ms (2.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 5.127%
+[2K* Covered targets: 223
+[2K* Time per test: 28.2ms (2.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:12.215 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:12.257 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:12.501 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 5.684%
+[2K* Covered targets: 223
+[2K* Time per test: 27.0ms (2.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:12.676 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:13.017 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 6.244%
+[2K* Covered targets: 226
+[2K* Time per test: 24.3ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:13.219 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 6.802%
+[2K* Covered targets: 226
+[2K* Time per test: 21.0ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:13.717 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:13.812 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 7.371%
+[2K* Covered targets: 226
+[2K* Time per test: 13.3ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:14.314 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 7.993%
+[2K* Covered targets: 226
+[2K* Time per test: 12.0ms (1.8 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:26:15.094 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:15.182 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 8.550%
+[2K* Covered targets: 228
+[2K* Time per test: 13.7ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:15.266 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:15.286 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:15.346 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 9.340%
+[2K* Covered targets: 228
+[2K* Time per test: 16.6ms (1.9 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 9.947%
+[2K* Covered targets: 228
+[2K* Time per test: 20.6ms (2.2 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:16.565 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:16.912 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:16.945 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 10.780%
+[2K* Covered targets: 230
+[2K* Time per test: 19.4ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 11.366%
+[2K* Covered targets: 230
+[2K* Time per test: 24.1ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.062%
+[2K* Covered targets: 230
+[2K* Time per test: 29.1ms (2.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:18.677 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:18.770 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:18.806 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 12.624%
+[2K* Covered targets: 230
+[2K* Time per test: 28.0ms (2.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:19.265 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 13.198%
+[2K* Covered targets: 232
+[2K* Time per test: 26.7ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:19.504 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:19.611 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:19.762 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:19.915 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 13.779%
+[2K* Covered targets: 232
+[2K* Time per test: 14.2ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:19.965 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 14.339%
+[2K* Covered targets: 232
+[2K* Time per test: 15.5ms (2.2 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:20.639 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 14.924%
+[2K* Covered targets: 232
+[2K* Time per test: 19.2ms (2.3 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:26:21.272 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:21.299 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:21.366 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 15.508%
+[2K* Covered targets: 238
+[2K* Time per test: 19.9ms (2.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:21.553 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:21.938 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:21.959 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 16.083%
+[2K* Covered targets: 238
+[2K* Time per test: 20.5ms (2.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:22.035 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:22.266 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:22.329 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 16.777%
+[2K* Covered targets: 238
+[2K* Time per test: 18.7ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.362%
+[2K* Covered targets: 239
+[2K* Time per test: 12.0ms (2.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:23.588 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 17.922%
+[2K* Covered targets: 239
+[2K* Time per test: 13.5ms (1.8 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:23.685 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 18.480%
+[2K* Covered targets: 239
+[2K* Time per test: 12.9ms (1.7 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:26:24.194 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:24.236 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:24.331 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:24.650 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 19.040%
+[2K* Covered targets: 246
+[2K* Time per test: 14.2ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:25.010 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:25.137 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:25.149 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 19.617%
+[2K* Covered targets: 246
+[2K* Time per test: 15.3ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:25.493 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 20.173%
+[2K* Covered targets: 251
+[2K* Time per test: 18.0ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 20.736%
+[2K* Covered targets: 251
+[2K* Time per test: 19.0ms (2.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:26.408 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:26.546 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 21.407%
+[2K* Covered targets: 252
+[2K* Time per test: 16.7ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:27.208 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 22.002%
+[2K* Covered targets: 254
+[2K* Time per test: 17.4ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:27.400 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:27.548 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:27.823 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 22.564%
+[2K* Covered targets: 254
+[2K* Time per test: 19.8ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:26:27.842 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:27.862 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 23.123%
+[2K* Covered targets: 254
+[2K* Time per test: 18.8ms (2.1 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:28.443 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:28.507 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:28.515 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:28.822 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 23.681%
+[2K* Covered targets: 254
+[2K* Time per test: 19.2ms (2.2 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:26:28.908 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 24.250%
+[2K* Covered targets: 254
+[2K* Time per test: 20.9ms (2.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:26:29.360 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:29.406 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:29.688 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:29.711 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 24.921%
+[2K* Covered targets: 254
+[2K* Time per test: 24.3ms (2.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:26:30.259 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:30.402 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 25.500%
+[2K* Covered targets: 254
+[2K* Time per test: 23.9ms (2.3 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:26:30.551 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:30.582 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:30.671 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:30.828 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 26.162%
+[2K* Covered targets: 254
+[2K* Time per test: 24.0ms (2.2 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:26:31.115 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:31.281 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 26.790%
+[2K* Covered targets: 254
+[2K* Time per test: 18.2ms (2.1 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 27.560%
+[2K* Covered targets: 254
+[2K* Time per test: 19.3ms (2.3 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A13:26:32.353 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:32.837 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 28.137%
+[2K* Covered targets: 254
+[2K* Time per test: 20.9ms (2.3 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A13:26:32.901 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.200 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.280 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.338 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 28.707%
+[2K* Covered targets: 254
+[2K* Time per test: 12.4ms (2.0 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A13:26:33.353 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.389 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.529 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:33.590 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 29.263%
+[2K* Covered targets: 254
+[2K* Time per test: 12.5ms (2.1 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A13:26:34.208 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 29.956%
+[2K* Covered targets: 254
+[2K* Time per test: 15.5ms (2.0 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A13:26:34.820 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:34.855 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 30.681%
+[2K* Covered targets: 254
+[2K* Time per test: 20.3ms (2.0 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A13:26:35.187 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:35.544 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 31.416%
+[2K* Covered targets: 254
+[2K* Time per test: 25.5ms (2.1 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A13:26:36.259 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 31.976%
+[2K* Covered targets: 254
+[2K* Time per test: 26.3ms (1.7 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A13:26:36.334 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:36.475 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 32.727%
+[2K* Covered targets: 254
+[2K* Time per test: 24.3ms (1.8 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A13:26:37.000 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.145 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.346 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.353 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 33.448%
+[2K* Covered targets: 254
+[2K* Time per test: 23.6ms (2.0 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:26:37.661 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.691 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.764 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:37.802 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 34.033%
+[2K* Covered targets: 254
+[2K* Time per test: 19.5ms (2.3 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:26:38.211 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 34.673%
+[2K* Covered targets: 254
+[2K* Time per test: 22.2ms (2.3 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A13:26:38.925 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:38.932 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:39.157 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:39.184 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:39.211 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 35.230%
+[2K* Covered targets: 254
+[2K* Time per test: 14.0ms (2.1 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A[2K* Consumed search budget: 36.167%
+[2K* Covered targets: 254
+[2K* Time per test: 17.6ms (2.1 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A13:26:40.076 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:40.173 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 36.726%
+[2K* Covered targets: 254
+[2K* Time per test: 17.6ms (2.3 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A13:26:41.059 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 37.282%
+[2K* Covered targets: 254
+[2K* Time per test: 20.1ms (2.1 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A[2K* Consumed search budget: 37.893%
+[2K* Covered targets: 254
+[2K* Time per test: 25.0ms (2.2 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A13:26:41.899 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 38.549%
+[2K* Covered targets: 254
+[2K* Time per test: 29.6ms (2.5 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A13:26:42.353 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 39.110%
+[2K* Covered targets: 254
+[2K* Time per test: 32.4ms (2.5 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A13:26:42.743 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:42.755 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:42.917 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:42.960 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.014 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 39.730%
+[2K* Covered targets: 254
+[2K* Time per test: 26.3ms (2.3 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A13:26:43.607 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.645 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.653 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 40.289%
+[2K* Covered targets: 254
+[2K* Time per test: 17.7ms (2.4 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A13:26:43.864 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.915 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.944 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:43.968 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:44.201 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:44.278 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 40.849%
+[2K* Covered targets: 254
+[2K* Time per test: 14.4ms (2.4 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A13:26:44.719 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 41.419%
+[2K* Covered targets: 254
+[2K* Time per test: 14.1ms (2.3 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A13:26:44.856 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 42.069%
+[2K* Covered targets: 254
+[2K* Time per test: 18.2ms (2.2 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A13:26:45.385 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:45.424 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:45.696 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:45.706 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 42.627%
+[2K* Covered targets: 254
+[2K* Time per test: 18.3ms (2.0 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A13:26:46.027 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 43.216%
+[2K* Covered targets: 254
+[2K* Time per test: 20.0ms (2.0 actions)
+[2K* Time since last improvement: 19s
+[1A[1A[1A[1A[2K* Consumed search budget: 43.780%
+[2K* Covered targets: 254
+[2K* Time per test: 21.5ms (2.0 actions)
+[2K* Time since last improvement: 19s
+[1A[1A[1A[1A13:26:47.314 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 44.409%
+[2K* Covered targets: 254
+[2K* Time per test: 20.1ms (2.1 actions)
+[2K* Time since last improvement: 20s
+[1A[1A[1A[1A13:26:47.505 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:47.565 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 45.014%
+[2K* Covered targets: 254
+[2K* Time per test: 22.4ms (2.1 actions)
+[2K* Time since last improvement: 20s
+[1A[1A[1A[1A13:26:48.462 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 45.593%
+[2K* Covered targets: 254
+[2K* Time per test: 24.4ms (2.1 actions)
+[2K* Time since last improvement: 21s
+[1A[1A[1A[1A13:26:48.611 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 46.152%
+[2K* Covered targets: 254
+[2K* Time per test: 25.1ms (2.2 actions)
+[2K* Time since last improvement: 21s
+[1A[1A[1A[1A13:26:49.082 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:49.488 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:49.496 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 46.714%
+[2K* Covered targets: 254
+[2K* Time per test: 21.8ms (2.3 actions)
+[2K* Time since last improvement: 22s
+[1A[1A[1A[1A[2K* Consumed search budget: 47.360%
+[2K* Covered targets: 254
+[2K* Time per test: 26.9ms (2.3 actions)
+[2K* Time since last improvement: 22s
+[1A[1A[1A[1A13:26:50.312 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:50.465 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 47.988%
+[2K* Covered targets: 254
+[2K* Time per test: 20.9ms (1.9 actions)
+[2K* Time since last improvement: 23s
+[1A[1A[1A[1A[2K* Consumed search budget: 48.547%
+[2K* Covered targets: 254
+[2K* Time per test: 23.6ms (1.7 actions)
+[2K* Time since last improvement: 24s
+[1A[1A[1A[1A13:26:51.429 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 49.114%
+[2K* Covered targets: 254
+[2K* Time per test: 25.0ms (1.9 actions)
+[2K* Time since last improvement: 24s
+[1A[1A[1A[1A[2K* Consumed search budget: 49.723%
+[2K* Covered targets: 254
+[2K* Time per test: 26.7ms (2.0 actions)
+[2K* Time since last improvement: 25s
+[1A[1A[1A[1A13:26:52.268 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:52.515 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:52.604 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:52.875 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 50.401%
+[2K* Covered targets: 254
+[2K* Time per test: 26.1ms (2.4 actions)
+[2K* Time since last improvement: 25s
+[1A[1A[1A[1A13:26:52.952 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:52.997 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:53.157 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:53.334 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 50.960%
+[2K* Covered targets: 254
+[2K* Time per test: 19.2ms (2.4 actions)
+[2K* Time since last improvement: 26s
+[1A[1A[1A[1A13:26:53.509 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 51.656%
+[2K* Covered targets: 254
+[2K* Time per test: 13.5ms (2.2 actions)
+[2K* Time since last improvement: 26s
+[1A[1A[1A[1A[2K* Consumed search budget: 52.212%
+[2K* Covered targets: 254
+[2K* Time per test: 15.1ms (2.1 actions)
+[2K* Time since last improvement: 27s
+[1A[1A[1A[1A13:26:54.813 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 52.810%
+[2K* Covered targets: 254
+[2K* Time per test: 19.9ms (2.3 actions)
+[2K* Time since last improvement: 27s
+[1A[1A[1A[1A13:26:55.120 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 53.460%
+[2K* Covered targets: 254
+[2K* Time per test: 22.1ms (2.2 actions)
+[2K* Time since last improvement: 28s
+[1A[1A[1A[1A13:26:55.636 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:55.668 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:55.763 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:56.065 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 54.023%
+[2K* Covered targets: 254
+[2K* Time per test: 23.7ms (2.3 actions)
+[2K* Time since last improvement: 28s
+[1A[1A[1A[1A13:26:56.259 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:56.276 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:56.334 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:56.372 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 54.642%
+[2K* Covered targets: 254
+[2K* Time per test: 15.5ms (2.2 actions)
+[2K* Time since last improvement: 29s
+[1A[1A[1A[1A13:26:56.949 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:57.052 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:57.096 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 55.202%
+[2K* Covered targets: 254
+[2K* Time per test: 13.3ms (2.3 actions)
+[2K* Time since last improvement: 29s
+[1A[1A[1A[1A13:26:57.204 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:57.242 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:57.253 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 55.761%
+[2K* Covered targets: 254
+[2K* Time per test: 12.5ms (2.0 actions)
+[2K* Time since last improvement: 30s
+[1A[1A[1A[1A13:26:57.802 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:57.904 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:58.012 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:58.127 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:58.167 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:26:58.205 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 56.323%
+[2K* Covered targets: 254
+[2K* Time per test: 9.6ms (1.9 actions)
+[2K* Time since last improvement: 30s
+[1A[1A[1A[1A[2K* Consumed search budget: 57.027%
+[2K* Covered targets: 254
+[2K* Time per test: 14.8ms (1.9 actions)
+[2K* Time since last improvement: 31s
+[1A[1A[1A[1A[2K* Consumed search budget: 57.657%
+[2K* Covered targets: 254
+[2K* Time per test: 16.7ms (2.1 actions)
+[2K* Time since last improvement: 32s
+[1A[1A[1A[1A[2K* Consumed search budget: 58.246%
+[2K* Covered targets: 254
+[2K* Time per test: 19.9ms (2.1 actions)
+[2K* Time since last improvement: 32s
+[1A[1A[1A[1A13:27:00.248 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:00.287 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 59.027%
+[2K* Covered targets: 254
+[2K* Time per test: 24.9ms (2.1 actions)
+[2K* Time since last improvement: 33s
+[1A[1A[1A[1A13:27:00.738 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 59.583%
+[2K* Covered targets: 254
+[2K* Time per test: 28.5ms (2.3 actions)
+[2K* Time since last improvement: 33s
+[1A[1A[1A[1A13:27:01.349 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 60.149%
+[2K* Covered targets: 254
+[2K* Time per test: 24.6ms (2.2 actions)
+[2K* Time since last improvement: 34s
+[1A[1A[1A[1A13:27:01.650 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 60.914%
+[2K* Covered targets: 254
+[2K* Time per test: 24.6ms (2.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 61.471%
+[2K* Covered targets: 255
+[2K* Time per test: 29.1ms (2.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:27:03.334 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 62.033%
+[2K* Covered targets: 255
+[2K* Time per test: 29.0ms (2.2 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:27:03.357 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:03.376 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 62.868%
+[2K* Covered targets: 255
+[2K* Time per test: 28.6ms (2.2 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:27:04.119 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:04.137 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:04.307 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 63.484%
+[2K* Covered targets: 255
+[2K* Time per test: 24.8ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:27:04.687 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:04.820 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:04.870 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 64.047%
+[2K* Covered targets: 255
+[2K* Time per test: 18.7ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:27:05.158 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:05.474 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:05.602 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:05.615 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 64.641%
+[2K* Covered targets: 255
+[2K* Time per test: 14.8ms (1.8 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A13:27:05.720 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:05.732 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:06.091 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 65.201%
+[2K* Covered targets: 255
+[2K* Time per test: 13.2ms (2.1 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A13:27:06.527 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 65.928%
+[2K* Covered targets: 255
+[2K* Time per test: 15.9ms (2.2 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 66.572%
+[2K* Covered targets: 255
+[2K* Time per test: 17.7ms (2.5 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A13:27:07.486 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:07.505 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 67.144%
+[2K* Covered targets: 255
+[2K* Time per test: 20.3ms (2.4 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 67.720%
+[2K* Covered targets: 255
+[2K* Time per test: 23.1ms (2.5 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 68.281%
+[2K* Covered targets: 255
+[2K* Time per test: 23.6ms (2.3 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A13:27:09.094 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:09.134 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:09.399 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:09.406 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:09.472 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 68.842%
+[2K* Covered targets: 255
+[2K* Time per test: 21.7ms (2.4 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 69.409%
+[2K* Covered targets: 255
+[2K* Time per test: 26.0ms (2.4 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A13:27:10.425 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:10.441 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 69.978%
+[2K* Covered targets: 255
+[2K* Time per test: 21.5ms (2.4 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 70.807%
+[2K* Covered targets: 255
+[2K* Time per test: 26.9ms (2.4 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A[2K* Consumed search budget: 71.449%
+[2K* Covered targets: 255
+[2K* Time per test: 26.7ms (2.5 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:27:11.998 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 72.008%
+[2K* Covered targets: 255
+[2K* Time per test: 25.7ms (2.5 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:27:12.852 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 72.598%
+[2K* Covered targets: 255
+[2K* Time per test: 26.0ms (2.6 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A13:27:12.884 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:12.915 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:12.937 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:12.971 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.049 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.168 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 73.232%
+[2K* Covered targets: 255
+[2K* Time per test: 17.9ms (2.5 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A13:27:13.516 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.537 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.603 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.621 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:13.759 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 73.913%
+[2K* Covered targets: 255
+[2K* Time per test: 16.9ms (2.4 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A13:27:14.144 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:14.406 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:14.427 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:14.552 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 74.487%
+[2K* Covered targets: 255
+[2K* Time per test: 14.9ms (2.2 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A13:27:14.619 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:14.653 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:15.044 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 75.044%
+[2K* Covered targets: 255
+[2K* Time per test: 13.9ms (2.0 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A13:27:15.087 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:15.341 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 75.677%
+[2K* Covered targets: 255
+[2K* Time per test: 15.1ms (2.0 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A13:27:15.906 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:16.037 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:16.052 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 76.251%
+[2K* Covered targets: 255
+[2K* Time per test: 16.8ms (1.9 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A13:27:16.244 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:16.291 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 76.839%
+[2K* Covered targets: 255
+[2K* Time per test: 20.4ms (2.2 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A13:27:16.746 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:16.776 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:16.892 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:17.167 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 77.396%
+[2K* Covered targets: 255
+[2K* Time per test: 21.3ms (2.4 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A13:27:17.276 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 77.971%
+[2K* Covered targets: 255
+[2K* Time per test: 25.1ms (2.5 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A13:27:17.941 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:17.960 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:18.165 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 78.552%
+[2K* Covered targets: 255
+[2K* Time per test: 20.6ms (2.8 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A13:27:18.213 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:18.237 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:18.606 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:18.633 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 79.118%
+[2K* Covered targets: 255
+[2K* Time per test: 22.6ms (2.7 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A13:27:18.828 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 79.770%
+[2K* Covered targets: 255
+[2K* Time per test: 23.3ms (2.5 actions)
+[2K* Time since last improvement: 17s
+[1A[1A[1A[1A13:27:19.380 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:19.805 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 80.336%
+[2K* Covered targets: 255
+[2K* Time per test: 21.2ms (2.6 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A[2K* Consumed search budget: 80.897%
+[2K* Covered targets: 255
+[2K* Time per test: 22.9ms (2.4 actions)
+[2K* Time since last improvement: 18s
+[1A[1A[1A[1A13:27:20.627 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 81.462%
+[2K* Covered targets: 256
+[2K* Time per test: 22.1ms (2.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A13:27:21.032 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 82.026%
+[2K* Covered targets: 256
+[2K* Time per test: 24.5ms (2.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 82.677%
+[2K* Covered targets: 256
+[2K* Time per test: 24.2ms (2.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A13:27:21.989 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 83.249%
+[2K* Covered targets: 256
+[2K* Time per test: 23.4ms (2.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:27:22.673 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:22.766 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:22.796 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:22.823 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 83.973%
+[2K* Covered targets: 256
+[2K* Time per test: 19.2ms (2.0 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A13:27:23.182 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:23.263 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:23.545 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 84.576%
+[2K* Covered targets: 256
+[2K* Time per test: 19.4ms (2.1 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:27:23.642 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:23.649 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:23.663 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 85.313%
+[2K* Covered targets: 256
+[2K* Time per test: 17.9ms (1.8 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A13:27:24.678 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 85.870%
+[2K* Covered targets: 256
+[2K* Time per test: 19.2ms (1.9 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 86.426%
+[2K* Covered targets: 256
+[2K* Time per test: 16.8ms (1.9 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A13:27:25.374 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:25.544 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 86.994%
+[2K* Covered targets: 256
+[2K* Time per test: 14.0ms (2.2 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A13:27:25.817 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:26.300 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 87.556%
+[2K* Covered targets: 256
+[2K* Time per test: 15.3ms (2.3 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A13:27:26.355 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:26.707 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 88.256%
+[2K* Covered targets: 256
+[2K* Time per test: 20.5ms (2.3 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 88.894%
+[2K* Covered targets: 256
+[2K* Time per test: 22.5ms (2.3 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A13:27:27.571 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:27.618 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:27.650 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 89.496%
+[2K* Covered targets: 256
+[2K* Time per test: 25.5ms (2.3 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 90.088%
+[2K* Covered targets: 256
+[2K* Time per test: 27.0ms (2.3 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A13:27:28.621 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:28.681 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 90.762%
+[2K* Covered targets: 256
+[2K* Time per test: 27.5ms (2.3 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A13:27:29.261 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:29.392 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 91.501%
+[2K* Covered targets: 256
+[2K* Time per test: 20.6ms (2.3 actions)
+[2K* Time since last improvement: 9s
+[1A[1A[1A[1A13:27:29.948 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:30.208 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 92.158%
+[2K* Covered targets: 256
+[2K* Time per test: 19.5ms (2.2 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:27:30.510 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:30.525 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:30.751 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:30.796 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 92.790%
+[2K* Covered targets: 256
+[2K* Time per test: 16.9ms (2.1 actions)
+[2K* Time since last improvement: 10s
+[1A[1A[1A[1A13:27:31.074 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:31.101 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 93.409%
+[2K* Covered targets: 256
+[2K* Time per test: 10.6ms (1.9 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A13:27:31.589 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 93.971%
+[2K* Covered targets: 256
+[2K* Time per test: 15.1ms (1.9 actions)
+[2K* Time since last improvement: 11s
+[1A[1A[1A[1A13:27:32.167 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 94.530%
+[2K* Covered targets: 256
+[2K* Time per test: 17.9ms (1.9 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A13:27:33.045 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 95.090%
+[2K* Covered targets: 256
+[2K* Time per test: 17.7ms (1.9 actions)
+[2K* Time since last improvement: 12s
+[1A[1A[1A[1A13:27:33.133 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.155 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.350 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.373 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.544 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 95.650%
+[2K* Covered targets: 256
+[2K* Time per test: 12.7ms (2.0 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A13:27:33.601 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.615 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.636 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:33.671 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 96.252%
+[2K* Covered targets: 256
+[2K* Time per test: 11.4ms (1.9 actions)
+[2K* Time since last improvement: 13s
+[1A[1A[1A[1A13:27:34.197 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:34.483 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 96.979%
+[2K* Covered targets: 256
+[2K* Time per test: 15.5ms (2.1 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A13:27:34.929 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:35.011 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:35.051 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 97.551%
+[2K* Covered targets: 256
+[2K* Time per test: 18.5ms (2.1 actions)
+[2K* Time since last improvement: 14s
+[1A[1A[1A[1A[2K* Consumed search budget: 98.321%
+[2K* Covered targets: 256
+[2K* Time per test: 24.3ms (2.1 actions)
+[2K* Time since last improvement: 15s
+[1A[1A[1A[1A13:27:36.394 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 98.894%
+[2K* Covered targets: 256
+[2K* Time per test: 27.8ms (2.4 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A13:27:37.024 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[2K* Consumed search budget: 99.454%
+[2K* Covered targets: 256
+[2K* Time per test: 27.7ms (2.7 actions)
+[2K* Time since last improvement: 16s
+[1A[1A[1A[1A[2K* Consumed search budget: 99.454%
+[2K* Covered targets: 256
+[2K* Time per test: 24.5ms (2.2 actions)
+[2K* Time since last improvement: 17s
+* Evaluated tests: 4400
+* Evaluated actions: 9495
+* Needed budget: 87%
+* Passed time (seconds): 90
+* Execution time per test (ms): Avg=19.57 , min=0.00 , max=557.00
+* Execution time per action (ms): Avg=11.47 , min=0.00 , max=484.00
+* Computation overhead between tests (ms): Avg=0.88 , min=0.00 , max=20.00
+* Phase SEARCH lasted: 0h 1m 30s
+* Starting phase MINIMIZATION
+* Recomputing full coverage for 93 tests
+13:27:37.556 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:37.559 [main] WARN  o.e.core.search.service.Minimizer - Different status code null returned from original 200, ie, 200 != null for endpoint: PUT:/users/update_role
+13:27:37.585 [main] WARN  o.e.core.search.service.Minimizer - Different status code 403 returned from original 201, ie, 201 != 403 for endpoint: POST:/register
+13:27:37.837 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original 500, ie, 500 != 200 for endpoint: PATCH:/profile
+13:27:37.843 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:37.843 [main] WARN  o.e.core.search.service.Minimizer - Different status code null returned from original 200, ie, 200 != null for endpoint: PUT:/profile
+13:27:37.870 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original 404, ie, 404 != 200 for endpoint: GET:/orders/{order_id}
+13:27:37.885 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:37.886 [main] WARN  o.e.core.search.service.Minimizer - Different status code null returned from original 404, ie, 404 != null for endpoint: POST:/orders
+13:27:38.248 [main] WARN  o.e.core.search.service.Minimizer - Different status code 404 returned from original 204, ie, 204 != 404 for endpoint: DELETE:/menu/{item_id}
+13:27:38.560 [main] WARN  o.e.core.search.service.Minimizer - Different status code 422 returned from original null, ie, null != 422 for endpoint: PUT:/profile
+13:27:38.577 [main] WARN  o.e.core.search.service.Minimizer - Different status code 404 returned from original null, ie, null != 404 for endpoint: POST:/orders
+13:27:38.588 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original null, ie, null != 200 for endpoint: PUT:/users/update_role
+13:27:38.594 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:38.615 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original null, ie, null != 200 for endpoint: POST:/apply-referral
+13:27:38.723 [main] WARN  o.e.core.search.service.Minimizer - Different status code 200 returned from original null, ie, null != 200 for endpoint: POST:/reset-password
+13:27:38.730 [main] WARN  o.e.core.search.service.Minimizer - Different status code 400 returned from original null, ie, null != 400 for endpoint: POST:/register
+13:27:38.734 [main] WARN  o.e.core.search.service.Minimizer - Different status code 400 returned from original null, ie, null != 400 for endpoint: POST:/reset-password/new-password
+13:27:38.748 [main] WARN  o.e.core.search.service.Minimizer - Different status code 403 returned from original null, ie, null != 403 for endpoint: PUT:/menu/{item_id}
+13:27:38.757 [main] WARN  o.e.core.search.service.Minimizer - Different status code 422 returned from original null, ie, null != 422 for endpoint: POST:/token
+13:27:38.766 [main] WARN  o.e.core.search.service.Minimizer - Different status code 404 returned from original 204, ie, 204 != 404 for endpoint: DELETE:/menu/{item_id}
+13:27:38.770 [main] WARN  o.e.core.search.service.Minimizer - Different status code 403 returned from original null, ie, null != 403 for endpoint: PUT:/menu
+* Analyzing 9 tests with size greater than 1
+
+[1A[2K* Minimization progress: 0/9
+[1A[2K* Minimization progress: 1/9
+[1A[2K* Minimization progress: 2/9
+13:27:39.191 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+[1A[2K* Minimization progress: 3/9
+[1A[2K* Minimization progress: 4/9
+[1A[2K* Minimization progress: 5/9
+[1A[2K* Minimization progress: 6/9
+[1A[2K* Minimization progress: 7/9
+[1A[2K* Minimization progress: 8/9
+[1A[2K* Minimization progress: 9/9
+* Phase MINIMIZATION lasted: 0h 0m 2s
+* Starting phase SECURITY
+13:27:40.020 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:40.967 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.084 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.092 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.099 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.129 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.135 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.140 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.452 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.465 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.479 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.493 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.506 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.521 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.536 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.551 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.941 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.952 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.965 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.976 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.987 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:41.998 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:42.009 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+13:27:42.020 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - TCP connection to SUT problem: target:8091 failed to respond
+* Starting to apply HTTP oracle detection
+* Phase SECURITY lasted: 0h 0m 2s
+* Starting phase ADDITIONAL_ORACLES
+* Phase ADDITIONAL_ORACLES lasted: 0h 0m 0s
+* Starting phase WRITE_OUTPUT
+* Going to save 116 tests to /generated_tests
+* Potential faults: 31
+* Successfully executed (HTTP code 2xx) 14 endpoints out of 21 (67%)
+* Phase WRITE_OUTPUT lasted: 0h 0m 0s
+* Fuzzing session has finished
+* EvoMaster process has completed successfully
+* Use [32m--help[0m and visit [34mhttps://www.evomaster.org[0m to learn more about available options

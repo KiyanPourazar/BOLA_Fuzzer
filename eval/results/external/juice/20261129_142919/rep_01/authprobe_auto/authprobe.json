@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "total": 1,
+    "by_severity": {
+      "critical": 1
+    }
+  },
+  "resources": [
+    "BasketItems",
+    "Cards",
+    "Addresss",
+    "Products"
+  ],
+  "findings": [
+    {
+      "probe": "missing_auth",
+      "severity": "critical",
+      "resource": "Products",
+      "endpoint": "/api/Products",
+      "title": "Missing authentication on collection endpoint",
+      "description": "The list endpoint returned data without any credentials.",
+      "remediation": "Require authentication on all candidate-data endpoints.",
+      "evidence": {
+        "status": 200
+      }
+    }
+  ]
+}

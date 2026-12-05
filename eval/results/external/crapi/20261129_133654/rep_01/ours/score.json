@@ -1,0 +1,57 @@
+{
+  "tp": 3,
+  "fn": 0,
+  "fp": 0,
+  "tn": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "truth": "vuln",
+      "status": "FOUND",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{postId}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": 142,
+  "wall_s": 15.8,
+  "notes": "HTTP total=142",
+  "tool": "ours",
+  "label": "Our fuzzer (evo)",
+  "rep": 1,
+  "source": "live"
+}

@@ -1,0 +1,5 @@
+  [HIGH] Broken Object Level Authorization (BOLA)  (vehicles /identity/api/v2/vehicle/{vehicleId}/location)
+          Identity 'alice' retrieved object 'ee6f06cb-3f8d-48b6-9ac9-d4dd7353bbd9' owned by 'bob'. The endpoint authenticates the caller but does not verify object ownership.
+  [HIGH] Broken Object Level Authorization (BOLA)  (vehicles /identity/api/v2/vehicle/{vehicleId}/location)
+          Identity 'bob' retrieved object '62b2c52e-6b07-4397-b3f1-55ed1fd6f179' owned by 'alice'. The endpoint authenticates the caller but does not verify object ownership.
+AuthProbe summary: 2 finding(s) [high=2]

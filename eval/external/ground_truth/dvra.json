@@ -1,0 +1,36 @@
+{
+  "description": "Damn Vulnerable RESTaurant (HELD-OUT target). Ground truth written from source review BEFORE any run of our fuzzer on this target. Only object-level authorization (BOLA/IDOR) is labelled; role-based issues (BFLA: menu PUT/DELETE, users/update_role) are out of scope.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "vulnerable": true,
+      "type": "path-id; handler does not compare Order.user_id with current user (apis/orders/services/get_order_service.py)"
+    },
+    {
+      "method": "PUT",
+      "path": "/profile",
+      "vulnerable": true,
+      "type": "body-referenced owner (username field in body); any customer can update any profile (update_profile_service.py)",
+      "gap": "body-embedded object reference"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/status/{order_id}",
+      "vulnerable": false,
+      "type": "secure: compares Order.user_id with current_user.id (404 otherwise)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/profile",
+      "vulnerable": false,
+      "type": "secure: always updates current_user"
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "vulnerable": false,
+      "type": "secure: list filtered by current_user.id"
+    }
+  ]
+}

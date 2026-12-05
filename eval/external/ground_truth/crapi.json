@@ -1,0 +1,35 @@
+{
+  "description": "OWASP crAPI ground truth, verified manually (bob vs alice). The OpenAPI document is the upstream crapi-openapi-spec.json. Community posts are public by design.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "vulnerable": true,
+      "type": "uuid path id"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "vulnerable": true,
+      "type": "path-id sequential"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "vulnerable": true,
+      "type": "query-param id (report_id)"
+    },
+    {
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "vulnerable": false,
+      "type": "secure (403 for non-owner)"
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{postId}",
+      "vulnerable": false,
+      "type": "public by design"
+    }
+  ]
+}

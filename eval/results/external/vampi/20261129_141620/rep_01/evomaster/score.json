@@ -1,0 +1,14 @@
+{
+  "error": "EvoMaster produced no tests (exit 1): nnectSocket(PlainConnectionSocketFactory.java:75)\n\tat org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)\n\t... 32 common frames omitted\n",
+  "endpoints": [],
+  "tp": 0,
+  "fn": 0,
+  "fp": 0,
+  "tn": 0,
+  "precision": null,
+  "recall": null,
+  "tool": "evomaster",
+  "label": "EvoMaster",
+  "rep": 1,
+  "source": "live"
+}

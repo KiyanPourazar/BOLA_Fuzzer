@@ -1,0 +1,74 @@
+{
+  "tp": 0,
+  "fn": 3,
+  "fp": 0,
+  "tn": 2,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{postId}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 113.2,
+  "reach": {
+    "vuln_total": 3,
+    "reached": [
+      "GET /identity/api/v2/vehicle/{}/location",
+      "GET /workshop/api/mechanic/mechanic_report",
+      "GET /workshop/api/shop/orders/{}"
+    ],
+    "reached_by_all_identities": [
+      "GET /identity/api/v2/vehicle/{}/location",
+      "GET /workshop/api/mechanic/mechanic_report",
+      "GET /workshop/api/shop/orders/{}"
+    ],
+    "identities_used": [
+      "alice",
+      "bob"
+    ]
+  },
+  "notes": "90s budget, both identities via WFC auth file; parsed_calls=179; potential_faults=2",
+  "tool": "evomaster",
+  "label": "EvoMaster",
+  "rep": 1,
+  "source": "live"
+}

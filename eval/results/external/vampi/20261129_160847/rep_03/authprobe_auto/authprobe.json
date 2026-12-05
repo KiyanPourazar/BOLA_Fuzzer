@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "total": 2,
+    "by_severity": {
+      "critical": 2
+    }
+  },
+  "resources": [
+    "v1",
+    "v1"
+  ],
+  "findings": [
+    {
+      "probe": "missing_auth",
+      "severity": "critical",
+      "resource": "v1",
+      "endpoint": "/books/v1",
+      "title": "Missing authentication on collection endpoint",
+      "description": "The list endpoint returned data without any credentials.",
+      "remediation": "Require authentication on all candidate-data endpoints.",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "probe": "missing_auth",
+      "severity": "critical",
+      "resource": "v1",
+      "endpoint": "/users/v1",
+      "title": "Missing authentication on collection endpoint",
+      "description": "The list endpoint returned data without any credentials.",
+      "remediation": "Require authentication on all candidate-data endpoints.",
+      "evidence": {
+        "status": 200
+      }
+    }
+  ]
+}

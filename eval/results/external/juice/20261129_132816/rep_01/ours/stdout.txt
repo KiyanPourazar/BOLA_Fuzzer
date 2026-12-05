@@ -1,0 +1,7 @@
+Mode: evo
+Findings (unique endpoints): 3
+  [high] GET /api/Users/{id} ex=/api/Users/27 attacker=alice victim=bob fit=1.00
+  [high] GET /rest/basket/{id} ex=/rest/basket/7 attacker=alice victim=bob fit=1.00
+  [high] POST /rest/basket/{id}/checkout ex=/rest/basket/7/checkout attacker=alice victim=bob fit=0.90
+HTTP: total=121 bootstrap=82 probe=37 first_finding_at=113
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/juice/20261129_132816/rep_01/ours/evo_report.json

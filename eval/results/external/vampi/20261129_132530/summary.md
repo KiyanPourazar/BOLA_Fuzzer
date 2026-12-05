@@ -1,0 +1,61 @@
+# External evaluation — VAmPI
+
+- timestamp: `20261129_132530`  repetitions: 1  target: `http://127.0.0.1:5002`
+- ground truth: `eval/external/ground_truth/vampi.json` (2 vulnerable, 1 secure)
+- every number comes from live executions in this run
+
+| Tool | Precision | Recall | TP | FN | FP | HTTP requests | Wall (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Our fuzzer (evo)** | 1.00 | **0.50** | 1.00 | 1.00 | 0.00 | 24.00 | 0.40 |
+| **AuthProbe (auto)** | n/a | **0.00** | 0.00 | 2.00 | 0.00 | n/a | 0.50 |
+| **AuthProbe (manual)** | n/a | **0.00** | 0.00 | 2.00 | 0.00 | n/a | 0.40 |
+| **EvoMaster** | n/a | **0.00** | 0.00 | 2.00 | 0.00 | n/a | 25.90 |
+| **RESTler** | n/a | **0.00** | 0.00 | 2.00 | 0.00 | n/a | 85.80 |
+
+## Per-API results (last repetition)
+
+### Our fuzzer (evo)
+| API | Truth | Status | OK? |
+|---|---|---|---|
+| `GET /books/v1/{book_title}` | vuln | FOUND | yes |
+| `PUT /users/v1/{username}/password` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/email` | secure | OK | yes |
+
+### AuthProbe (auto)
+| API | Truth | Status | OK? |
+|---|---|---|---|
+| `GET /books/v1/{book_title}` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/password` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/email` | secure | OK | yes |
+
+### AuthProbe (manual)
+| API | Truth | Status | OK? |
+|---|---|---|---|
+| `GET /books/v1/{book_title}` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/password` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/email` | secure | OK | yes |
+
+### EvoMaster
+| API | Truth | Status | OK? |
+|---|---|---|---|
+| `GET /books/v1/{book_title}` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/password` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/email` | secure | OK | yes |
+
+### RESTler
+| API | Truth | Status | OK? |
+|---|---|---|---|
+| `GET /books/v1/{book_title}` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/password` | vuln | MISSED | no |
+| `PUT /users/v1/{username}/email` | secure | OK | yes |
+
+## Notes
+- **Our fuzzer (evo)**: HTTP total=24
+- **AuthProbe (auto)**: authprobe findings=2
+- **AuthProbe (manual)**: authprobe findings=2
+- **EvoMaster**: 60s budget; potential_faults=?
+- **RESTler**: bug_bucket_files=0
+- EvoMaster/RESTler are scored with Metric A (explicit BOLA/IDOR wording near a ground-truth path), generous to the baselines: any ground-truth path mentioned within 400 characters counts.
+- RESTler supports a single identity; EvoMaster receives both identities as `--header0/1`.
+
+Artifacts: `/Users/kiyan/Documents/bola-fuzzer/eval/results/external/vampi/20261129_132530`

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "stamp": "20261129_133724",
+    "reps": 1,
+    "target": "juice",
+    "tools": [
+      "ours"
+    ],
+    "evomaster_seconds": 90
+  },
+  "runs": [
+    {
+      "tp": 3,
+      "fn": 2,
+      "fp": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 0.6,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/rest/basket/{id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "POST",
+          "path": "/rest/basket/{id}/checkout",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/Users/{id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/BasketItems/{id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/api/BasketItems/{id}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/Cards/{id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/Addresss/{id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/api/Products/{id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 121,
+      "wall_s": 4.2,
+      "notes": "HTTP total=121",
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    }
+  ]
+}

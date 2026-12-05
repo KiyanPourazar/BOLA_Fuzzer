@@ -1,7 +1,8 @@
 # Product status — BOLA evolutionary fuzzer
 
-**Status: EXECUTABLE / EVAL COMPLETE (2026-11-23)**  
-Thesis writing can start from `eval/results/THESIS_EVAL_TABLES.md`.
+**Status: EXECUTABLE / EVAL COMPLETE (2026-12-05)**  
+Shop, hard ablation, and the five-target external campaign (3 repetitions) are in `eval/results/`.  
+Thesis: `thesis/THESIS.docx`. Slides: `reports/slides/external_evaluation.pptx`.
 
 ## What this product is
 A localhost-only, black-box, multi-identity evolutionary fuzzer that finds **BOLA/IDOR** in REST APIs from OpenAPI, with an HTTP-evidence oracle (not code coverage).
@@ -16,7 +17,7 @@ A localhost-only, black-box, multi-identity evolutionary fuzzer that finds **BOL
 | Ablation stats harness | `eval/run_ablation_stats.py` |
 | Fair AuthProbe tables | `eval/results/fair_authprobe/` |
 | Hard-space full ablation | `eval/results/ablation_hard/summary_20261117_151512.json` |
-| VAmPI external note | `eval/results/vampi/` |
+| External four-tool campaign | `eval/external_four.py`, `eval/results/external/*/LATEST.md` |
 | Thesis-ready tables + threats | `eval/results/THESIS_EVAL_TABLES.md` |
 | Product gate | `make ready` / `eval/check_product_ready.py` |
 
@@ -50,7 +51,7 @@ make ready          # strict product gate
 bash scripts/repro_thesis_numbers.sh
 ```
 
-## Not in product scope (thesis / future)
-- Full crAPI campaign
+## Not in product scope (future)
+- A third held-out target that is scored once and then left untouched
+- Raising the external campaign from 3 repetitions to 10
 - Production hardening (rate limits, write-method policy UI, SaaS packaging)
-- Persian thesis chapter prose (next phase)

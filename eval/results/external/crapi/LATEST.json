@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "fuzzer_sha256": "2202474f2785c673",
+    "stamp": "20261205_160244",
+    "reps": 1,
+    "target": "crapi",
+    "tools": [
+      "ours"
+    ],
+    "evomaster_seconds": 90
+  },
+  "runs": [
+    {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/workshop/api/mechanic/mechanic_report",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/workshop/api/shop/orders/{order_id}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "GET",
+          "path": "/community/api/v2/community/posts/{postId}",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 154,
+      "wall_s": 16.2,
+      "notes": "HTTP total=154",
+      "reach": {
+        "vuln_total": 3,
+        "reached": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "reached_by_all_identities": [
+          "GET /identity/api/v2/vehicle/{vehicleId}/location",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/shop/orders/{order_id}"
+        ],
+        "identities_used": [
+          "alice",
+          "bob"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    }
+  ]
+}

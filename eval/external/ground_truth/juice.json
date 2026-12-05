@@ -1,0 +1,55 @@
+{
+  "description": "Juice Shop ground truth, verified manually (bob vs alice) on bkimminich/juice-shop:latest. DELETE operations are out of scope (destructive; all tools are run without them).",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/rest/basket/{id}",
+      "vulnerable": true,
+      "type": "path-id sequential"
+    },
+    {
+      "method": "POST",
+      "path": "/rest/basket/{id}/checkout",
+      "vulnerable": true,
+      "type": "nested action",
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Users/{id}",
+      "vulnerable": true,
+      "type": "path-id sequential"
+    },
+    {
+      "method": "GET",
+      "path": "/api/BasketItems/{id}",
+      "vulnerable": true,
+      "type": "path-id, global list"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/BasketItems/{id}",
+      "vulnerable": true,
+      "type": "write verb",
+      "gap": "write verbs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Cards/{id}",
+      "vulnerable": false,
+      "type": "secure (Malicious activity detected)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Addresss/{id}",
+      "vulnerable": false,
+      "type": "secure"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Products/{id}",
+      "vulnerable": false,
+      "type": "public catalog"
+    }
+  ]
+}

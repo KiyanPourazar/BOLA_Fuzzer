@@ -1,0 +1,5 @@
+Mode: evo
+Findings (unique endpoints): 1
+  [high] GET /api/getNote ex=/api/getNote?username=bobcac133 attacker=alice victim=bob fit=1.00
+HTTP: total=14 bootstrap=12 probe=2 first_finding_at=14
+Wrote /Users/kiyan/Documents/bola-fuzzer/eval/results/external/dvapi/20261205_160509/rep_01/ours/evo_report.json

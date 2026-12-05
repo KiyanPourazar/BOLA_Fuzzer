@@ -14,7 +14,9 @@ identities:
 settings:
   max_requests: 5000
 
-# --- VAmPI example (Bearer JWT) ---
+# --- Any API other than the Django shop (Bearer JWT example: VAmPI) ---
+# settings.profile MUST be generic. The testbed profile hardcodes shop shortcuts
+# (alice=1, bob=2) and will mis-score a foreign API.
 # target:
 #   base_url: "http://127.0.0.1:5002"
 #   spec: "http://127.0.0.1:5002/openapi.json"
@@ -22,6 +24,9 @@ settings:
 #   login_path: "/users/v1/login"
 #   login_json: true
 #   scheme: bearer
+#   username_field: username
+#   password_field: password
+#   token_path: auth_token
 # identities:
 #   - name: name1
 #     username: name1
@@ -29,3 +34,6 @@ settings:
 #   - name: name2
 #     username: name2
 #     password: pass2
+# settings:
+#   profile: generic
+#   max_requests: 3000

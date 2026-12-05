@@ -1,0 +1,67 @@
+{
+  "tp": 0,
+  "fn": 2,
+  "fp": 0,
+  "tn": 3,
+  "precision": null,
+  "recall": 0.0,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/profile",
+      "truth": "vuln",
+      "status": "MISSED",
+      "ok": false,
+      "gap": "body-embedded object reference"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/status/{order_id}",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "PATCH",
+      "path": "/profile",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "truth": "secure",
+      "status": "OK",
+      "ok": true,
+      "gap": ""
+    }
+  ],
+  "requests": null,
+  "wall_s": 9.7,
+  "reach": {
+    "vuln_total": 2,
+    "reached": [
+      "GET /orders/{}"
+    ],
+    "reached_by_all_identities": [],
+    "identities_used": [
+      "alice"
+    ]
+  },
+  "notes": "bug_bucket_files=7; parsed_calls=31",
+  "tool": "restler",
+  "label": "RESTler",
+  "rep": 2,
+  "source": "live"
+}

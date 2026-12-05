@@ -1,0 +1,24 @@
+{
+  "description": "VAmPI (vulnerable=1) ground truth from source review + manual verification.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/books/v1/{book_title}",
+      "vulnerable": true,
+      "type": "path-id (string title)"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/password",
+      "vulnerable": true,
+      "type": "write verb, username path",
+      "gap": "write verbs"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{username}/email",
+      "vulnerable": false,
+      "type": "secure (uses token subject)"
+    }
+  ]
+}

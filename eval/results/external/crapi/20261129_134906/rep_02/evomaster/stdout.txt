@@ -1,0 +1,614 @@
+* [34m
+ _____          ___  ___          _
+|  ___|         |  \/  |         | |
+| |____   _____ | .  . | __ _ ___| |_ ___ _ __
+|  __\ \ / / _ \| |\/| |/ _` / __| __/ _ \ '__|
+| |___\ V / (_) | |  | | (_| \__ \ ||  __/ |
+\____/ \_/ \___/\_|  |_/\__,_|___/\__\___|_|
+
+                    [0m
+* EvoMaster version: 6.2.0
+* [31mWARNING: You are doing Black-Box testing, but you did not specify the 'problemType'. The system will default to RESTful API testing.[0m
+* [31mWARNING: You have not setup 'ratePerMinute'. If you are doing testing of a remote service which you do not own, you might want to put a rate-limiter to prevent EvoMaster from bombarding such service with HTTP requests. EvoMaster automatically honors 429 responses, and waits accordingly based on the returned Retry-After header. Still, you might also want to use 'ratePerMinute' if you are just testing EvoMaster out on some public APIs.[0m
+* Going to create configuration file at: /em.yaml
+* [31mWARNING: [33mYou are modifying the value of some internal settings. In general, this is not recommended, especially if it is first time you use EvoMaster, unless you are an experienced user. Involved features: [bbSwaggerUrl, bbTargetUrl, runningInDocker]. Especially for beginners, you should only modify the 'important' settings:[0m[34m [base, blackBox, configPath, dtoForRequestPayload, endpointExclude, endpointFocus, endpointPrefix, endpointTagFilter, fieldsToSkipInAssertions, header0, header1, header2, maxTestsPerTestSuite, maxTime, outputFilePrefix, outputFileSuffix, outputFolder, outputFormat, overlay, overlayFileSuffixes, overlayLenient, overrideOpenAPIUrl, prematureStop, ratePerMinute, schema, sutControllerHost, sutControllerPort, testTimeout].[0m[33m For more information, see the documentation at:[0m[34m https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md[0m[0m
+* Loading configuration file from: /em.yaml
+* [32mYou are running EvoMaster inside Docker. To access the generated test suite under '/generated_tests', you will need to mount a folder or volume. Also references to host machine on 'localhost' would need to be replaced with 'host.docker.internal'. If this is the first time you run EvoMaster in Docker, you are strongly recommended to first check the documentation at:[0m [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/docker.md[0m
+* Initializing...
+* [31mWARNING: You have provided authentication information only for a single user. Many of the automatic checks done by EvoMaster for access policy validation are based on the interactions of 2 or more users. To get better results, you are strongly recommended to provide more user authentication info, at the very minimum 2 in total, but better if at least 1 for each different access role you have in your system that you are testing. More info is currently available at [34mhttps://github.com/WebFuzzing/EvoMaster/blob/master/docs/auth.md[0m[0m
+* There are 44 usable RESTful API endpoints defined in the schema configuration
+* [31mThere are 47 detected issues when analyzing the schema. These are not necessarily problems in the schema, but possible (temporary) limitations of EvoMaster itself.[0m
+* [33m0: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Cristobal.Weissnat@example.com[0m
+* [33m1: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Cristobal.Weissnat[0m
+* [33m2: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 6915656974[0m
+* [33m3: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 5hmb0gvyC__hVQg[0m
+* [33m4: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: test@example.com[0m
+* [33m5: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Test!123[0m
+* [33m6: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: adam007@example.com[0m
+* [33m7: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 9969[0m
+* [33m8: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 5hmb0gvyC__hVQg[0m
+* [33m9: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Cristobal.Weissnat@example.com[0m
+* [33m10: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Sofia.Predovic@example.com[0m
+* [33m11: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Cristobal.Weissnat@example.com[0m
+* [33m12: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Einar.Swaniawski@example.com[0m
+* [33m13: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Danielle.Ankunding@example.com[0m
+* [33m14: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: T9O2s6i3C7o2E8l7X5Y4[0m
+* [33m15: Not supported content types for body payload in POST:/identity/api/v2/user/pictures : multipart/form-data. It will be treated as TEXT.[0m
+* [33m16: Not supported content types for body payload in POST:/identity/api/v2/user/videos : multipart/form-data. It will be treated as TEXT.[0m
+* [33m17: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 9896[0m
+* [33m18: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0IOJO38SMVL663989[0m
+* [33m19: Currently cannot handle 'path-scope' parameters in /identity/api/v2/vehicle/{vehicleId}/location[0m
+* [33m20: No path parameter for variable 'vehicleId' in /identity/api/v2/vehicle/{vehicleId}/location[0m
+* [33m21: Currently cannot handle 'path-scope' parameters in /community/api/v2/community/posts/{postId}[0m
+* [33m22: No path parameter for variable 'postId' in /community/api/v2/community/posts/{postId}[0m
+* [33m23: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Est maiores voluptas velit. Necessitatibus vero veniam quos nobis.[0m
+* [33m24: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Velit quia minima.[0m
+* [33m25: Currently cannot handle 'path-scope' parameters in /community/api/v2/community/posts/{postId}/comment[0m
+* [33m26: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: Porro aut ratione et.[0m
+* [33m27: No path parameter for variable 'postId' in /community/api/v2/community/posts/{postId}/comment[0m
+* [33m28: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 30[0m
+* [33m29: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0[0m
+* [33m30: Unhandled format 'decimal' for 'price'[0m
+* [33m31: Unhandled format 'url' for 'image_url'[0m
+* [33m32: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 1[0m
+* [33m33: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 1[0m
+* [33m34: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 30[0m
+* [33m35: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0[0m
+* [33m36: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 33[0m
+* [33m37: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: */*[0m
+* [33m38: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 30[0m
+* [33m39: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0[0m
+* [33m40: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: TRAC_MECH1[0m
+* [33m41: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: My car has engine trouble, and I need urgent help![0m
+* [33m42: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0BZCX25UTBJ987271[0m
+* [33m43: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 2[0m
+* [33m44: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 30[0m
+* [33m45: The use of 'example' inside a Schema Object is deprecated in OpenAPI. Rather use 'examples'. Read value: 0[0m
+* [33m46: Unhandled format 'email' for 'email'[0m
+* [33m[WARNING] [0m[33mSome experimental settings have been activated. Those might not work as expected, or simply straight out crash. Furthermore, they might simply be incomplete features still under development. Activated experimental settings: [enableStaticFlakyInference, skipAIModelUpdateWhenResponseIsNot2xxOr400][0m
+* Starting phase SEARCH
+* Starting to generate test cases
+[2K* Consumed search budget: 1.162%
+[2K* Covered targets: 0
+[2K* Time per test: 694.0ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:25:47.956 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/mechanic/service_requests
+10:25:47.976 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/mechanic/mechanic_report
+10:25:48.100 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/merchant/contact_mechanic
+10:25:48.119 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/mechanic/
+10:25:48.136 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/management/users/all
+10:25:48.402 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/apply_coupon
+10:25:48.419 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/orders/return_order
+[2K* Consumed search budget: 2.007%
+[2K* Covered targets: 65
+[2K* Time per test: 118.9ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:25:48.473 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/orders/all
+10:25:48.492 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/orders/{order_id}
+10:25:48.671 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/orders
+10:25:48.689 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /workshop/api/shop/products
+10:25:48.720 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/coupon/validate-coupon
+10:25:48.735 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/coupon/new-coupon
+10:25:48.763 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/community/posts/recent
+10:25:48.777 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/community/posts/{postId}/comment
+10:25:48.790 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/community/posts
+10:25:48.801 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /community/api/v2/community/posts/{postId}
+10:25:48.810 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/vehicle/resend_email
+10:25:48.820 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/vehicle/{vehicleId}/location
+10:25:48.831 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/vehicle/add_vehicle
+10:25:48.840 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/vehicle/vehicles
+10:25:48.849 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/admin/videos/{video_id}
+10:25:48.857 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/videos/convert_video
+10:25:48.867 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/videos/{video_id}
+10:25:48.897 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/videos
+10:25:48.907 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/pictures
+[2K* Consumed search budget: 2.848%
+[2K* Covered targets: 65
+[2K* Time per test: 49.3ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:25:48.936 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/verify-email-token
+10:25:48.946 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/change-email
+10:25:48.957 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/v2/user/reset-password
+10:25:49.137 [main] WARN  o.e.c.problem.httpws.auth.AuthUtils - Got 401 although having auth for 'Fixed Headers' on endpoint: /identity/api/auth/login
+10:25:49.314 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 3.808%
+[2K* Covered targets: 318
+[2K* Time per test: 39.3ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 4.670%
+[2K* Covered targets: 354
+[2K* Time per test: 28.4ms (1.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 5.520%
+[2K* Covered targets: 359
+[2K* Time per test: 20.6ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:25:50.542 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Cannot handle body type: multipart/form-data. It will be treated as TEXT.
+[2K* Consumed search budget: 6.367%
+[2K* Covered targets: 366
+[2K* Time per test: 19.8ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 7.310%
+[2K* Covered targets: 370
+[2K* Time per test: 18.6ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 8.322%
+[2K* Covered targets: 376
+[2K* Time per test: 21.9ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 9.180%
+[2K* Covered targets: 379
+[2K* Time per test: 22.8ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:25:52.776 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 10.308%
+[2K* Covered targets: 380
+[2K* Time per test: 26.7ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 11.252%
+[2K* Covered targets: 391
+[2K* Time per test: 29.0ms (1.9 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.157%
+[2K* Covered targets: 391
+[2K* Time per test: 30.6ms (2.1 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 12.998%
+[2K* Covered targets: 391
+[2K* Time per test: 30.2ms (2.0 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 13.833%
+[2K* Covered targets: 394
+[2K* Time per test: 23.6ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 14.840%
+[2K* Covered targets: 403
+[2K* Time per test: 21.7ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 15.947%
+[2K* Covered targets: 406
+[2K* Time per test: 21.4ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 16.783%
+[2K* Covered targets: 410
+[2K* Time per test: 22.7ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 17.862%
+[2K* Covered targets: 414
+[2K* Time per test: 26.1ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 18.705%
+[2K* Covered targets: 416
+[2K* Time per test: 28.7ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 19.547%
+[2K* Covered targets: 416
+[2K* Time per test: 23.7ms (1.7 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 20.473%
+[2K* Covered targets: 418
+[2K* Time per test: 20.3ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 21.433%
+[2K* Covered targets: 418
+[2K* Time per test: 17.4ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 22.270%
+[2K* Covered targets: 418
+[2K* Time per test: 18.4ms (1.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 23.108%
+[2K* Covered targets: 419
+[2K* Time per test: 21.0ms (1.2 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 23.945%
+[2K* Covered targets: 419
+[2K* Time per test: 22.2ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 24.807%
+[2K* Covered targets: 424
+[2K* Time per test: 20.8ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 25.748%
+[2K* Covered targets: 426
+[2K* Time per test: 20.9ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 26.598%
+[2K* Covered targets: 428
+[2K* Time per test: 18.8ms (1.7 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 27.463%
+[2K* Covered targets: 429
+[2K* Time per test: 14.0ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 28.305%
+[2K* Covered targets: 429
+[2K* Time per test: 13.0ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:26:04.474 [main] WARN  o.e.c.s.s.time.SearchTimeController - The SUT sent a 'Connection: close' HTTP header. This should be avoided, if possible
+[2K* Consumed search budget: 29.160%
+[2K* Covered targets: 431
+[2K* Time per test: 13.3ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 30.152%
+[2K* Covered targets: 431
+[2K* Time per test: 15.1ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 31.090%
+[2K* Covered targets: 431
+[2K* Time per test: 19.2ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A10:26:06.272 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 32.100%
+[2K* Covered targets: 434
+[2K* Time per test: 21.4ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 32.935%
+[2K* Covered targets: 434
+[2K* Time per test: 22.0ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 33.812%
+[2K* Covered targets: 434
+[2K* Time per test: 23.0ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 34.648%
+[2K* Covered targets: 434
+[2K* Time per test: 25.2ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 35.605%
+[2K* Covered targets: 435
+[2K* Time per test: 22.5ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 36.443%
+[2K* Covered targets: 435
+[2K* Time per test: 20.1ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 37.280%
+[2K* Covered targets: 437
+[2K* Time per test: 14.4ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 38.117%
+[2K* Covered targets: 437
+[2K* Time per test: 18.7ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 38.970%
+[2K* Covered targets: 437
+[2K* Time per test: 17.2ms (1.4 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 39.808%
+[2K* Covered targets: 437
+[2K* Time per test: 17.9ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 40.780%
+[2K* Covered targets: 438
+[2K* Time per test: 20.4ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 41.633%
+[2K* Covered targets: 438
+[2K* Time per test: 19.2ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 42.487%
+[2K* Covered targets: 438
+[2K* Time per test: 22.0ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 43.325%
+[2K* Covered targets: 438
+[2K* Time per test: 22.5ms (1.5 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 44.180%
+[2K* Covered targets: 438
+[2K* Time per test: 23.3ms (1.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 45.158%
+[2K* Covered targets: 438
+[2K* Time per test: 21.5ms (1.4 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 46.043%
+[2K* Covered targets: 438
+[2K* Time per test: 16.6ms (1.5 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 46.938%
+[2K* Covered targets: 438
+[2K* Time per test: 20.0ms (1.5 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 47.787%
+[2K* Covered targets: 438
+[2K* Time per test: 21.1ms (1.5 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 48.627%
+[2K* Covered targets: 438
+[2K* Time per test: 22.1ms (1.4 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 49.558%
+[2K* Covered targets: 438
+[2K* Time per test: 22.8ms (1.4 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 50.432%
+[2K* Covered targets: 439
+[2K* Time per test: 22.0ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:26:17.820 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 51.272%
+[2K* Covered targets: 439
+[2K* Time per test: 21.0ms (1.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 52.112%
+[2K* Covered targets: 439
+[2K* Time per test: 20.5ms (1.4 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 53.132%
+[2K* Covered targets: 439
+[2K* Time per test: 19.1ms (1.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 54.010%
+[2K* Covered targets: 439
+[2K* Time per test: 20.4ms (1.5 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 54.962%
+[2K* Covered targets: 439
+[2K* Time per test: 20.3ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 55.950%
+[2K* Covered targets: 440
+[2K* Time per test: 21.2ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 56.950%
+[2K* Covered targets: 440
+[2K* Time per test: 25.1ms (1.7 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 57.788%
+[2K* Covered targets: 440
+[2K* Time per test: 21.0ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 58.643%
+[2K* Covered targets: 440
+[2K* Time per test: 21.4ms (1.5 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 59.513%
+[2K* Covered targets: 440
+[2K* Time per test: 24.0ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 60.357%
+[2K* Covered targets: 440
+[2K* Time per test: 16.5ms (1.3 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A10:26:23.582 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 61.220%
+[2K* Covered targets: 440
+[2K* Time per test: 14.0ms (1.5 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 62.065%
+[2K* Covered targets: 440
+[2K* Time per test: 12.7ms (1.4 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 62.912%
+[2K* Covered targets: 440
+[2K* Time per test: 15.1ms (1.6 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A10:26:25.439 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 63.767%
+[2K* Covered targets: 440
+[2K* Time per test: 14.6ms (1.4 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 64.602%
+[2K* Covered targets: 443
+[2K* Time per test: 13.6ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 65.485%
+[2K* Covered targets: 443
+[2K* Time per test: 14.3ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 66.978%
+[2K* Covered targets: 443
+[2K* Time per test: 19.5ms (1.4 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 67.815%
+[2K* Covered targets: 444
+[2K* Time per test: 22.1ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 68.683%
+[2K* Covered targets: 444
+[2K* Time per test: 22.7ms (1.6 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:26:28.459 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+10:26:28.526 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 69.530%
+[2K* Covered targets: 444
+[2K* Time per test: 19.6ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 70.370%
+[2K* Covered targets: 444
+[2K* Time per test: 13.6ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 71.285%
+[2K* Covered targets: 444
+[2K* Time per test: 18.4ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A10:26:30.054 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 72.270%
+[2K* Covered targets: 444
+[2K* Time per test: 20.5ms (1.6 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 73.208%
+[2K* Covered targets: 444
+[2K* Time per test: 21.1ms (1.7 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 74.045%
+[2K* Covered targets: 444
+[2K* Time per test: 21.6ms (1.7 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 74.883%
+[2K* Covered targets: 444
+[2K* Time per test: 14.7ms (1.6 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 75.722%
+[2K* Covered targets: 448
+[2K* Time per test: 16.5ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:26:32.893 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 76.575%
+[2K* Covered targets: 449
+[2K* Time per test: 16.2ms (1.3 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 77.413%
+[2K* Covered targets: 451
+[2K* Time per test: 19.1ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 78.273%
+[2K* Covered targets: 451
+[2K* Time per test: 20.7ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 79.117%
+[2K* Covered targets: 451
+[2K* Time per test: 24.5ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A10:26:34.776 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 79.960%
+[2K* Covered targets: 451
+[2K* Time per test: 23.6ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 80.800%
+[2K* Covered targets: 452
+[2K* Time per test: 19.6ms (1.4 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 81.640%
+[2K* Covered targets: 452
+[2K* Time per test: 21.4ms (1.5 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 82.482%
+[2K* Covered targets: 452
+[2K* Time per test: 24.6ms (1.5 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 83.320%
+[2K* Covered targets: 452
+[2K* Time per test: 23.6ms (1.6 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 84.155%
+[2K* Covered targets: 452
+[2K* Time per test: 23.4ms (1.8 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A10:26:38.017 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 84.997%
+[2K* Covered targets: 452
+[2K* Time per test: 25.9ms (2.0 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A10:26:38.273 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 85.843%
+[2K* Covered targets: 453
+[2K* Time per test: 17.5ms (1.8 actions)
+[2K* Time since last improvement: 0s
+[1A[1A[1A[1A[2K* Consumed search budget: 86.685%
+[2K* Covered targets: 453
+[2K* Time per test: 12.8ms (1.4 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 87.698%
+[2K* Covered targets: 453
+[2K* Time per test: 15.9ms (1.3 actions)
+[2K* Time since last improvement: 1s
+[1A[1A[1A[1A[2K* Consumed search budget: 88.537%
+[2K* Covered targets: 453
+[2K* Time per test: 13.1ms (1.3 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 89.478%
+[2K* Covered targets: 453
+[2K* Time per test: 15.6ms (1.4 actions)
+[2K* Time since last improvement: 2s
+[1A[1A[1A[1A[2K* Consumed search budget: 90.320%
+[2K* Covered targets: 453
+[2K* Time per test: 14.4ms (1.4 actions)
+[2K* Time since last improvement: 3s
+[1A[1A[1A[1A[2K* Consumed search budget: 91.168%
+[2K* Covered targets: 453
+[2K* Time per test: 17.9ms (1.5 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 92.092%
+[2K* Covered targets: 453
+[2K* Time per test: 22.1ms (1.6 actions)
+[2K* Time since last improvement: 4s
+[1A[1A[1A[1A[2K* Consumed search budget: 92.928%
+[2K* Covered targets: 453
+[2K* Time per test: 25.0ms (1.6 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 93.768%
+[2K* Covered targets: 453
+[2K* Time per test: 23.8ms (1.6 actions)
+[2K* Time since last improvement: 5s
+[1A[1A[1A[1A[2K* Consumed search budget: 94.765%
+[2K* Covered targets: 453
+[2K* Time per test: 27.0ms (1.6 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 95.647%
+[2K* Covered targets: 453
+[2K* Time per test: 18.7ms (1.5 actions)
+[2K* Time since last improvement: 6s
+[1A[1A[1A[1A[2K* Consumed search budget: 96.682%
+[2K* Covered targets: 453
+[2K* Time per test: 16.9ms (1.5 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 97.520%
+[2K* Covered targets: 453
+[2K* Time per test: 13.0ms (1.4 actions)
+[2K* Time since last improvement: 7s
+[1A[1A[1A[1A[2K* Consumed search budget: 98.433%
+[2K* Covered targets: 453
+[2K* Time per test: 15.9ms (1.6 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A10:26:46.598 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[2K* Consumed search budget: 99.282%
+[2K* Covered targets: 453
+[2K* Time per test: 14.4ms (1.6 actions)
+[2K* Time since last improvement: 8s
+[1A[1A[1A[1A[2K* Consumed search budget: 99.282%
+[2K* Covered targets: 453
+[2K* Time per test: 15.2ms (1.6 actions)
+[2K* Time since last improvement: 9s
+* Evaluated tests: 2956
+* Evaluated actions: 4410
+* Needed budget: 99%
+* Passed time (seconds): 60
+* Execution time per test (ms): Avg=19.68 , min=3.00 , max=694.00
+* Execution time per action (ms): Avg=13.53 , min=1.50 , max=694.00
+* Computation overhead between tests (ms): Avg=0.63 , min=0.00 , max=15.00
+* Phase SEARCH lasted: 0h 1m 0s
+* Starting phase MINIMIZATION
+* Recomputing full coverage for 122 tests
+10:26:47.604 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+10:26:48.817 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+10:26:49.594 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+* Analyzing 14 tests with size greater than 1
+
+[1A[2K* Minimization progress: 0/14
+[1A[2K* Minimization progress: 1/14
+[1A[2K* Minimization progress: 2/14
+[1A[2K* Minimization progress: 3/14
+[1A[2K* Minimization progress: 4/14
+[1A[2K* Minimization progress: 5/14
+[1A[2K* Minimization progress: 6/14
+[1A[2K* Minimization progress: 7/14
+[1A[2K* Minimization progress: 8/14
+[1A[2K* Minimization progress: 9/14
+[1A[2K* Minimization progress: 10/14
+10:26:50.829 [main] WARN  o.e.c.p.r.s.f.AbstractRestFitness - Failed to handle response validation for GET:/workshop/api/shop/return_qr_code. This might be a bug in EvoMaster, or in one of the third-party libraries it uses. Error: Could not parse ''
+[1A[2K* Minimization progress: 11/14
+[1A[2K* Minimization progress: 12/14
+[1A[2K* Minimization progress: 13/14
+[1A[2K* Minimization progress: 14/14
+* Phase MINIMIZATION lasted: 0h 0m 3s
+* Starting phase SECURITY
+* Phase 'SECURITY' has timed out after 6 seconds. If you can run the fuzzing for longer, next time you might want to either increase 'maxTime' (60s) or 'extraPhaseBudgetPercentage' (0.1)
+* Starting to apply HTTP oracle detection
+* Phase SECURITY lasted: 0h 0m 7s
+* Starting phase ADDITIONAL_ORACLES
+* Phase ADDITIONAL_ORACLES lasted: 0h 0m 0s
+* Starting phase WRITE_OUTPUT
+* Going to save 174 tests to /generated_tests
+10:26:58.968 [main] WARN  o.e.c.o.service.HttpWsTestCaseWriter - Currently no assertions are generated for response type: text/html;charset=utf-8
+10:26:59.042 [main] WARN  o.e.c.o.service.HttpWsTestCaseWriter - Unhandled type for body payload: multipart/form-data. It will be handled as TEXT
+10:26:59.088 [main] WARN  o.e.c.o.service.HttpWsTestCaseWriter - Currently no assertions are generated for response type: image/png
+* Potential faults: 114
+* Successfully executed (HTTP code 2xx) 4 endpoints out of 44 (9%)
+* [32mYou are using the default time budget '60s'. This is only for demo purposes.  You should increase such test budget. To obtain better results, use the '--maxTime' option to run the search for longer, like for example something between '1h' and '24h' hours.[0m
+* Phase WRITE_OUTPUT lasted: 0h 0m 1s
+* Fuzzing session has finished
+* EvoMaster process has completed successfully
+* Use [32m--help[0m and visit [34mhttps://www.evomaster.org[0m to learn more about available options

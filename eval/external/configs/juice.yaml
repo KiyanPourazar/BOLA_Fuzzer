@@ -1,0 +1,18 @@
+target:
+  base_url: "http://127.0.0.1:3000"
+  spec: "eval/external/specs/juice_shop.openapi.json"
+auth:
+  login_path: "/rest/user/login"
+  login_json: true
+  scheme: bearer
+  username_field: email
+  token_path: authentication.token
+identities:
+  - name: alice
+    username: alice@bola.test
+    password: "Passw0rd!x1"
+  - name: bob
+    username: bob@bola.test
+    password: "Passw0rd!x1"
+settings:
+  max_requests: 3000

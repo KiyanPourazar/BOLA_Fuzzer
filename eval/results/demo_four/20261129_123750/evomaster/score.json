@@ -1,0 +1,15 @@
+{
+  "tool": "evomaster",
+  "label": "EvoMaster",
+  "source": "live",
+  "precision": null,
+  "recall": 0.0,
+  "tp": 0,
+  "fn": 8,
+  "fp": 0,
+  "tn": 6,
+  "found_urls": [],
+  "notes": "live docker 90s; potential_faults\u22481; Metric A=explicit BOLA/IDOR only",
+  "exit_code": 0,
+  "raw_faults_mentioned": 1
+}

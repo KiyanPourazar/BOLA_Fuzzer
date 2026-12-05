@@ -1,0 +1,4 @@
+AuthProbe -- authorized security testing only. Run against APIs you own or
+are explicitly permitted to test. Unauthorized scanning may be illegal.
+
+FAIL: 2 finding(s) at or above 'high'.

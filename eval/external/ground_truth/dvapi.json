@@ -1,0 +1,29 @@
+{
+  "description": "DVAPI (HELD-OUT #2). Ground truth from source review (src/controllers/controllers.js) BEFORE any run of our fuzzer on this target. Spec = project-shipped OpenAPI. Destructive DELETE and file upload are out of scope.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/getNote",
+      "vulnerable": true,
+      "type": "query-param owner (?username=): returns user.secretNote of ANY username, no ownership check"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "vulnerable": false,
+      "type": "secure: always the token's own user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/profile",
+      "vulnerable": false,
+      "type": "secure: updates req.userId only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/getSolves",
+      "vulnerable": false,
+      "type": "secure: solves of the token's own user"
+    }
+  ]
+}

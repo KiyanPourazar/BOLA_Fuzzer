@@ -100,7 +100,24 @@
 |---|---|
 | A/B/C shop-hard + ablation آماری | انجام شد (`ablation_hard/summary_20261117_151512.json`) |
 | D مقایسه منصفانه AuthProbe | انجام شد (`fair_authprobe/` + `AUTHPROBE_INDEPENDENT_20261123.md`) |
-| E هدف بیرونی VAmPI | انجام شد (حداقلی؛ یک یافتهٔ BOLA تأییدشده) |
-| RESTler / EvoMaster vs BOLA GT | انجام شد (`baselines_restler_evomaster/COMPARISON.md`) |
-| Threats to validity | همین فایل |
-| crAPI | اختیاری / بعدی اگر زمان باشد |
+| E هدف بیرونی VAmPI | انجام شد؛ کمپین کامل در جدول ۵ |
+| RESTler / EvoMaster vs BOLA GT | انجام شد (`baselines_restler_evomaster/COMPARISON.md` و جدول ۵) |
+| Threats to validity | همین فایل و فصل ۵-۸ پایان‌نامه |
+| پنج هدف بیرونی، ۳ تکرار | انجام شد (`eval/results/external/*/LATEST.md`) |
+
+---
+
+## جدول ۵ — پنج API آسیب‌پذیر عمومی (۲۹ نوامبر ۲۰۲۶، ۳ تکرار)
+
+منبع: `eval/results/external/{juice,vampi,crapi,dvra,dvapi}/LATEST.md`.  
+معیار الف = گزارش صریح BOLA. اعداد پس از اصلاح هیوریستیک‌اند. اولین اجرای held-out جداست: DVRA برابر ۰٫۵۰ برای فازر ما و AuthProbe؛ DVAPI برابر ۰٫۰۰ برای هر چهار ابزار (`HELDOUT_FIRST_RUN.md`).
+
+| هدف | فازر ما R (P) | AuthProbe خودکار | AuthProbe دستی | EvoMaster | RESTler |
+|---|---:|---:|---:|---:|---:|
+| Juice Shop (۵/۳) | 1.00 (1.00) | 0.00 | 0.00 | 0.00 | 0.00 |
+| VAmPI (۲/۱) | 1.00 (1.00) | 0.00 | 0.00 | 0.00 | 0.00 |
+| crAPI (۳/۲) | 1.00 (1.00) | 0.00 | 0.33 (1.00) | 0.00 | 0.00 |
+| DVRA held-out (۲/۳) | 1.00 (1.00) | 0.50 (1.00) | 0.50 (1.00) | 0.00 | 0.00 |
+| DVAPI held-out (۱/۳) | 1.00 (1.00) | 0.00 | اجرا نشد | 0.00 | 0.00 |
+
+مثبت کاذب فازر ما صفر است. EvoMaster روی crAPI، DVRA و DVAPI همهٔ endpointهای آسیب‌پذیر را با 2xx زد (معیار ب) و باز هم BOLA گزارش نکرد.
