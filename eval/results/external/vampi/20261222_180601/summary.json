@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "fuzzer_sha256": "452eac28b0fb7c0b",
+    "stamp": "20261222_180601",
+    "reps": 1,
+    "target": "vampi",
+    "tools": [
+      "ours",
+      "evomaster",
+      "restler"
+    ],
+    "evomaster_seconds": 180
+  },
+  "runs": [
+    {
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "FOUND",
+          "ok": true,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": 60,
+      "wall_s": 0.7,
+      "notes": "HTTP total=60",
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "reached_by_all_identities": [
+          "GET /books/v1/{book_title}",
+          "PUT /users/v1/{username}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "tool": "ours",
+      "label": "Our fuzzer (evo)",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 187.4,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [
+          "PUT /users/v1/{}/password"
+        ],
+        "identities_used": [
+          "name1",
+          "name2"
+        ]
+      },
+      "notes": "180s budget, both identities via WFC auth file; parsed_calls=53; potential_faults=2",
+      "tool": "evomaster",
+      "label": "EvoMaster",
+      "rep": 1,
+      "source": "live"
+    },
+    {
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/books/v1/{book_title}",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": ""
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/password",
+          "truth": "vuln",
+          "status": "MISSED",
+          "ok": false,
+          "gap": "write verbs"
+        },
+        {
+          "method": "PUT",
+          "path": "/users/v1/{username}/email",
+          "truth": "secure",
+          "status": "OK",
+          "ok": true,
+          "gap": ""
+        }
+      ],
+      "requests": null,
+      "wall_s": 10.3,
+      "reach": {
+        "vuln_total": 2,
+        "reached": [
+          "PUT /users/v1/{}/password"
+        ],
+        "reached_by_all_identities": [],
+        "identities_used": [
+          "name1"
+        ]
+      },
+      "notes": "bug_bucket_files=5; parsed_calls=23",
+      "tool": "restler",
+      "label": "RESTler",
+      "rep": 1,
+      "source": "live"
+    }
+  ]
+}

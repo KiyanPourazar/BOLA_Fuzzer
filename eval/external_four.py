@@ -368,7 +368,7 @@ def tool_evomaster(t: Target, ids: list[Identity], spec: Path, dest: Path, secon
     per_identity: dict[str, set[tuple[str, str]]] = {i.name: set() for i in ids}
     for who in per_identity:
         per_identity[who] = reach_from_calls(t, [c for c in calls if c[3] == who])
-    m = re.search(r"(\d+)\s+potential fault", blob, re.I)
+    m = re.search(r"Potential faults:\s*(\d+)", blob, re.I) or re.search(r"(\d+)\s+potential fault", blob, re.I)
     out = summarize_rows(rows_from_detected(t, extract_bola_found(t, blob)))
     out.update(
         requests=None, wall_s=round(wall, 1), reach=reach_summary(t, per_identity),

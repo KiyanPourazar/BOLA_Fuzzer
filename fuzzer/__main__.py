@@ -11,6 +11,7 @@ from .client import HttpClient
 from .config import identities_from_config, load_config
 from .engine import BolaFuzzer
 from .probe_cross_get import probe_orders
+from .redact import redact
 from .session import SessionManager
 
 
@@ -238,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json_out:
         out_path = Path(args.json_out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
+        out_path.write_text(json.dumps(redact(report), indent=2, default=str), encoding="utf-8")
         print(f"Wrote {args.json_out}")
 
     if args.exit_zero:

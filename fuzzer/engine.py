@@ -256,22 +256,34 @@ class BolaFuzzer:
                         no_list_templates.append(op.path)
             # Cap no-list probing: a polluted DB (other fuzzers creating hundreds of
             # objects) must not burn the global HTTP budget during bootstrap.
-            raw_ids = [i for i in self.id_pool if isinstance(i, int)] + list(range(1, 9))
-            trial_ids = list(dict.fromkeys(raw_ids))
-            max_trial = 24
-            if len(trial_ids) > max_trial:
-                # keep low sequential ids (seeded GT) + a few from the pool tail
-                keep = [i for i in trial_ids if i <= 12]
-                rest = [i for i in trial_ids if i > 12]
-                trial_ids = list(dict.fromkeys(keep + rest[: max(0, max_trial - len(keep))]))[
-                    :max_trial
-                ]
-            for name in self.sessions.names():
-                my_uid = self.identity_user_ids.get(name)
-                for tmpl in no_list_templates:
-                    for oid in trial_ids:
+            known: list[int] = []
+            seen_ids: set[int] = set()
+            for i in self.id_pool:
+                if isinstance(i, int) and i not in seen_ids:
+                    known.append(i)
+                    seen_ids.add(i)
+            # Prefer ids already listed. A long polluted pool must not be scanned in full.
+            if len(known) > 12:
+                low = [i for i in known if i <= 12]
+                rest = [i for i in known if i > 12]
+                known = list(dict.fromkeys(low + rest))[:12]
+            tail = [i for i in range(1, 9) if i not in seen_ids]
+            # Known ids are always tried. The 1..8 tail stops after three misses so a
+            # template with no objects costs three requests, not two accounts times eight ids.
+            trial_ids = [(i, False) for i in known] + [(i, True) for i in tail]
+            # One pass per id. A 404 means the object is absent, so the other account is
+            # not called. Three ids in a row with no object ends that template: the probe
+            # phase still tries cross-account reads of ids we did learn.
+            for tmpl in no_list_templates:
+                misses = 0
+                for oid, stoppable in trial_ids:
+                    found = False
+                    for i, name in enumerate(self.sessions.names()):
+                        my_uid = self.identity_user_ids.get(name)
                         path = tmpl.format(id=oid)
                         resp = self.sessions.request(name, "GET", path)
+                        if resp.status == 404 and i == 0:
+                            break
                         if resp.status != 200:
                             continue
                         try:
@@ -285,6 +297,7 @@ class BolaFuzzer:
                                 body_owner = body["data"].get("owner")
                         if body_owner is None:
                             continue
+                        found = True
                         if my_uid is None and self.owner_by_resource_id.get((tmpl, oid)) == name:
                             self.identity_user_ids[name] = body_owner
                             my_uid = body_owner
@@ -306,6 +319,13 @@ class BolaFuzzer:
                             self.identity_user_ids.setdefault(name, body_owner)
                         if owner_name:
                             self._remember(tmpl, oid, owner_name, body)
+                            break
+                    if found or not stoppable:
+                        misses = 0
+                    else:
+                        misses += 1
+                        if misses >= 3:
+                            break
 
         for (res, oid), owner in list(self.owner_by_resource_id.items()):
             if res == "/api/orders/{id}/":
@@ -787,15 +807,21 @@ class BolaFuzzer:
                     v = int(v)
                 if isinstance(v, int) and not isinstance(v, bool):
                     revealed.append(v)
-        trial = list(dict.fromkeys(revealed + sorted(ints)[:8] + list(range(1, 7))))[:16]
+        known = list(dict.fromkeys(revealed + sorted(ints)[:8]))[:12]
+        tail = [i for i in range(1, 7) if i not in set(known)]
+        trial = [(i, False) for i in known] + [(i, True) for i in tail]
+        names = self.sessions.names()
         for op in item_ops:
-            for name in self.sessions.names():
-                for oid in trial:
-                    if self.client.request_count - before >= self.bootstrap_budget:
-                        return
-                    resp = self.sessions.request(
-                        name, "GET", self._rendered(op, {self._id_params(op)[0]: oid})
-                    )
+            param = self._id_params(op)[0]
+            misses = 0
+            for oid, stoppable in trial:
+                if self.client.request_count - before >= self.bootstrap_budget:
+                    return
+                found = False
+                for i, name in enumerate(names):
+                    resp = self.sessions.request(name, "GET", self._rendered(op, {param: oid}))
+                    if resp.status == 404 and i == 0:
+                        break
                     if resp.status != 200:
                         continue
                     try:
@@ -805,6 +831,14 @@ class BolaFuzzer:
                     owner = self._owner_from_body(body)
                     if owner:
                         self._remember(op.path, oid, owner, body)
+                        found = True
+                        break
+                if found or not stoppable:
+                    misses = 0
+                else:
+                    misses += 1
+                    if misses >= 3:
+                        break
 
     def _reclaim_public_by_fk(self) -> None:
         """A global list is visible to everyone, so its rows were pruned as 'public'. Rows whose

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 
 @dataclass
@@ -44,6 +44,19 @@ DEFAULT_USER_AGENT = "bola-fuzzer/1.0 (authorized security testing)"
 
 class ScopeError(RuntimeError):
     """Raised when a request would leave the authorized scope."""
+
+
+class _ScopedRedirectHandler(HTTPRedirectHandler):
+    """Refuse redirects that would leave the original target host."""
+
+    def __init__(self, allowed_host: str):
+        self.allowed_host = allowed_host
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        host = (urlparse(newurl).hostname or "").lower()
+        if host != self.allowed_host:
+            raise ScopeError(f"Blocked redirect off authorized host: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 @dataclass
@@ -109,6 +122,10 @@ class HttpClient:
             self._ssl_ctx = ssl.create_default_context()
             self._ssl_ctx.check_hostname = False
             self._ssl_ctx.verify_mode = ssl.CERT_NONE
+        handlers: list[Any] = [_ScopedRedirectHandler(self.host)]
+        if self._ssl_ctx is not None:
+            handlers.append(HTTPSHandler(context=self._ssl_ctx))
+        self._opener = build_opener(*handlers)
 
     @property
     def request_count(self) -> int:
@@ -179,7 +196,7 @@ class HttpClient:
             req = Request(url, data=data, headers=hdrs, method=method)
             started = time.perf_counter()
             try:
-                with urlopen(req, timeout=self.timeout_s, context=self._ssl_ctx) as resp:
+                with self._opener.open(req, timeout=self.timeout_s) as resp:
                     body = resp.read()
                     status = resp.status
                     resp_headers = {k: v for k, v in resp.headers.items()}

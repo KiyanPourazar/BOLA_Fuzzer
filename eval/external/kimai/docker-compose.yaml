@@ -1,0 +1,46 @@
+# Local Kimai for the academic BOLA evaluation. Secrets live in .env, which is gitignored.
+# Based on https://www.kimai.org/documentation/docker-compose.html
+# Image kimai/kimai2:stable and MySQL 8.3 match that page. Port is bound to localhost only.
+
+services:
+  sqldb:
+    image: mysql:8.3
+    volumes:
+      - mysql:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: kimai
+      MYSQL_USER: kimaiuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    command: --default-storage-engine innodb
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "-uroot", "-p${MYSQL_ROOT_PASSWORD}", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  kimai:
+    image: kimai/kimai2:stable
+    depends_on:
+      sqldb:
+        condition: service_healthy
+        restart: true
+    volumes:
+      - data:/opt/kimai/var/data
+      - plugins:/opt/kimai/var/plugins
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      APP_SECRET: ${APP_SECRET}
+      TRUSTED_HOSTS: ^(localhost|127\.0\.0\.1)$$
+      ADMINMAIL: admin@example.com
+      ADMINPASS: ${ADMIN_PASSWORD}
+      DATABASE_URL: mysql://kimaiuser:${MYSQL_PASSWORD}@sqldb/kimai?charset=utf8mb4&serverVersion=8.3.0
+    restart: unless-stopped
+
+volumes:
+  data:
+  mysql:
+  plugins:

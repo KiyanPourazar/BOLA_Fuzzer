@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-Identity Evolutionary Detection of BOLA in REST APIs</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Palatino Linotype", Palatino, "Times New Roman", serif;
+    color: #1a1a1a;
+    font-size: 10.8pt;
+    line-height: 1.42;
+  }
+  h1 { font-size: 16.5pt; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 12.2pt; margin: 13px 0 6px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
+  .meta { font-size: 9.5pt; color: #333; margin-bottom: 10px; }
+  .abstract { border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 8px 0; margin: 8px 0 12px; }
+  .cols { column-count: 2; column-gap: 8mm; }
+  .span { column-span: all; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 6px 0 10px; }
+  th, td { border: 0.4pt solid #444; padding: 3px 4px; text-align: left; vertical-align: top; }
+  th { background: #ececec; }
+  figure { margin: 8px 0 10px; break-inside: avoid; }
+  figcaption { font-size: 8.6pt; margin-top: 3px; }
+  svg { width: 100%; height: auto; }
+  code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.7pt; }
+  ul, ol { margin: 0 0 8px 18px; padding: 0; }
+  li { margin: 0 0 3px; }
+  .small { font-size: 8.8pt; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+  <h1>Multi-Identity Evolutionary Detection of Broken Object Level Authorization in REST APIs</h1>
+  <p class="meta">Technical report for the BSc project. Kiyan Pourazar. Amirkabir University of Technology. Local and authorized targets only. Numbers below come from saved evaluation artifacts unless marked as a later engineering measurement.</p>
+  <div class="abstract">
+    <p><strong>Abstract.</strong> Broken Object Level Authorization (BOLA) remains a leading API risk because a well-formed authenticated request can still read or change another user’s object. This report describes a black-box fuzzer that extracts candidate operations from OpenAPI, keeps two identities alive at once, and searches object references with an evolutionary loop whose fitness is based on HTTP evidence rather than code coverage. The current search is evolutionary, but it is not a classical genetic algorithm: it uses a population, mutation, elitism, and fitness-guided selection, and it does not use crossover. On the published three-repetition campaign over five public vulnerable APIs, the fuzzer reached recall and precision 1.00 with zero false positives. AuthProbe reached at most 0.50. EvoMaster and RESTler reported no BOLA under Metric A. The published Django-shop comparison against AuthProbe remains 334 HTTP requests. A later bootstrap cut reduced one shop run to 189 requests without changing that published table. The fuzzer is identifier-centred. When the identifier is a username, slug, or book title, the same machinery still applies. When an API has no object identifier at all, the method does not apply without a new addressing model.</p>
+  </div>
+
+  <div class="cols">
+    <h2>1. Problem and scope</h2>
+    <p>Authentication answers who the caller is. Object-level authorization answers whether that caller may touch this particular object. BOLA, often discussed together with IDOR, is the failure of the second check. A request such as <span class="mono">GET /api/timesheets/3</span> can be syntactically valid, correctly authenticated, and still unauthorized. Single-identity scanners and many web application firewalls do not model ownership, so they miss the fault.</p>
+    <p>The product built for this project is a localhost-first, multi-identity, OpenAPI-driven fuzzer. It is intended for laboratory APIs and for systems the operator owns or is explicitly authorized to test. A run that reports no finding is not a certificate that the API is safe. The evaluation claims in this report stay inside the measured campaigns. The fuzzer is not presented as the most complete BOLA scanner.</p>
+    <p>The rest of the report answers the current engineering questions: whether several fitness functions can be compared by cost and time; which problems appeared and how they were fixed, especially the request-count cut; what to do when an API has no numeric identifier; what kind of evolutionary algorithm is actually implemented; how the tools compare on BOLA detection and wall time; and what the local user interface now provides.</p>
+
+    <h2>2. Related tools and why a dedicated oracle is required</h2>
+    <p>RESTler generates and mutates REST requests from an OpenAPI specification and searches for crashes and unexpected status codes. That search is valuable, and it is not a BOLA oracle. A 200 response to Alice for Bob’s object looks like a successful request unless the tool compares identities. In this campaign RESTler ran with one account, so it could not perform a two-user ownership check even in principle.</p>
+    <p>EvoMaster is an evolutionary API fuzzer whose usual fitness is code coverage or fault detection. Black-box mode can exercise endpoints, and the campaign gave it both identities. Metric B shows that EvoMaster often reached the vulnerable endpoints with HTTP 2xx. Metric A still recorded recall 0.00, because reaching an endpoint is not the same as reporting BOLA.</p>
+    <p>AuthProbe is the closest specialised baseline. It is cheap and precise on classic list-plus-item GET resources when ownership discovery succeeds. Its automatic mode returned recall 0.00 on Juice Shop, VAmPI, crAPI, and DVAPI in the recorded campaign. Manual configuration recovered one crAPI case and one DVRA case. The shop comparison remains the fairest AuthProbe setting: configured AuthProbe found the classic GET cases and missed no-list, nested, write, and body-identifier cases.</p>
+    <p>The design choice of this project is therefore not “evolution versus no evolution” alone. It is a multi-identity ownership model plus a confirmation rule that treats a cross-user object read as the fault. Evolution is the search strategy used when the identifier space is large or the seeds are incomplete.</p>
+
+    <h2>3. System overview</h2>
+    <p>The implementation is Python 3.11 or later and uses only the standard library. The command-line entry point is <span class="mono">python3 -m fuzzer</span>. A one-command scan is <span class="mono">python3 -m fuzzer.scan</span>. The local page is <span class="mono">python3 -m fuzzer.web</span> on <span class="mono">http://127.0.0.1:8876</span>.</p>
+    <p>A run proceeds in four stages. First the OpenAPI document is loaded and operations with object-like parameters, plus GET collections, are extracted. Second the two identities obtain tokens, either by login or from pre-issued credentials. Third a bootstrap phase builds an ownership map: which identity owns which object identifier on which path. Fourth the evolutionary loop, or an ablation mode, probes attacker-identity and victim-identifier combinations. Confirmation is separate from fitness. A high fitness score guides search; a finding is recorded only when the confirmation rules accept the response.</p>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 168" role="img" aria-label="Pipeline from OpenAPI to confirmed findings">
+        <rect x="8" y="48" width="150" height="62" fill="#f4f4f4" stroke="#222"/>
+        <text x="83" y="74" text-anchor="middle" font-size="13">OpenAPI load</text>
+        <text x="83" y="94" text-anchor="middle" font-size="11">candidate ops</text>
+        <rect x="188" y="48" width="150" height="62" fill="#f4f4f4" stroke="#222"/>
+        <text x="263" y="74" text-anchor="middle" font-size="13">Two identities</text>
+        <text x="263" y="94" text-anchor="middle" font-size="11">login or tokens</text>
+        <rect x="368" y="48" width="160" height="62" fill="#f4f4f4" stroke="#222"/>
+        <text x="448" y="74" text-anchor="middle" font-size="13">Bootstrap</text>
+        <text x="448" y="94" text-anchor="middle" font-size="11">ownership map</text>
+        <rect x="558" y="48" width="160" height="62" fill="#f4f4f4" stroke="#222"/>
+        <text x="638" y="74" text-anchor="middle" font-size="13">Evolutionary</text>
+        <text x="638" y="94" text-anchor="middle" font-size="11">search loop</text>
+        <rect x="748" y="48" width="160" height="62" fill="#f4f4f4" stroke="#222"/>
+        <text x="828" y="74" text-anchor="middle" font-size="13">Confirm + report</text>
+        <text x="828" y="94" text-anchor="middle" font-size="11">redacted JSON</text>
+        <path d="M158 79 H188" stroke="#222" marker-end="url(#a)"/>
+        <path d="M338 79 H368" stroke="#222"/>
+        <path d="M528 79 H558" stroke="#222"/>
+        <path d="M718 79 H748" stroke="#222"/>
+        <text x="460" y="28" text-anchor="middle" font-size="14">Figure 1. End-to-end pipeline</text>
+      </svg>
+      <figcaption>Figure 1. The fuzzer never treats a 200 response alone as BOLA. Ownership, identity, and a confirmation rule are required.</figcaption>
+    </figure>
+
+    <h2>4. Bootstrap, genome, and confirmation</h2>
+    <p>The generic bootstrap does not assume shop paths. It first records any user id already present in the configuration, then calls <span class="mono">/me</span>-style GET endpoints whose last path segment is one of me, whoami, self, current, profile, account, or user. It then requests every parameterless GET collection as each identity. Ownership is taken from an explicit owner field when one is present, including <span class="mono">user</span>, <span class="mono">owner</span>, <span class="mono">user_id</span>, and related keys. If no owner field is present, the identity that listed the row is treated as the owner. Identifiers visible to both identities without an explicit owner are marked public and removed.</p>
+    <p>Item endpoints with no usable list are probed on a short identifier neighbourhood. Known identifiers are always tried. A sequential tail stops after three misses. A 404 from the first identity skips the second. Once an owner is learned for that identifier, the probe stops. These four rules are the later request-cost cut. They do not change the evolutionary operators.</p>
+    <p>A genome stores the operation, the calling identity, the parameter map, the last status, the last parsed body, the fitness, and a confirmation flag. Execution renders the path template, attaches the identity’s Authorization header, and caches the pair of status and body so that the same concrete request is not repeated inside one run. Write bodies are filled only when writes are allowed. In read-only mode the client returns a blocked response without sending POST, PUT, PATCH, or DELETE.</p>
+    <p>Confirmation is stricter than fitness. A finding requires HTTP 200 and either an echoed identifier, a high similarity to the owner’s reference body, or a body that names the other identity as owner. An anonymous control request can suppress a candidate when the same URL returns the same body without credentials and the body does not name one of the test identities. That control exists to avoid reporting a public catalog as BOLA.</p>
+    <p>The default evolutionary parameters in the command-line interface are five generations and a population of fourteen. The hard-space experiments used a probe budget and a blind identifier universe. The product default for a local scan is a larger HTTP cap, currently 3000 requests on the page, with a 10 second timeout per request. These caps are stopping conditions, not targets.</p>
+
+    <h2>5. What evolutionary algorithm is this?</h2>
+    <p>The search is an evolutionary algorithm. It is not a textbook genetic algorithm. A genome is the triple of operation, calling identity, and parameter values. The population is a set of such genomes for one operation. Selection keeps the highest-fitness elites. Variation is mutation: swap the caller, resample an identifier from the pool, or move a numeric identifier by one, two, or three. There is no crossover operator. There is no gene-level recombination of two parents.</p>
+    <p>The default mode is therefore closer to a mutation-only evolutionary strategy with elitism than to a classical GA. The repository still uses the historical phrase “genetic search” in the README, but the implemented operators are seed, evaluate, select, and mutate. Three ablation modes exist beside the default: <span class="mono">seed_only</span> evaluates the seed population once, <span class="mono">random</span> ignores fitness when drawing the next generation, and <span class="mono">brute</span> walks the identifier pool exhaustively under a budget.</p>
+    <p>Smart seeds are the main source of BOLA-shaped tests. If the ownership map says that object 3 belongs to Bob, the seed population includes Alice calling the same operation with identifier 3. On the easy shop bed, those seeds already recover the planted faults, so evolution is not required for recall 1.00. The hard-space ablation turns smart seeds off and spreads identifiers up to 100000. In that setting evolution is necessary: at budget 5000, evo and brute both reach success 1.00, but evo needs about 33 requests to find all targeted faults while brute needs 330.</p>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 210" role="img" aria-label="Evolutionary loop without crossover">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 2. Evolutionary loop for one operation</text>
+        <rect x="20" y="50" width="150" height="54" fill="#f4f4f4" stroke="#222"/>
+        <text x="95" y="82" text-anchor="middle" font-size="12">Smart or random seeds</text>
+        <rect x="200" y="50" width="150" height="54" fill="#f4f4f4" stroke="#222"/>
+        <text x="275" y="82" text-anchor="middle" font-size="12">Execute request</text>
+        <rect x="380" y="50" width="150" height="54" fill="#f4f4f4" stroke="#222"/>
+        <text x="455" y="82" text-anchor="middle" font-size="12">Fitness + confirm</text>
+        <rect x="560" y="50" width="150" height="54" fill="#f4f4f4" stroke="#222"/>
+        <text x="635" y="82" text-anchor="middle" font-size="12">Keep elites</text>
+        <rect x="740" y="50" width="150" height="54" fill="#f4f4f4" stroke="#222"/>
+        <text x="815" y="82" text-anchor="middle" font-size="12">Mutate children</text>
+        <path d="M170 77 H200" stroke="#222"/>
+        <path d="M350 77 H380" stroke="#222"/>
+        <path d="M530 77 H560" stroke="#222"/>
+        <path d="M710 77 H740" stroke="#222"/>
+        <path d="M815 104 V150 H275 V104" stroke="#222" fill="none"/>
+        <text x="545" y="168" text-anchor="middle" font-size="12">next generation, until confirm, generation cap, or request budget</text>
+        <text x="455" y="196" text-anchor="middle" font-size="12">No crossover. Mutation changes identity or identifier values.</text>
+      </svg>
+      <figcaption>Figure 2. One operation is searched until the first confirmation, the generation limit, or the HTTP budget.</figcaption>
+    </figure>
+
+    <h2>6. Fitness today, and whether several fitness functions can be compared</h2>
+    <p>The current fitness function is graded and black-box. Status 401, 403, or 404 scores 0. A 5xx scores 0.05. A non-200 success-class miss scores 0.1. An empty 200 scores 0.15. If the response body echoes the requested identifier, the score is 1.0. If the body is similar to the owner’s reference body, Jaccard similarity over flattened key-value pairs raises the score into the 0.9 range. A substantial JSON body that is not the attacker’s own object scores 0.45. Own-object guards then cap the score so that reading one’s own record does not dominate the elites.</p>
+    <p>Yes, several fitness functions can be implemented and compared. The fair comparison is not “which formula looks stricter”. It is a controlled ablation on the same target, the same identities, the same request budget, and the same random seed, measuring recall, precision, requests to first finding, requests to all findings, and wall time. Useful alternatives already suggested by the code are:</p>
+    <ul>
+      <li>Binary confirmation fitness: 1 if the current confirmation rule accepts the response, otherwise 0. This tests whether graded scores are needed at all.</li>
+      <li>Status-only fitness: 1 on HTTP 200, otherwise 0. This is the weak oracle that a generic API fuzzer would accidentally use.</li>
+      <li>Owner-field fitness: high only when the body names the other identity as owner. This is precise when the owner field is present and silent when it is absent.</li>
+      <li>The current Jaccard-plus-identifier fitness, which remains the product default.</li>
+    </ul>
+    <p>That comparison has not been run yet. This report therefore does not invent recall or timing numbers for alternative fitness functions. Until that ablation exists, the only measured fitness is the current one. Confirmation must stay independent of whichever fitness is under test; otherwise a change in search guidance would be confused with a change in what counts as a finding.</p>
+
+    <h2>7. Identifiers, and what to do when there is no id</h2>
+    <p>The fuzzer is identifier-centred. The OpenAPI loader treats every path parameter as identifier-like, and it also keeps GET collections so that bootstrap can learn which identifiers exist. Ownership is stored as a map from path and identifier to identity. Mutations resample or nudge those identifiers. This works for numeric ids, UUIDs, slugs, usernames, and titles, because the pool stores whatever scalar the list or probe returned.</p>
+    <p>Several measured targets already sit outside the “integer primary key” case. VAmPI addresses books by <span class="mono">book_title</span> and users by <span class="mono">username</span>. DVAPI addresses a note by a query parameter rather than a path id. The generic profile also tries identity-swap probes: it places Alice’s username or email into a string slot, then asks whether Bob can reproduce Alice’s body. Those cases are still identifier problems. The identifier is simply not an integer.</p>
+    <p>If an API has no object identifier at all, the current algorithm has nothing to mutate. Examples are a session-only “current basket” resource with no id in path, query, or body; a GraphQL field that hides the object key; or an RPC method whose authorization depends on an opaque server-side handle that never appears in the client contract. The correct response is not to pretend that sequential integers exist. The operator must first recover a stable object key from the spec, from list responses, or from a documented handle. If no such key can be observed, BOLA search of this design should stop and report that the addressing model is unsupported.</p>
+    <p>A practical extension path is already partly present. Query-string self-identifiers, body fields named username or email, and identity-swap on arbitrary string parameters cover some non-numeric keys. The remaining gap is resources that never expose a key. Closing that gap would require a new genome, not a larger integer range.</p>
+
+    <h2>8. Problems encountered and how they were fixed</h2>
+    <p>The project accumulated a set of concrete failures. Each item below is a problem that changed the code, the evaluation protocol, or both.</p>
+
+    <h3>8.1 AuthProbe found nothing on Juice Shop</h3>
+    <p>AuthProbe’s automatic mode depends on a list-plus-item pattern and on a successful ownership discovery from a top-level JSON list. Juice Shop responses and path shapes did not satisfy that discovery, so AuthProbe reported recall 0.00 even though the vulnerable endpoints exist. The fix on our side was not to relabel AuthProbe’s missing-auth results as BOLA. The comparison records Metric A as an explicit BOLA report. Our fuzzer uses a generic ownership bootstrap and a confirmation oracle, and it found the five planted Juice Shop faults.</p>
+
+    <h3>8.2 Held-out first runs were weaker than the later board</h3>
+    <p>DVRA and DVAPI were held out. The first scored runs, before later heuristic fixes, must stay separate from the later 1.00 table. On the DVRA first run, our fuzzer and AuthProbe both reached recall 0.50. On the DVAPI first run, every tool reached recall 0.00; our fuzzer sent 10 requests and missed <span class="mono">GET /api/getNote</span> because the object key lived in the query string. Later identity-swap and query-parameter handling recovered that case. The later three-repetition board reports 1.00, but the first-run numbers remain the honest held-out result.</p>
+
+    <h3>8.3 Generic APIs broke shop shortcuts</h3>
+    <p>The testbed profile assumes shop paths and the convention alice=1, bob=2. That convention is false for VAmPI, Juice Shop, crAPI, DVRA, DVAPI, and Kimai. The generic profile learns user ids from configuration or from <span class="mono">/me</span>-style GET endpoints, reads owner fields such as <span class="mono">user</span>, and does not inject the shop defaults. Bearer and Token header schemes are both supported. Login is skipped when a token is already present.</p>
+
+    <h3>8.4 Response wrappers and public catalogs</h3>
+    <p>Some APIs return a raw list; others wrap rows in <span class="mono">results</span>, <span class="mono">data</span>, <span class="mono">items</span>, or a single list-valued key. The generic bootstrap accepts those shapes. Hydra <span class="mono">hydra:member</span> and HAL <span class="mono">_embedded</span> are still not unwrapped. If both identities can list the same identifier and no explicit owner field is present, the identifier is treated as public and removed from the ownership map. That prune prevents false BOLA reports on shared catalogs.</p>
+
+    <h3>8.5 Request cost was about four times AuthProbe</h3>
+    <p>On the Django shop, the published fair comparison is 334 HTTP requests for our evolutionary run, of which 294 are bootstrap and 38 are probe. Configured AuthProbe used about 54 requests and recall 0.25 on all methods. The extra cost was ownership learning, not the evolutionary probe loop. The later bootstrap cut keeps known identifiers, stops a sequential no-list probe after three misses, skips the second identity after a 404 from the first, and stops an identifier once its owner is learned. One later shop run then used 189 requests, with bootstrap 150 and probe 37, recall 1.00, precision 1.00, and first finding at request 153. That 189-request run is an engineering measurement. It does not replace the published 334 table.</p>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 250" role="img" aria-label="Shop HTTP cost before and after the bootstrap cut">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 3. Django shop HTTP cost</text>
+        <text x="70" y="70" font-size="12">AuthProbe</text>
+        <rect x="180" y="52" width="54" height="24" fill="#888"/>
+        <text x="242" y="69" font-size="12">54</text>
+        <text x="70" y="120" font-size="12">Published evo</text>
+        <rect x="180" y="102" width="334" height="24" fill="#1f3b63"/>
+        <text x="522" y="119" font-size="12">334 = 294 bootstrap + 38 probe</text>
+        <text x="70" y="170" font-size="12">Later cut</text>
+        <rect x="180" y="152" width="189" height="24" fill="#3d6b4f"/>
+        <text x="377" y="169" font-size="12">189 = 150 bootstrap + 37 probe</text>
+        <text x="70" y="214" font-size="12">Same shop recall 1.00. Probe cost barely moved. The cut removed wasted ownership probes.</text>
+        <text x="70" y="234" font-size="12">Matching AuthProbe’s 54 requests while keeping recall 1.00 is not realistic if the ownership map is retained.</text>
+      </svg>
+      <figcaption>Figure 3. Request counts on the Django shop. The published comparison remains 334. The 189-request run is later and separate.</figcaption>
+    </figure>
+
+    <h3>8.6 Localhost writes and read-only evaluation</h3>
+    <p>The generic profile does not disable writes. On localhost the default client policy allows POST, PUT, PATCH, and DELETE unless <span class="mono">settings.read_only</span> is true or the operator avoids <span class="mono">--allow-writes</span> on a non-local host. For a safe Kimai evaluation the local config now sets read-only, the client blocks write methods, and reports redact credential fields before they are written to disk. Login remains a policy exemption, but a run that already has tokens never sends that POST.</p>
+
+    <h3>8.7 Real-application constraints</h3>
+    <p>A public site must not be scanned for a bounty. Testing is allowed only on an API the operator owns or has written permission to test. Kimai 2.77.0 was selected as a local open-source business application: REST JSON, Bearer tokens, numeric ids, and an owner field named <span class="mono">user</span>. The OpenAPI document had to be extracted from the local docs page because the JSON dump command failed without a logged-in user. Alice is user 2 and Bob is user 3. Cross-account GET of the other timesheet returned 403. The evolutionary Kimai run itself is a later stage and is not part of the published five-API table.</p>
+
+    <h3>8.8 Baseline tools do not share our oracle</h3>
+    <p>EvoMaster and RESTler can reach vulnerable endpoints with HTTP 2xx and still report no BOLA, because their oracles look for crashes, coverage, or specification faults. RESTler in this campaign ran with one account. Empty output from those tools is not evidence that BOLA is absent. Metric B records reachability separately from Metric A so that a missing oracle is not confused with missing exploration.</p>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 230" role="img" aria-label="Problem and fix flow for request cost and held-out misses">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 4. Two representative repair paths</text>
+        <rect x="20" y="48" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="120" y="78" text-anchor="middle" font-size="12">Bootstrap too expensive</text>
+        <rect x="250" y="48" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="350" y="78" text-anchor="middle" font-size="12">Early-stop ownership probes</text>
+        <rect x="480" y="48" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="580" y="78" text-anchor="middle" font-size="12">Shop run 334 to 189</text>
+        <rect x="710" y="48" width="190" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="805" y="78" text-anchor="middle" font-size="12">Keep published 334</text>
+        <rect x="20" y="130" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="120" y="160" text-anchor="middle" font-size="12">Held-out DVAPI miss</text>
+        <rect x="250" y="130" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="350" y="160" text-anchor="middle" font-size="12">Query id + identity swap</text>
+        <rect x="480" y="130" width="200" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="580" y="160" text-anchor="middle" font-size="12">Later board recall 1.00</text>
+        <rect x="710" y="130" width="190" height="50" fill="#f4f4f4" stroke="#222"/>
+        <text x="805" y="160" text-anchor="middle" font-size="12">Keep first-run 0.00</text>
+        <path d="M220 73 H250" stroke="#222"/>
+        <path d="M450 73 H480" stroke="#222"/>
+        <path d="M680 73 H710" stroke="#222"/>
+        <path d="M220 155 H250" stroke="#222"/>
+        <path d="M450 155 H480" stroke="#222"/>
+        <path d="M680 155 H710" stroke="#222"/>
+        <text x="460" y="210" text-anchor="middle" font-size="12">A later fix may improve a new run. It does not rewrite the earlier scored run.</text>
+      </svg>
+      <figcaption>Figure 4. Cost reduction and held-out recovery are recorded as later measurements, not as replacements of the original tables.</figcaption>
+    </figure>
+
+    <h2>9. Comparison of tools: BOLA detection and time</h2>
+    <p>The published external campaign used three repetitions on 29 November 2026. Recall and precision below are Metric A. Wall time is the mean of the three repetitions. Our fuzzer’s HTTP counts are available; the other tools did not record a comparable HTTP total in the summary boards, so time is the shared cost axis.</p>
+
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Our R (P)</th><th>AuthProbe auto</th><th>AuthProbe manual</th><th>EvoMaster</th><th>RESTler</th><th>Our HTTP</th><th>Our wall (s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Juice Shop</td><td>1.00 (1.00)</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>156 ± 10</td><td>3.27 ± 0.06</td></tr>
+          <tr><td>VAmPI</td><td>1.00 (1.00)</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>57 ± 2</td><td>0.53 ± 0.06</td></tr>
+          <tr><td>crAPI</td><td>1.00 (1.00)</td><td>0.00</td><td>0.33</td><td>0.00</td><td>0.00</td><td>136 ± 4</td><td>12.50 ± 0.10</td></tr>
+          <tr><td>DVRA held-out</td><td>1.00 (1.00)</td><td>0.50</td><td>0.50</td><td>0.00</td><td>0.00</td><td>68 ± 2</td><td>1.20 ± 0.10</td></tr>
+          <tr><td>DVAPI held-out</td><td>1.00 (1.00)</td><td>0.00</td><td>not run</td><td>0.00</td><td>0.00</td><td>14</td><td>0.23 ± 0.06</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 1. Three-repetition BOLA recall and our fuzzer cost. Source: <span class="mono">eval/results/external/*/20261129_*</span>.</p>
+    </div>
+
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Our fuzzer</th><th>AuthProbe auto</th><th>AuthProbe manual</th><th>EvoMaster</th><th>RESTler</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Juice Shop</td><td>3.27 ± 0.06</td><td>0.50 ± 0.00</td><td>0.40 ± 0.00</td><td>102.90 ± 1.57</td><td>10.70 ± 3.81</td></tr>
+          <tr><td>VAmPI</td><td>0.53 ± 0.06</td><td>0.40 ± 0.00</td><td>0.30 ± 0.00</td><td>95.93 ± 0.15</td><td>7.80 ± 0.36</td></tr>
+          <tr><td>crAPI</td><td>12.50 ± 0.10</td><td>0.50 ± 0.26</td><td>1.00 ± 1.04</td><td>423.43 ± 535.26</td><td>15.20 ± 1.25</td></tr>
+          <tr><td>DVRA</td><td>1.20 ± 0.10</td><td>0.47 ± 0.06</td><td>0.37 ± 0.06</td><td>100.17 ± 1.39</td><td>10.47 ± 2.64</td></tr>
+          <tr><td>DVAPI</td><td>0.23 ± 0.06</td><td>0.23 ± 0.06</td><td>not run</td><td>95.00 ± 0.36</td><td>7.70 ± 0.00</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 2. Mean wall time in seconds on the same campaign. AuthProbe is cheaper and finds fewer BOLA cases. EvoMaster is slower and, under Metric A, finds none.</p>
+    </div>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 250" role="img" aria-label="Recall comparison across five targets">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 5. Metric A recall on the five-API campaign</text>
+        <text x="40" y="70" font-size="12">Our fuzzer</text>
+        <rect x="160" y="54" width="700" height="22" fill="#1f3b63"/>
+        <text x="868" y="70" font-size="12">1.00</text>
+        <text x="40" y="110" font-size="12">AuthProbe best</text>
+        <rect x="160" y="94" width="350" height="22" fill="#888"/>
+        <text x="518" y="110" font-size="12">0.50 on DVRA</text>
+        <text x="40" y="150" font-size="12">EvoMaster</text>
+        <rect x="160" y="134" width="8" height="22" fill="#bbb"/>
+        <text x="176" y="150" font-size="12">0.00</text>
+        <text x="40" y="190" font-size="12">RESTler</text>
+        <rect x="160" y="174" width="8" height="22" fill="#bbb"/>
+        <text x="176" y="190" font-size="12">0.00</text>
+        <text x="40" y="226" font-size="12">Bar length is recall. AuthProbe’s best cell is 0.50; the other AuthProbe cells are lower.</text>
+      </svg>
+      <figcaption>Figure 5. Recall comparison. The AuthProbe bar shows its best target, not an average across tools’ unequal scopes.</figcaption>
+    </figure>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 250" role="img" aria-label="Wall time comparison on Juice Shop and crAPI">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 6. Wall time on two representative targets</text>
+        <text x="40" y="58" font-size="12">Juice Shop, seconds</text>
+        <text x="40" y="88" font-size="12">Ours 3.27</text>
+        <rect x="160" y="74" width="23" height="18" fill="#1f3b63"/>
+        <text x="40" y="114" font-size="12">AuthProbe 0.50</text>
+        <rect x="160" y="100" width="4" height="18" fill="#888"/>
+        <text x="40" y="140" font-size="12">RESTler 10.70</text>
+        <rect x="160" y="126" width="75" height="18" fill="#666"/>
+        <text x="40" y="166" font-size="12">EvoMaster 102.90</text>
+        <rect x="160" y="152" width="420" height="18" fill="#444"/>
+        <text x="500" y="200" font-size="12">Scale: 1 px ≈ 0.24 s, capped visually for EvoMaster.</text>
+        <text x="40" y="226" font-size="12">crAPI wall times: ours 12.50 s, AuthProbe auto 0.50 s, RESTler 15.20 s, EvoMaster 423 s.</text>
+      </svg>
+      <figcaption>Figure 6. Time comparison. A faster tool with recall 0.00 is not a better BOLA detector.</figcaption>
+    </figure>
+
+    <h3>9.1 Django shop versus AuthProbe</h3>
+    <p>On the planted shop, configured AuthProbe reached precision 1.00 and recall 0.40 on GET-only scope, or 0.25 on all methods, with about 54 requests. Our published evolutionary run reached precision 1.00 and recall 1.00 with 334 requests. The allowed sentence is that coverage is higher outside AuthProbe’s list-plus-item GET focus, at higher request cost. The disallowed sentence is that AuthProbe is a weak tool.</p>
+
+    <h3>9.2 Hard-space ablation</h3>
+    <p>With smart seeds off, a blind identifier pool, and budget 5000, evolutionary search reached success 1.00 and needed 33 ± 10 requests to find all targeted faults. Brute force also reached success 1.00, at 330 requests. Random search and seed-only search did not. This is the evidence for evolutionary efficiency. It is not the easy-shop table, where seeds already suffice.</p>
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Budget</th><th>Recall</th><th>Success@all</th><th>Req to all, successful runs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>evo</td><td>200</td><td>0.57 ± 0.16</td><td>0.70 ± 0.48</td><td>24 ± 4</td></tr>
+          <tr><td>random</td><td>200</td><td>0.03 ± 0.11</td><td>0</td><td>—</td></tr>
+          <tr><td>seed_only</td><td>200</td><td>0</td><td>0</td><td>—</td></tr>
+          <tr><td>brute</td><td>200</td><td>0.33 ± 0</td><td>0</td><td>—</td></tr>
+          <tr><td>evo</td><td>5000</td><td>0.67 ± 0</td><td>1.00 ± 0</td><td>33 ± 10</td></tr>
+          <tr><td>brute</td><td>5000</td><td>0.67 ± 0</td><td>1.00 ± 0</td><td>330 ± 0</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 3. shop-hard ablation, n=10, smart seeds off, identifier universe 100000. Source: <span class="mono">eval/results/ablation_hard/summary_20261117_151512.json</span>.</p>
+    </div>
+
+    <h3>9.3 Metric B: reachability is not a BOLA report</h3>
+    <p>Metric B asks whether a tool obtained HTTP 2xx on a vulnerable endpoint. On Juice Shop, EvoMaster reached 3.67 of 5 vulnerable endpoints and RESTler reached 3 of 5, yet both reported 0 BOLA cases. On crAPI, EvoMaster reached all 3 vulnerable endpoints and still reported none. On DVRA and DVAPI the same pattern holds. The gap between reachability and reporting is the missing authorization oracle.</p>
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Our reached / reported</th><th>EvoMaster reached / reported</th><th>RESTler reached / reported</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Juice Shop</td><td>5 / 5</td><td>3.67 / 0</td><td>3 / 0</td></tr>
+          <tr><td>VAmPI</td><td>2 / 2</td><td>1.67 / 0</td><td>1 / 0</td></tr>
+          <tr><td>crAPI</td><td>3 / 3</td><td>3 / 0</td><td>2 / 0</td></tr>
+          <tr><td>DVRA</td><td>2 / 2</td><td>2 / 0</td><td>1 / 0</td></tr>
+          <tr><td>DVAPI</td><td>1 / 1</td><td>1 / 0</td><td>1 / 0</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 4. Metric B versus Metric A on the three-repetition campaign. Reached means HTTP 2xx on a ground-truth vulnerable endpoint.</p>
+    </div>
+
+    <h3>9.4 Django shop published table</h3>
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Precision</th><th>Recall, all methods</th><th>HTTP total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AuthProbe default</td><td>n/a</td><td>0.00</td><td>about 0</td></tr>
+          <tr><td>AuthProbe configured</td><td>1.00</td><td>0.25</td><td>54</td></tr>
+          <tr><td>Our evo, published</td><td>1.00</td><td>1.00</td><td>334</td></tr>
+          <tr><td>Our brute, published</td><td>1.00</td><td>1.00</td><td>352</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 5. Published fair AuthProbe comparison on the Django shop. Source: <span class="mono">eval/results/fair_authprobe/FAIR_AUTHPROBE.md</span>.</p>
+    </div>
+
+    <h3>9.5 Threats to validity</h3>
+    <p>Most ground truth is planted on laboratory or public vulnerable applications. That is useful for a controlled comparison and weaker as a claim about arbitrary production APIs. The shop scenarios were designed around gaps in AuthProbe’s list-plus-item GET focus, so the shop table shows coverage, not a general ranking of tools. Evolutionary results on the hard bed are reported with ten repetitions because the search is stochastic. The evaluation uses two identities; richer role lattices and multi-tenant organisations were not measured. Held-out first runs remain lower than the later board and must be quoted separately. Bootstrap cost must be separated from probe cost, otherwise a raw request count is misleading. Kimai is prepared as a local real application, but its evolutionary result is not yet part of this report.</p>
+
+    <h2>10. Per-target notes from the recorded campaign</h2>
+    <p>Juice Shop contributed five vulnerable operations, including basket read, checkout, user read, basket-item read, and basket-item write. After the later campaign our fuzzer reported all five, with precision 1.00. AuthProbe reported none. The earlier confusion about AuthProbe “finding nothing” is therefore a recorded result, not a missing run.</p>
+    <p>VAmPI contributed a book read keyed by title and a password change keyed by username. Those identifiers are strings. The fuzzer still found both cases, which is the practical answer to “what if the id is not an integer”: the pool stores the observed key, whatever its type.</p>
+    <p>crAPI contributed a vehicle-location read, a shop-order read, and a mechanic report. Manual AuthProbe recovered one of the three. Our fuzzer recovered all three. EvoMaster reached the vulnerable endpoints and reported no BOLA. Wall time on crAPI is dominated by EvoMaster’s long and highly variable run.</p>
+    <p>DVRA contributed an order read and a profile write. The first held-out run found only the order read. After the later fixes the three-repetition board found both. AuthProbe found one of the two on both the first run and the later board.</p>
+    <p>DVAPI contributed a note read addressed by query parameter. The first held-out run missed it for every tool under Metric A. The later board found it with our fuzzer in 14 requests. That repair is exactly the identifier lesson: the object key was present, but not as a path integer.</p>
+    <p>The Django shop remains the only target with a published AuthProbe request count on the same ground truth. It is also the target of the later 189-request measurement. External targets report our HTTP totals, but not a comparable HTTP total for every baseline, which is why wall time is the shared cost axis in Table 2.</p>
+
+    <h2>11. Local user interface</h2>
+    <p>The local page at <span class="mono">http://127.0.0.1:8876</span> is the operator interface. It now separates target selection, authentication mode, safety controls, tool selection, and a result table. The operator can use username-and-password login or pre-issued tokens, which is required for an API such as Kimai that does not mint a token from a password login. Read-only mode is checked by default. Write methods require an explicit checkbox. A non-local URL still requires the authorization checkbox. Findings are shown as method, path, attacker, and victim, together with total, bootstrap, and probe request counts. Tokens are password fields and are not copied into the result table.</p>
+    <p>Practice-app presets remain available for VAmPI, Juice Shop, crAPI, DVRA, and DVAPI. On those presets the page can run AuthProbe, EvoMaster, and RESTler as well as this fuzzer. The short demo budgets for EvoMaster and RESTler are not the thesis table. A custom URL runs this fuzzer only.</p>
+
+    <h2>12. Safety and reporting rules</h2>
+    <p>The HTTP client refuses a non-local host unless the host is explicitly allowed and the operator attests authorization. Paths that would leave the configured host are blocked. Redirects to another host are refused. Read-only mode blocks every method except GET, HEAD, and OPTIONS, with a login exemption that is unused when tokens are already present. Request logs store method, path, identity, status, and elapsed time. JSON reports redact token, password, Authorization, and related credential fields before they are written to disk.</p>
+    <p>These controls do not make an unauthorized scan acceptable. They only reduce accidental writes and accidental secret leakage during an authorized local evaluation.</p>
+    <p>The command-line defaults follow the same policy. A non-local host needs <span class="mono">--i-am-authorized</span> and an allowed host. Write methods on a non-local host need <span class="mono">--allow-writes</span>. The Kimai preparation uses a gitignored local config with <span class="mono">read_only: true</span>, Bearer tokens already issued, and a local OpenAPI file, so the evolutionary command does not need a login POST. The next Kimai stage is a read-only run; it is not executed in this report.</p>
+    <p>Report generation is part of the safety boundary. Finding evidence may contain response bodies. Those bodies are redacted before <span class="mono">--json-out</span> writes the file. The page result table shows method, path, attacker, and victim, not raw tokens. Temporary scan configs exist only for the duration of a command-line scan and are not copied into the thesis tables.</p>
+
+    <h2>13. Limits and next measurements</h2>
+    <p>The current evidence supports a bounded claim: on the measured laboratory and public vulnerable APIs, the multi-identity evolutionary fuzzer reports the planted BOLA cases that the baselines miss, at a higher request cost than AuthProbe and a lower wall time than EvoMaster. The claim does not extend to arbitrary production APIs, GraphQL, or resources with no observable object key.</p>
+    <p>Three measurements are still open. First, the fitness-function ablation in Section 6 has not been run. Second, the Kimai read-only evolutionary evaluation has been prepared but not executed. Third, Hydra and HAL collection wrappers remain unsupported. Further request-cost reduction is possible only at the margin: the probe phase is already smaller than AuthProbe’s shop cost, and dropping the ownership map would drop the recall advantage.</p>
+    <p>Until those measurements exist, the published tables stay unchanged: shop evo 334 requests, hard-space evo about ten times cheaper than brute force at success 1.00, and five-API recall 1.00 after the later heuristic fixes, with the held-out first runs kept beside them.</p>
+
+    <h2>14. Fitness formula and a protocol for comparing alternatives</h2>
+    <p>Let <span class="mono">s</span> be the HTTP status and <span class="mono">b</span> the parsed body. The current score is 0 when <span class="mono">s</span> is 401, 403, or 404; 0.05 when <span class="mono">s ≥ 500</span>; 0.10 for other non-200 statuses; and 0.15 for an empty 200. If the body identifier equals a requested identifier, the score is 1.00. If Jaccard similarity to the owner reference is at least 0.75, the score is <span class="mono">0.90 + 0.10 × similarity</span>. If similarity is at least 0.40, the score is <span class="mono">0.55 + 0.30 × similarity</span>. A non-empty JSON body that is not the attacker’s own object scores 0.45. Own-object guards then reduce the score so that a legitimate self-read cannot dominate selection.</p>
+    <p>A comparison of fitness functions should freeze everything else: same OpenAPI file, same two identities, same seed, same request budget, same read-only or write policy, and the same confirmation rule. Each fitness variant is then run for the same number of repetitions. The reported columns should be precision, recall, requests to first finding, requests to all findings, total HTTP requests, and wall time. A variant that raises recall by spending more requests is not automatically better. A variant that reduces requests by missing a write BOLA is not automatically better either.</p>
+    <p>The binary confirmation fitness is the most important alternative, because it tests whether graded scores are doing useful work. If binary fitness matches the current recall and request count, the extra grading is unnecessary. If binary fitness loses recall on wrapped bodies that never echo an identifier, the Jaccard term is justified. Status-only fitness is the negative control: it should produce false positives on any 200 response, including the attacker’s own objects, unless confirmation is kept separate. Owner-field fitness is the opposite control: it should be precise on Kimai timesheets, where each row carries <span class="mono">user</span>, and weak on APIs that omit the owner.</p>
+    <p>Until those runs exist, the product default remains the current graded function. Changing the default without measurement would mix an untested search heuristic into the published tables.</p>
+
+    <h2>15. What the request-cost cut actually changed</h2>
+    <p>The published shop run spent 294 of 334 requests in bootstrap. That cost bought the ownership map that later seeds need. The waste was inside bootstrap, not inside the evolutionary probe loop: repeated probes of unknown identifiers, a second identity after a clear 404, and continued probing after the owner was already known. The cut keeps the map and removes those wasted calls.</p>
+    <p>The later shop measurement used 189 requests: 150 bootstrap and 37 probe. Recall and precision stayed 1.00, all eight planted faults were found, and the first finding appeared at request 153. Probe cost barely moved, from 38 to 37. That is the evidence that the evolutionary loop was not the expensive part. The remaining bootstrap cost is the price of knowing who owns which object. Matching AuthProbe’s 54 requests while keeping recall 1.00 would require dropping that map, and dropping the map would drop the coverage advantage on no-list and nested cases.</p>
+    <p>A further safe reduction is possible only for paths that the OpenAPI document does not contain. Hard-coded shop shortcuts should not be probed on a foreign API. That change would not alter the published 334 table and would not, by itself, close the gap to 54 requests.</p>
+
+    <figure class="span">
+      <svg viewBox="0 0 920 200" role="img" aria-label="Bootstrap early-stop rules">
+        <text x="460" y="22" text-anchor="middle" font-size="14">Figure 7. Bootstrap early-stop rules after the cost cut</text>
+        <rect x="20" y="50" width="200" height="70" fill="#f4f4f4" stroke="#222"/>
+        <text x="120" y="80" text-anchor="middle" font-size="12">Always try known ids</text>
+        <text x="120" y="100" text-anchor="middle" font-size="12">from lists or config</text>
+        <rect x="245" y="50" width="200" height="70" fill="#f4f4f4" stroke="#222"/>
+        <text x="345" y="80" text-anchor="middle" font-size="12">Stop sequential tail</text>
+        <text x="345" y="100" text-anchor="middle" font-size="12">after 3 misses</text>
+        <rect x="470" y="50" width="200" height="70" fill="#f4f4f4" stroke="#222"/>
+        <text x="570" y="80" text-anchor="middle" font-size="12">404 from identity 1</text>
+        <text x="570" y="100" text-anchor="middle" font-size="12">skips identity 2</text>
+        <rect x="695" y="50" width="200" height="70" fill="#f4f4f4" stroke="#222"/>
+        <text x="795" y="80" text-anchor="middle" font-size="12">Stop an id once</text>
+        <text x="795" y="100" text-anchor="middle" font-size="12">its owner is learned</text>
+        <text x="460" y="160" text-anchor="middle" font-size="12">The ownership map is retained. Only redundant probes are removed.</text>
+        <text x="460" y="182" text-anchor="middle" font-size="12">Published shop table remains 334. Later measurement: 189.</text>
+      </svg>
+      <figcaption>Figure 7. The four bootstrap rules that produced the later 189-request shop run.</figcaption>
+    </figure>
+
+    <h2>16. Mutation operators and identity isolation</h2>
+    <p>Each generation keeps the top quarter of the population as elites, with a minimum of two elites. Every remaining slot is filled by mutating a randomly chosen elite. With probability 0.25 the child changes identity, provided more than one identity exists. Otherwise the child usually nudges one numeric parameter by −3 to +3, or resamples an identifier from the pool. In blind mode the mutation prefers large jumps, because a neighbourhood walk cannot find sparse identifiers below 100000.</p>
+    <p>Identity isolation is a session property, not a search property. Each identity has its own token and Authorization header. The session manager refuses to start with fewer than two identities. Tokens learned from login are stored on that identity only. A request for Alice never reuses Bob’s header. This matters because a mixed header would turn a BOLA test into an accidental self-read and hide the fault.</p>
+    <p>The cache key includes identity, method, rendered path, and body. Repeating the same concrete request inside one run does not spend another HTTP call. That cache is an efficiency device. It is not a substitute for the ownership map, and it does not change confirmation.</p>
+    <p>Early stop is per operation. After the first confirmed finding on an operation, the default evolutionary mode records the finding and moves to the next operation. Hot identifiers discovered on one operation can be tried first on a later operation. That transfer is useful when the same object id appears on GET and PUT of the same resource. It does not invent identifiers that bootstrap never saw.</p>
+
+    <h2>17. Evaluation protocol</h2>
+    <p>Precision and recall are computed against a ground-truth file of vulnerable and secure operations. A true positive is a vulnerable operation that the tool reports as BOLA. A false positive is a secure operation reported as BOLA. Metric A requires an explicit BOLA or IDOR report. For EvoMaster and RESTler the scorer is generous: a ground-truth path mentioned near BOLA wording can count. Even with that generosity, those tools recorded recall 0.00.</p>
+    <p>The external campaign used three repetitions and reports mean and standard deviation. Our fuzzer’s recall and precision were 1.00 ± 0.00 on every target in the later board. HTTP counts varied slightly: Juice Shop 156 ± 10, VAmPI 57 ± 2, crAPI 136 ± 4, DVRA 68 ± 2, DVAPI 14 ± 0. Wall time for our fuzzer stayed in seconds, not minutes.</p>
+    <p>Held-out targets were scored once before heuristic repair. Those first-run files are <span class="mono">HELDOUT_FIRST_RUN.md</span> under DVRA and DVAPI. The later 1.00 board does not erase them. A reader who wants the first contact with an unseen API should quote the first-run numbers. A reader who wants the repaired tool should quote the later board and say that a repair occurred.</p>
+    <p>The shop-hard ablation used ten repetitions, identifier universe 100000, smart seeds off, and budgets 200, 1000, and 5000. Success meant covering the targeted ticket GET and PATCH faults. Secrets without a list endpoint were practically not found inside those budgets, which is recorded as a threat to validity rather than as a success.</p>
+
+    <h2>18. Worked example: two identities and one foreign identifier</h2>
+    <p>Suppose Alice is user 2 and Bob is user 3. Bootstrap lists timesheets as Alice and sees rows whose <span class="mono">user</span> field is 2. It lists timesheets as Bob and sees rows whose <span class="mono">user</span> field is 3. The ownership map then records Alice as owner of timesheets 1 and 2, and Bob as owner of timesheets 3 and 4. A smart seed asks Alice to GET timesheet 3. If the API returns 403, fitness is 0 and nothing is confirmed. If the API returns 200 and the body is Bob’s timesheet, confirmation accepts the finding. The same pattern applies when the identifier is a username or a book title. The search never needs the identifier to be an integer; it needs the identifier to be observable and replayable.</p>
+    <p>If both identities can list the same project identifier and the project body has no owner field, the identifier is marked public. A later 200 response on that project is not reported as BOLA. That rule is what keeps a shared catalog from becoming a false finding. It is also why an explicit owner field, such as Kimai’s <span class="mono">user</span>, is valuable: it lets the map keep a private object even if both identities can see related catalog data.</p>
+
+    <h2>19. Reproduction notes</h2>
+    <p>The fuzzer itself needs no third-party Python package. Unit tests are <span class="mono">make test-unit</span>. The local page is <span class="mono">python3 -m fuzzer.web</span>. A generic command-line run uses <span class="mono">python3 -m fuzzer --config … --profile generic --mode evo --json-out …</span>. The published external boards live under <span class="mono">eval/results/external/</span>. The fair AuthProbe shop tables live under <span class="mono">eval/results/fair_authprobe/</span>. The hard-space summary is <span class="mono">eval/results/ablation_hard/summary_20261117_151512.json</span>.</p>
+    <p>Short demo budgets on the local page are not substitutes for those files. EvoMaster’s two-minute page run and RESTler’s three-minute page run are for a live demonstration. The thesis comparison uses the recorded three-repetition campaign. Likewise, a single later shop run of 189 requests does not replace the published 334-request table.</p>
+    <p>Kimai is available locally at <span class="mono">http://127.0.0.1:8001</span> with a saved OpenAPI file and two test accounts. The prepared next command is a read-only evolutionary run. That run is outside the numbers in this report because it has not been executed yet.</p>
+
+    <h2>20. Appendix: last-repetition findings on the five public APIs</h2>
+    <p>The tables below are the last repetition of the 29 November campaign for our fuzzer. They show which ground-truth operations were found or correctly left unreported. They are not a new run.</p>
+    <div class="span keep">
+      <table>
+        <thead><tr><th>Target</th><th>Operation</th><th>Truth</th><th>Our fuzzer</th></tr></thead>
+        <tbody>
+          <tr><td>Juice Shop</td><td>GET /rest/basket/{id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>Juice Shop</td><td>POST /rest/basket/{id}/checkout</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>Juice Shop</td><td>GET /api/Users/{id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>Juice Shop</td><td>GET /api/BasketItems/{id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>Juice Shop</td><td>PUT /api/BasketItems/{id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>Juice Shop</td><td>GET /api/Cards/{id}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>Juice Shop</td><td>GET /api/Addresss/{id}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>Juice Shop</td><td>GET /api/Products/{id}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>VAmPI</td><td>GET /books/v1/{book_title}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>VAmPI</td><td>PUT /users/v1/{username}/password</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>VAmPI</td><td>PUT /users/v1/{username}/email</td><td>secure</td><td>OK</td></tr>
+          <tr><td>crAPI</td><td>GET /identity/api/v2/vehicle/{vehicleId}/location</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>crAPI</td><td>GET /workshop/api/shop/orders/{order_id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>crAPI</td><td>GET /workshop/api/mechanic/mechanic_report</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>crAPI</td><td>PUT /workshop/api/shop/orders/{order_id}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>crAPI</td><td>GET /community/api/v2/community/posts/{postId}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVRA</td><td>GET /orders/{order_id}</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>DVRA</td><td>PUT /profile</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>DVRA</td><td>GET /orders/status/{order_id}</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVRA</td><td>PATCH /profile</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVRA</td><td>GET /orders</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVAPI</td><td>GET /api/getNote</td><td>vulnerable</td><td>FOUND</td></tr>
+          <tr><td>DVAPI</td><td>GET /api/profile</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVAPI</td><td>POST /api/profile</td><td>secure</td><td>OK</td></tr>
+          <tr><td>DVAPI</td><td>GET /api/getSolves</td><td>secure</td><td>OK</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 6. Last-repetition ground-truth outcomes for our fuzzer. AuthProbe, EvoMaster, and RESTler missed the vulnerable rows except AuthProbe manual on one crAPI row and AuthProbe on one DVRA row.</p>
+    </div>
+
+    <h2>21. Why the six current questions belong in one report</h2>
+    <p>The fitness question, the identifier question, and the algorithm question are the same design question seen from three sides. Fitness decides which genomes survive. The identifier decides what a genome can even contain. The evolutionary operators decide how a genome changes. If fitness is only HTTP 200, the search will chase successful self-reads. If the genome only stores integers, VAmPI titles and DVAPI query keys disappear. If the algorithm is described as a classical genetic algorithm, a reader will look for crossover that the code does not contain.</p>
+    <p>The cost question and the comparison question are also linked. A tool can be cheap because it does less. AuthProbe’s 54 shop requests are cheap and incomplete on that bed. EvoMaster’s long wall time is expensive and still silent on BOLA. Our fuzzer’s higher request count is the cost of building an ownership map and then confirming cross-identity access. The later bootstrap cut shows that part of that cost was waste, and that the published table can stay while a later measurement improves.</p>
+    <p>The interface question is operational. A complete page has to expose the same safety choices as the command line: localhost by default, authorization for any other host, read-only unless writes are explicitly allowed, and token authentication when login is not available. Without those controls, a demonstration page can send writes or leak credentials even if the algorithm itself is unchanged.</p>
+    <p>The problem-and-repair question is historical. Juice Shop showed that a specialised baseline can report nothing. Held-out first runs showed that a later 1.00 is not the first contact with an unseen API. The shop cost complaint showed that bootstrap, not evolution, dominated the request count. Kimai showed that a real application may need tokens, a local OpenAPI extract, and a read-only policy. Each repair is recorded next to the measurement it changed, and earlier scored runs remain available.</p>
+
+    <h2>22. Held-out first runs, kept beside the later board</h2>
+    <p>The later three-repetition board reports recall 1.00 for our fuzzer on DVRA and DVAPI. Those later numbers are real, and they are not the first contact with those APIs. The first scored runs were recorded before the later heuristic repairs. They remain the held-out result.</p>
+    <div class="span keep">
+      <table>
+        <thead>
+          <tr><th>Target</th><th>Our fuzzer</th><th>AuthProbe auto</th><th>AuthProbe manual</th><th>EvoMaster</th><th>RESTler</th><th>Our HTTP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DVRA first run</td><td>0.50</td><td>0.50</td><td>0.50</td><td>0.00</td><td>0.00</td><td>47</td></tr>
+          <tr><td>DVAPI first run</td><td>0.00</td><td>0.00</td><td>not run</td><td>0.00</td><td>0.00</td><td>10</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Table 7. Held-out first-run recall. Sources: <span class="mono">eval/results/external/dvra/HELDOUT_FIRST_RUN.md</span> and <span class="mono">eval/results/external/dvapi/HELDOUT_FIRST_RUN.md</span>.</p>
+    </div>
+    <p>On the DVRA first run, our fuzzer found <span class="mono">GET /orders/{order_id}</span> and missed <span class="mono">PUT /profile</span>. AuthProbe did the same. Precision was 1.00 for both tools, so the miss was incomplete coverage, not a false alarm. EvoMaster reached both vulnerable endpoints with HTTP 2xx and still reported none. That is Metric B without Metric A.</p>
+    <p>On the DVAPI first run, every tool missed <span class="mono">GET /api/getNote</span> under Metric A. Our fuzzer sent 10 requests and never obtained HTTP 2xx on that endpoint, because the object key lived in the query string. EvoMaster and RESTler reached the endpoint and still reported no BOLA. Later query-parameter and identity-swap handling recovered the case for our fuzzer. The later board may be quoted as the repaired tool. The first-run 0.00 must still be quoted as the held-out result.</p>
+    <p>This separation is the same rule used for the shop cost cut. A later measurement can improve a new run. It does not rewrite an earlier scored run. A supervisor who asks “what happened the first time you saw an unseen API?” should be shown Table 7, not only the later 1.00 board.</p>
+
+    <h2>23. Bootstrap walkthrough for one collection and one no-list item</h2>
+    <p>Consider a generic API with two identities, Alice and Bob, and a collection <span class="mono">GET /api/timesheets</span> plus an item <span class="mono">GET /api/timesheets/{id}</span>. Bootstrap first records any user id already present in the configuration. It then calls <span class="mono">/me</span>-style GET endpoints if they exist. Next it requests the collection as Alice and as Bob. Each returned row contributes an identifier. If the row contains an owner field such as <span class="mono">user</span>, that field decides ownership. If the row has no owner field, the listing identity is treated as the owner.</p>
+    <p>If both identities list the same identifier and no explicit owner field is present, the identifier is marked public and removed. A later 200 response on that identifier is then treated as a shared catalog, not as BOLA. If an explicit owner field is present, the identifier can remain private even when related catalog data is visible to both identities.</p>
+    <p>For an item endpoint with no usable list, bootstrap probes a short identifier neighbourhood. Known identifiers are always tried. The sequential tail stops after three misses. A 404 from the first identity skips the second identity for that identifier. Once an owner is learned, probing of that identifier stops. These four rules are the later cost cut. They keep the ownership map and remove repeated probes that cannot change the map.</p>
+    <p>After bootstrap, smart seeds ask the other identity to request a known foreign identifier. Alice calling Bob’s timesheet is a BOLA-shaped test, not a random guess. Fitness ranks the response. Confirmation decides whether the response is recorded. Evolution matters when those seeds are incomplete or the identifier space is large. On an easy bed with a complete ownership map, the seeds already recover the planted faults.</p>
+    <p>The same walkthrough applies when the identifier is a username or a book title. The pool stores the observed scalar. The walkthrough does not apply when the API never exposes an object key. In that case bootstrap has nothing to put in the map, mutation has nothing to change, and the run should report that the addressing model is unsupported.</p>
+
+    <h2>24. Glossary and implementation map</h2>
+    <p><strong>BOLA.</strong> Broken Object Level Authorization: an authenticated caller reaches an object that belongs to another identity.</p>
+    <p><strong>Genome.</strong> One candidate test: operation, calling identity, and parameter values.</p>
+    <p><strong>Fitness.</strong> A graded score used only to rank genomes during search.</p>
+    <p><strong>Confirmation.</strong> The separate rule that decides whether a response is recorded as a finding.</p>
+    <p><strong>Bootstrap.</strong> The ownership-learning phase that lists collections and probes item endpoints before evolution.</p>
+    <p><strong>Metric A.</strong> Explicit BOLA report against ground truth.</p>
+    <p><strong>Metric B.</strong> HTTP 2xx reachability of a vulnerable endpoint, which is not itself a BOLA report.</p>
+    <p><strong>Held-out first run.</strong> The first scored contact with DVRA or DVAPI, kept separate from the later repaired board.</p>
+    <p>The main implementation files are <span class="mono">fuzzer/openapi_parser.py</span> for candidate extraction, <span class="mono">fuzzer/session.py</span> for identity isolation, <span class="mono">fuzzer/engine.py</span> for bootstrap and the run loop, <span class="mono">fuzzer/evolution.py</span> for seed, mutate, and evaluate, <span class="mono">fuzzer/oracle.py</span> for fitness and confirmation, <span class="mono">fuzzer/client.py</span> for host scope and read-only enforcement, and <span class="mono">fuzzer/web.py</span> for the local page. Evaluation harnesses live under <span class="mono">eval/</span>. Saved numbers live under <span class="mono">eval/results/</span>.</p>
+    <p>This map is included so that a reader can move from a claim in the report to the code or the saved table that supports it. If a sentence in this report cannot be traced to one of those files, it should not be treated as a measured result.</p>
+
+    <h2>25. References to saved artifacts</h2>
+    <p>External three-repetition boards: <span class="mono">eval/results/external/{juice,vampi,crapi,dvra,dvapi}/20261129_*</span>. Held-out first runs: <span class="mono">eval/results/external/dvra/HELDOUT_FIRST_RUN.md</span> and <span class="mono">eval/results/external/dvapi/HELDOUT_FIRST_RUN.md</span>. Fair AuthProbe shop tables: <span class="mono">eval/results/fair_authprobe/FAIR_AUTHPROBE.md</span>. Hard-space ablation: <span class="mono">eval/results/ablation_hard/summary_20261117_151512.json</span>. Thesis-ready tables: <span class="mono">eval/results/THESIS_EVAL_TABLES.md</span>. The later 189-request shop measurement is an engineering note and is not a replacement of the published 334-request table.</p>
+    <p>Implementation: <span class="mono">fuzzer/engine.py</span>, <span class="mono">fuzzer/evolution.py</span>, <span class="mono">fuzzer/oracle.py</span>, <span class="mono">fuzzer/client.py</span>, <span class="mono">fuzzer/redact.py</span>, <span class="mono">fuzzer/web.py</span>. Local page: <span class="mono">python3 -m fuzzer.web</span> on <span class="mono">http://127.0.0.1:8876</span>. This report: <span class="mono">reports/technical_report.html</span> and <span class="mono">reports/technical_report.pdf</span>.</p>
+
+    <h2>26. Conclusion</h2>
+    <p>The algorithm in this project is evolutionary search with mutation and elitism, guided by an authorization-evidence fitness function. It is identifier-based, including non-numeric identifiers, and it cannot search an API that exposes no object key. Several fitness functions can be compared, but only after a controlled ablation; that comparison is still future work. The main engineering repairs were generic ownership discovery, held-out query and identity handling, read-only local evaluation, credential redaction, and a bootstrap cut that reduced one shop run from 334 to 189 requests without rewriting the published table. The local interface now exposes those safety and authentication choices. The comparison tables show higher BOLA recall than AuthProbe, EvoMaster, and RESTler on the recorded campaign, together with the time cost of each tool.</p>
+    <p>The honest summary for a supervisor is therefore limited and specific. On the recorded campaigns, the fuzzer finds the planted BOLA cases that the compared tools miss or only partly find. It spends more requests than AuthProbe because it builds an ownership map. Evolution matters when the identifier space is hard. The implementation is not a classical genetic algorithm, because it has no crossover. An API with no observable object key is outside the current genome. Those statements are supported by the saved tables. Stronger claims are not.</p>
+  </div>
+</body>
+</html>

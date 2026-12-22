@@ -35,6 +35,11 @@ eval/results/ablation_hard/score_*.json
 # Vendored third-party targets cloned on demand by eval/external/targets.py
 eval/external/_vendor/
 
+# Local Kimai evaluation secrets (passwords and API tokens).
+eval/external/kimai/.env
+eval/external/kimai/accounts.local.json
+fuzzer/config.kimai.local.yaml
+
 # Raw external-tool runs: bearer tokens and multi-megabyte logs.
 eval/results/**/restler/work/
 eval/results/**/evomaster/generated_tests/
